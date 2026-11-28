@@ -1,0 +1,14 @@
+.DS_Store
+/output/
+
+# Local environment and configuration
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+
+# Local datasets, checkpoints, and search indexes
+/data/local/
+/checkpoints/
+*.faiss
