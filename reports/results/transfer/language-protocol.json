@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "frozen_before_caption_scan": true,
+  "source_repository": "https://github.com/BryanPlummer/flickr30k_entities",
+  "source_commit": "68b3d6f12d1d710f96233f6bd2b6de799d6f4e5b",
+  "scope": "Flickr30k Entities English captions with original author-provided train, validation, and test splits. Test is primary. Separately report entire release. Full unchanged labeled release denominator including any captions listed by authors as unrelated; report known-unrelated counts if identifiable. Count captions and distinct source photos separately.",
+  "endpoints": {
+    "verbatim_grammar": "Strip entity markup only, collapse whitespace, and apply cir.scene_web.parse_scene_query to the complete caption, using the 80 COCO category names. No paraphrase, alias promotion, or grounded boxes in this endpoint.",
+    "lexical_screen": "Case-insensitive whole-word between; count each caption once. Separately count captions with two or more directional phrases: 'left of', 'right of', 'above', 'below' (word boundaries), and subset also containing 'the same' or 'that same'. These screens measure explicit surface cues and do not establish human intent.",
+    "source_grounded_patterns": "Look for a bracketed target entity directly followed by optional auxiliaries/copulas or spatially neutral posture/location verbs (a sequence from is, are, was, were, be, being, stands, stand, standing, sits, sit, sitting, lies, lie, lying, placed, positioned, located, directly, horizontally, in), then 'between', followed immediately by either two distinct bracketed anchor entities separated by bare 'and' or one bracketed plural anchor phrase with explicit numeric two/2. Constituent matching permitted within longer sentences. Only unique candidate role tuple per caption qualifies; require nonzero source entity IDs; distinct target and anchor chains.",
+    "source_box_test": "Require exactly one bounding box for each singular role; for a single 'two' group require exactly two boxes. Require distinct boxes across the three roles. Compare unmodified source box x centers for strict horizontal between, plus sensitivity with >=5% image-width gaps on each side. No direction label is attributed to the caption author, and horizontal disagreement may reflect legitimate depth or vertical readings.",
+    "selection_for_inspection": "List source image and 1-based line and source entity IDs for all eligible roles; publish reconstructed box centers and Boolean geometry tests, never the caption text or JPGs. Native queries/caption segments stay local.",
+    "scope_limitation": "Captioning instructions differ from retrieval queries; prevalence of selected forms cannot be extrapolated to user traffic. This is a language-interface and geometry diagnostic, not a ranked hard-negative experiment. No image pixels or new human labels used."
+  },
+  "unchanged_sources": [
+    "annotations.zip",
+    "train.txt",
+    "val.txt",
+    "test.txt",
+    "UNRELATED_CAPTIONS"
+  ],
+  "artifacts": "Aggregates, deidentified source image and sentence IDs, source box-derived diagnostics. Original captions and images not redistributed."
+}

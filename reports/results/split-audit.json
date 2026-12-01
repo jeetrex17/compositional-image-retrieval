@@ -1,0 +1,84 @@
+{
+  "manifest": {
+    "rows": 566747,
+    "unique_images": 113287,
+    "md5": "aa31ac474cf6250ebb81d18348a07ed8",
+    "matches_official_manifest": true
+  },
+  "gallery": {
+    "total": {
+      "rows": 5000,
+      "source_images": 5000
+    },
+    "in_manifest": {
+      "rows": 3799,
+      "source_images": 3799
+    },
+    "absent_from_manifest": {
+      "rows": 1201,
+      "source_images": 1201
+    }
+  },
+  "bivlc": {
+    "total": {
+      "rows": 2933,
+      "source_images": 1161
+    },
+    "in_manifest": {
+      "rows": 2270,
+      "source_images": 903
+    },
+    "absent_from_manifest": {
+      "rows": 663,
+      "source_images": 258
+    }
+  },
+  "bivlc_gallery_overlap": {
+    "source_images": 1161,
+    "in_gallery": 1161
+  },
+  "panel": {
+    "in_manifest": {
+      "rows": 108,
+      "source_images": 104,
+      "tinyclip_hits": 33,
+      "blip_hits": 55,
+      "both": 26,
+      "neither": 46,
+      "tinyclip_only": 7,
+      "blip_only": 29
+    },
+    "absent_from_manifest": {
+      "rows": 32,
+      "source_images": 31,
+      "tinyclip_hits": 5,
+      "blip_hits": 16,
+      "both": 2,
+      "neither": 13,
+      "tinyclip_only": 3,
+      "blip_only": 14
+    }
+  },
+  "shortlist": {
+    "in_manifest": {
+      "rows": 93,
+      "source_images": 93,
+      "tinyclip_hits": 21,
+      "blip_hits": 35,
+      "both": 18,
+      "neither": 55,
+      "tinyclip_only": 3,
+      "blip_only": 17
+    },
+    "absent_from_manifest": {
+      "rows": 35,
+      "source_images": 35,
+      "tinyclip_hits": 16,
+      "blip_hits": 24,
+      "both": 16,
+      "neither": 11,
+      "tinyclip_only": 0,
+      "blip_only": 8
+    }
+  }
+}

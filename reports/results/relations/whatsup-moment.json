@@ -1,0 +1,61 @@
+{
+  "model": [
+    "google/siglip2-base-patch16-224",
+    "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+    "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b"
+  ],
+  "source_commit": "309d1c7903d3fc3f60f21911f88989ffff677b20",
+  "device": "mps",
+  "dtype": "float32",
+  "gallery": 410,
+  "horizontal_index_bytes_per_image": 6144,
+  "binary_index_bytes_per_image": 96,
+  "binary_shared_projection_bytes": 1179648,
+  "all": {
+    "native": {
+      "groups": 205,
+      "strict_correct": 4,
+      "strict_accuracy": 0.01951219512195122,
+      "complete_pairs": 205,
+      "individual_correct": 207,
+      "gallery_recall_at_1": 0.3146341463414634,
+      "gallery_recall_at_10": 0.8121951219512196
+    },
+    "moment": {
+      "groups": 205,
+      "strict_correct": 204,
+      "strict_accuracy": 0.9951219512195122,
+      "complete_pairs": 205,
+      "individual_correct": 408,
+      "gallery_recall_at_1": 0.47804878048780486,
+      "gallery_recall_at_10": 0.6878048780487804
+    },
+    "fused": {
+      "groups": 205,
+      "strict_correct": 204,
+      "strict_accuracy": 0.9951219512195122,
+      "complete_pairs": 205,
+      "individual_correct": 408,
+      "gallery_recall_at_1": 0.5902439024390244,
+      "gallery_recall_at_10": 0.8219512195121951
+    },
+    "binary96": {
+      "groups": 205,
+      "strict_correct": 200,
+      "strict_accuracy": 0.975609756097561,
+      "complete_pairs": 205,
+      "individual_correct": 404,
+      "gallery_recall_at_1": 0.3170731707317073,
+      "gallery_recall_at_10": 0.6487804878048781
+    }
+  },
+  "subset_A_authors_pair_scaling": {
+    "groups": 103,
+    "strict_correct": 87,
+    "strict_accuracy": 0.8446601941747572,
+    "complete_pairs": 103,
+    "individual_correct": 189,
+    "gallery_recall_at_1": 0.48058252427184467,
+    "gallery_recall_at_10": 0.8349514563106796
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "seed": 2026,
+  "selection": "Two singleton noncrowd categories, each mask at least 1% of the image, boxes fully in the central square, horizontal gap at least 2% of image width.",
+  "eligible_photos": 95,
+  "eligible_category_pairs_with_both_orders": 7,
+  "selected_photos": 16,
+  "pairs_by_categories": [
+    {
+      "categories": [
+        "bottle",
+        "cup"
+      ],
+      "pairs": 1
+    },
+    {
+      "categories": [
+        "cake",
+        "cup"
+      ],
+      "pairs": 1
+    },
+    {
+      "categories": [
+        "chair",
+        "person"
+      ],
+      "pairs": 1
+    },
+    {
+      "categories": [
+        "cup",
+        "person"
+      ],
+      "pairs": 1
+    },
+    {
+      "categories": [
+        "dog",
+        "person"
+      ],
+      "pairs": 1
+    },
+    {
+      "categories": [
+        "oven",
+        "refrigerator"
+      ],
+      "pairs": 2
+    },
+    {
+      "categories": [
+        "sink",
+        "toilet"
+      ],
+      "pairs": 1
+    }
+  ],
+  "metric": "Both decisions in a direction must be strictly correct. Group requires both directions. Ties fail.",
+  "iid_continuous_score_reference": {
+    "text_to_image": 0.25,
+    "image_to_text": 0.25,
+    "group": 0.16666666666666666
+  },
+  "reference_assumptions": "Four independent, identically distributed continuous scores: each direction needs two independent fair decisions. Group needs both diagonals to be the largest two of four.",
+  "uncertainty": "Wilson intervals treat photo pairs as independent. The 10000-replicate paired percentile bootstrap for T2I can collapse when every observed difference is identical.",
+  "limitations": "Geometric labels and scene context are uncontrolled beyond the specified boxes. This selected sample supports descriptive interpretation only.",
+  "max_pairs_per_category_pair": 10,
+  "pairs": 8,
+  "category_pairs": 7,
+  "model": "data/local/tinyclip",
+  "device": "mps",
+  "gallery_size": 5000,
+  "annotations_zip_sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+  "index_sha256": "3e86c1451ab4acf22dfb5e9aaf7aa536e5673787bc9f9cb8c6837450b8e4e8c2",
+  "model_weights_sha256": "9339ee3d736344d0ddcaa6c03edc9f89688f08caaea5401220885233da726fcc",
+  "baseline": {
+    "image_to_text": {
+      "correct": 3,
+      "accuracy": 0.375,
+      "wilson_95": [
+        0.13684428582359742,
+        0.6942576053973727
+      ]
+    },
+    "text_to_image": {
+      "correct": 0,
+      "accuracy": 0.0,
+      "wilson_95": [
+        0.0,
+        0.32440756488388023
+      ]
+    },
+    "group": {
+      "correct": 0,
+      "accuracy": 0.0,
+      "wilson_95": [
+        0.0,
+        0.32440756488388023
+      ]
+    }
+  },
+  "flip_consistency": {
+    "image_to_text": {
+      "correct": 1,
+      "accuracy": 0.125,
+      "wilson_95": [
+        0.02241749145005667,
+        0.4708881822128535
+      ]
+    },
+    "text_to_image": {
+      "correct": 0,
+      "accuracy": 0.0,
+      "wilson_95": [
+        0.0,
+        0.32440756488388023
+      ]
+    },
+    "group": {
+      "correct": 0,
+      "accuracy": 0.0,
+      "wilson_95": [
+        0.0,
+        0.32440756488388023
+      ]
+    }
+  },
+  "primary_t2i_change": {
+    "delta": 0.0,
+    "wins": 0,
+    "losses": 0,
+    "unchanged": 8,
+    "paired_percentile_95": [
+      0.0,
+      0.0
+    ]
+  }
+}

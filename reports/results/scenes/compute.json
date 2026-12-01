@@ -1,0 +1,7 @@
+{
+  "slurm_jobs": 19,
+  "successful_jobs": 18,
+  "preview_retries": 1,
+  "gpu_slice_seconds": 2629,
+  "preview_cpu_seconds": 1035
+}

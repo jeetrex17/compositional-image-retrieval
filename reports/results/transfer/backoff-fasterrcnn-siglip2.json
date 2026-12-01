@@ -1,0 +1,60 @@
+{
+  "pairs": 240,
+  "twins": 120,
+  "source_blocks": 24,
+  "methods": {
+    "dense": {
+      "wins": 123,
+      "losses": 117,
+      "ties": 0,
+      "strict_accuracy": 0.5125,
+      "ci95": [
+        0.4625,
+        0.5625
+      ],
+      "twins_both_correct": 29,
+      "secondary_pairs": 240
+    },
+    "independent_then_dense": {
+      "wins": 126,
+      "losses": 114,
+      "ties": 0,
+      "strict_accuracy": 0.525,
+      "ci95": [
+        0.4791666666666667,
+        0.5667708333333328
+      ],
+      "twins_both_correct": 30,
+      "secondary_pairs": 221
+    },
+    "shared_then_dense": {
+      "wins": 129,
+      "losses": 111,
+      "ties": 0,
+      "strict_accuracy": 0.5375,
+      "ci95": [
+        0.49166666666666664,
+        0.5833333333333334
+      ],
+      "twins_both_correct": 31,
+      "secondary_pairs": 223
+    }
+  },
+  "shared_then_dense_minus_dense": {
+    "difference": 0.025,
+    "ci95": [
+      0.004166666666666667,
+      0.04583333333333333
+    ]
+  },
+  "shared_minus_independent_same_fallback": {
+    "difference": 0.0125,
+    "ci95": [
+      0.0,
+      0.025
+    ]
+  },
+  "inputs": {
+    "balanced-fasterrcnn-pairs.jsonl": "46e8b968b4d07540dedbe8e386419a3a5e92568718076db422ebc2d68e253ce6"
+  }
+}

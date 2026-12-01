@@ -1,0 +1,9 @@
+\section{When should a reranker break a tie?}
+A missed instance often gives two images the same zero geometry score. A simple way to still return a preference is to sort by the ordered pair $(S_{\rm shared},D)$, where $D$ is the score from a second image--text model. The second score affects only exact ties. The rule has no learned weight or calibrated cutoff. In a two-image decision it can skip the second model whenever the geometry scores differ. We compare independent and shared geometry with the same fallback. The rule was specified after the earlier single-method results were known but before computing combined rankings or inspecting the new model outcomes.
+
+On the 240 edited pairs the OWLv2/SigLIP2 combination wins 152 trials, compared with 123 for SigLIP2 alone and 139 for independent edges with SigLIP2. The paired gain over SigLIP2 is 12.08 percentage points [7.08, 17.50]. Both questions in a twin are answered correctly in 48/120 cases, up from 29/120 for SigLIP2. On the original COCO panel, however, breaking geometry ties with SigLIP2 lowers foil AUC from .688 to .674 and leaves nDCG@10 at .492. A tie broken by weak evidence can improve forced decisions on one task while reducing ranking quality on another.
+
+\textbf{A stronger pixel-based comparison.}
+Qwen3-VL-Reranker-2B \citep{li2026qwen3vlreranker} scores each text--image document independently, using the official generic relevance instruction. Each forward pass receives an image and query without the image ID, detection boxes or its paired alternative. The primary score is the yes-minus-no logit margin computed in float32 from the native bfloat16 final hidden state. We retain the native probability as a sensitivity check for numerical ties. The comparison uses identical queries and images for all methods.
+
+\input{reranking-findings}

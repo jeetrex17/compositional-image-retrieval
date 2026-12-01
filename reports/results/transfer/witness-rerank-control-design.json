@@ -1,0 +1,5 @@
+{
+  "status": "Fixed after training the logistic selector and before running either evaluation or inspecting new outcomes.",
+  "control": "Choose the eligible injective assignment maximizing the sum of the three log packed detector confidences, without a learned coefficient. Compare products of three positive uint8 confidences as exact integers, equivalent by monotonicity of logarithm. Break ties by the ascending lexicographic tuple of slot IDs, with no geometry score tie-break.",
+  "cohort": "Exactly the original 24 by ten hit slots in each of the two galleries. Keep image scores and ordering frozen. Report descriptive agreement and transitions independently of the learned result."
+}

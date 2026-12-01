@@ -1,0 +1,5 @@
+{
+  "status": "Post hoc dependence sensitivity fixed after viewing the main witness reranking results.",
+  "sampling": "For each gallery, hold all 24 queries fixed. Draw one independent unit-rate exponential weight for each distinct returned numeric photo ID, sorted ascending for reproducibility. Reuse the same weight at every occurrence across all queries and for both selectors. For each query compute the weighted average of the per-hit learned-minus-original correctness difference, then average the 24 query values equally. Generate 2,000 draws with NumPy default_rng seed 2026 per gallery, report 2.5 and 97.5 percentiles.",
+  "scope": "Bayesian bootstrap over observed retrieved photos only, conditional on the fixed panel and ranking. Complements a noun-multiset resampling interval which conditions on the gallery."
+}

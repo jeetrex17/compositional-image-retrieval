@@ -1,0 +1,91 @@
+{
+  "scene_count": 123287,
+  "training_photos": [
+    {
+      "query": "a dog left of a person with a bicycle to the right of that same person",
+      "rank": 1,
+      "image_id": 195463,
+      "preview_dimensions": [
+        384,
+        283
+      ],
+      "preview_sha256": "a57dca2efeccd0635111e662f414dda65dd3de3f8bc2cff17a7c7d16032d8566",
+      "evidence": {
+        "first": {
+          "label": "dog",
+          "box": [
+            0.1450980392156863,
+            0.5725490196078431,
+            0.27058823529411763,
+            0.8235294117647058
+          ]
+        },
+        "anchor": {
+          "label": "person",
+          "box": [
+            0.39215686274509803,
+            0.0392156862745098,
+            0.6,
+            0.8549019607843137
+          ]
+        },
+        "last": {
+          "label": "bicycle",
+          "box": [
+            0.7764705882352941,
+            0.30196078431372547,
+            0.996078431372549,
+            0.5176470588235295
+          ]
+        }
+      },
+      "original_url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000195463.jpg"
+    },
+    {
+      "query": "a cup between two bottles",
+      "rank": 1,
+      "image_id": 434305,
+      "preview_dimensions": [
+        288,
+        384
+      ],
+      "preview_sha256": "857d2ea51bb1ae8ba9db8b976930e3d66132f23ce5807cb4deca1426b80751e4",
+      "evidence": {
+        "first": {
+          "label": "cup",
+          "box": [
+            0.49411764705882355,
+            0.3215686274509804,
+            0.6627450980392157,
+            0.5411764705882353
+          ]
+        },
+        "anchor": {
+          "label": "bottle",
+          "box": [
+            0.8156862745098039,
+            0.050980392156862744,
+            1.0,
+            0.5529411764705883
+          ]
+        },
+        "last": {
+          "label": "bottle",
+          "box": [
+            0.1450980392156863,
+            0.2,
+            0.2901960784313726,
+            0.5607843137254902
+          ]
+        }
+      },
+      "original_url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000434305.jpg"
+    }
+  ],
+  "caption": {
+    "image": "COCO image 512194",
+    "caption": "A white pitcher holding flowers in a window sill."
+  },
+  "javascript_errors": [],
+  "external_requests": []
+}

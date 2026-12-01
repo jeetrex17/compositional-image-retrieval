@@ -1,0 +1,23 @@
+{
+  "ndcg@10": {
+    "bound_minus_siglip": 0.42283733056739387,
+    "paired_noun_bootstrap_ci95": [
+      0.309820459291806,
+      0.4815193159286958
+    ]
+  },
+  "recall@10": {
+    "bound_minus_siglip": 0.17227240196829305,
+    "paired_noun_bootstrap_ci95": [
+      0.12461212683847504,
+      0.22314834006795947
+    ]
+  },
+  "foil_auc": {
+    "bound_minus_siglip": 0.21321340518463647,
+    "paired_noun_bootstrap_ci95": [
+      0.15033648209731088,
+      0.2939505678011515
+    ]
+  }
+}

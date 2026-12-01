@@ -1,0 +1,266 @@
+{
+  "benchmark": "imirandam/BiVLC",
+  "revision": "618ad54047c6bc3807226ce15de6b5ca027c4255",
+  "split": "test",
+  "model": "wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M",
+  "model_revision": "a2a8c6eaa2549ad66eb7c31b85022bf58273a26c",
+  "model_sha256": "9339ee3d736344d0ddcaa6c03edc9f89688f08caaea5401220885233da726fcc",
+  "device": "mps",
+  "batch_size": 16,
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "software": {
+    "torch": "2.15.0",
+    "numpy": "2.4.6",
+    "transformers": "4.57.6",
+    "pyarrow": "26.0.1",
+    "pillow": "12.3.0"
+  },
+  "bootstrap": {
+    "seed": 2026,
+    "replicates": 2000,
+    "cluster": "source_image",
+    "interval": "percentile"
+  },
+  "overall": {
+    "trials": 2933,
+    "unique_source_images": 1161,
+    "metrics": {
+      "image_to_text": {
+        "correct": 2042,
+        "accuracy": 0.6962154790317081,
+        "ci95": [
+          0.6785839349012224,
+          0.7149425625962798
+        ]
+      },
+      "text_to_image": {
+        "correct": 1316,
+        "accuracy": 0.4486873508353222,
+        "ci95": [
+          0.42724160514408194,
+          0.46938076938962753
+        ]
+      },
+      "group": {
+        "correct": 1211,
+        "accuracy": 0.4128878281622912,
+        "ci95": [
+          0.3918325641256587,
+          0.4339072325559437
+        ]
+      }
+    }
+  },
+  "by_category": {
+    "add/att": {
+      "trials": 76,
+      "unique_source_images": 72,
+      "metrics": {
+        "image_to_text": {
+          "correct": 44,
+          "accuracy": 0.5789473684210527,
+          "ci95": [
+            0.4666666666666667,
+            0.6933333333333334
+          ]
+        },
+        "text_to_image": {
+          "correct": 16,
+          "accuracy": 0.21052631578947367,
+          "ci95": [
+            0.12162162162162163,
+            0.2972972972972973
+          ]
+        },
+        "group": {
+          "correct": 12,
+          "accuracy": 0.15789473684210525,
+          "ci95": [
+            0.08108108108108109,
+            0.2369210526315785
+          ]
+        }
+      }
+    },
+    "add/obj": {
+      "trials": 399,
+      "unique_source_images": 331,
+      "metrics": {
+        "image_to_text": {
+          "correct": 281,
+          "accuracy": 0.7042606516290727,
+          "ci95": [
+            0.6574982682619647,
+            0.75
+          ]
+        },
+        "text_to_image": {
+          "correct": 155,
+          "accuracy": 0.38847117794486213,
+          "ci95": [
+            0.3423497225166802,
+            0.4342456826327794
+          ]
+        },
+        "group": {
+          "correct": 137,
+          "accuracy": 0.3433583959899749,
+          "ci95": [
+            0.2987285093519743,
+            0.3904282115869018
+          ]
+        }
+      }
+    },
+    "replace/att": {
+      "trials": 437,
+      "unique_source_images": 338,
+      "metrics": {
+        "image_to_text": {
+          "correct": 313,
+          "accuracy": 0.7162471395881007,
+          "ci95": [
+            0.668997668997669,
+            0.7644409726939274
+          ]
+        },
+        "text_to_image": {
+          "correct": 184,
+          "accuracy": 0.42105263157894735,
+          "ci95": [
+            0.3710343688037013,
+            0.47477064220183485
+          ]
+        },
+        "group": {
+          "correct": 169,
+          "accuracy": 0.38672768878718533,
+          "ci95": [
+            0.33849571422733493,
+            0.44060859017534515
+          ]
+        }
+      }
+    },
+    "replace/obj": {
+      "trials": 1200,
+      "unique_source_images": 701,
+      "metrics": {
+        "image_to_text": {
+          "correct": 1039,
+          "accuracy": 0.8658333333333333,
+          "ci95": [
+            0.8423631267173417,
+            0.8874801422312686
+          ]
+        },
+        "text_to_image": {
+          "correct": 825,
+          "accuracy": 0.6875,
+          "ci95": [
+            0.6576245121659129,
+            0.7175795488844001
+          ]
+        },
+        "group": {
+          "correct": 777,
+          "accuracy": 0.6475,
+          "ci95": [
+            0.6172198059337598,
+            0.6778722893753891
+          ]
+        }
+      }
+    },
+    "replace/rel": {
+      "trials": 462,
+      "unique_source_images": 348,
+      "metrics": {
+        "image_to_text": {
+          "correct": 230,
+          "accuracy": 0.49783549783549785,
+          "ci95": [
+            0.4527886384002264,
+            0.5454642372552819
+          ]
+        },
+        "text_to_image": {
+          "correct": 104,
+          "accuracy": 0.22510822510822512,
+          "ci95": [
+            0.18202247191011237,
+            0.265833719254914
+          ]
+        },
+        "group": {
+          "correct": 89,
+          "accuracy": 0.19264069264069264,
+          "ci95": [
+            0.15212300418205596,
+            0.23376623376623376
+          ]
+        }
+      }
+    },
+    "swap/att": {
+      "trials": 278,
+      "unique_source_images": 264,
+      "metrics": {
+        "image_to_text": {
+          "correct": 102,
+          "accuracy": 0.3669064748201439,
+          "ci95": [
+            0.30935251798561153,
+            0.4219858156028369
+          ]
+        },
+        "text_to_image": {
+          "correct": 24,
+          "accuracy": 0.08633093525179857,
+          "ci95": [
+            0.053763440860215055,
+            0.12100724453482455
+          ]
+        },
+        "group": {
+          "correct": 20,
+          "accuracy": 0.07194244604316546,
+          "ci95": [
+            0.04285332994407728,
+            0.1039426523297491
+          ]
+        }
+      }
+    },
+    "swap/obj": {
+      "trials": 81,
+      "unique_source_images": 79,
+      "metrics": {
+        "image_to_text": {
+          "correct": 33,
+          "accuracy": 0.4074074074074074,
+          "ci95": [
+            0.3,
+            0.5125
+          ]
+        },
+        "text_to_image": {
+          "correct": 8,
+          "accuracy": 0.09876543209876543,
+          "ci95": [
+            0.0375,
+            0.17073170731707318
+          ]
+        },
+        "group": {
+          "correct": 7,
+          "accuracy": 0.08641975308641975,
+          "ci95": [
+            0.03571428571428571,
+            0.15197031344183204
+          ]
+        }
+      }
+    }
+  }
+}

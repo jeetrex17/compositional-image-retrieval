@@ -1,0 +1,1235 @@
+{
+  "counts": {
+    "selected_confirmed": 59,
+    "alternative_only": 22,
+    "no_compatible_retained": 9
+  },
+  "positive_slots": 90,
+  "queries": [
+    {
+      "key": [
+        "person",
+        "chair",
+        "dining table",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 1,
+        "alternative_only": 0,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 9514,
+          "rank": 10,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            2,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "motorcycle",
+        "car",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 1,
+        "alternative_only": 3,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 4305,
+          "rank": 1,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            12,
+            3,
+            1
+          ]
+        },
+        {
+          "id": 5041,
+          "rank": 2,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            0,
+            7,
+            6
+          ]
+        },
+        {
+          "id": 8694,
+          "rank": 3,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "id": 7368,
+          "rank": 8,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            1,
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "bicycle",
+        "person",
+        "bicycle",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 8,
+        "alternative_only": 2,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 3388,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 4904,
+          "rank": 2,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            2,
+            4
+          ]
+        },
+        {
+          "id": 7447,
+          "rank": 3,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            5,
+            4,
+            6
+          ]
+        },
+        {
+          "id": 1496,
+          "rank": 4,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "id": 5276,
+          "rank": 5,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            4,
+            2,
+            5
+          ]
+        },
+        {
+          "id": 1403,
+          "rank": 6,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            6,
+            2,
+            8
+          ]
+        },
+        {
+          "id": 2475,
+          "rank": 7,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            8,
+            2,
+            5
+          ]
+        },
+        {
+          "id": 6594,
+          "rank": 8,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "id": 2168,
+          "rank": 9,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            9,
+            1,
+            6
+          ]
+        },
+        {
+          "id": 527,
+          "rank": 10,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            1,
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "bottle",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 6,
+        "alternative_only": 0,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 9075,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            7,
+            1,
+            3
+          ]
+        },
+        {
+          "id": 9782,
+          "rank": 2,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            10,
+            12,
+            7
+          ]
+        },
+        {
+          "id": 7744,
+          "rank": 3,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            0,
+            13,
+            2
+          ]
+        },
+        {
+          "id": 2773,
+          "rank": 5,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            2,
+            0,
+            14
+          ]
+        },
+        {
+          "id": 4721,
+          "rank": 6,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            2,
+            8
+          ]
+        },
+        {
+          "id": 4476,
+          "rank": 7,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            0,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "horse",
+        "person",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 6,
+        "alternative_only": 2,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 410,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "id": 3084,
+          "rank": 2,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "id": 166,
+          "rank": 3,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "id": 4629,
+          "rank": 4,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "id": 2573,
+          "rank": 5,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "id": 8593,
+          "rank": 6,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            2,
+            13,
+            3
+          ]
+        },
+        {
+          "id": 6401,
+          "rank": 7,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            2,
+            5
+          ]
+        },
+        {
+          "id": 4006,
+          "rank": 9,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            2,
+            1,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "dog",
+        "person",
+        "dog",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 4,
+        "alternative_only": 0,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 1366,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "id": 6266,
+          "rank": 2,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "id": 6580,
+          "rank": 6,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            14,
+            1,
+            2
+          ]
+        },
+        {
+          "id": 7969,
+          "rank": 7,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "potted plant",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 1,
+        "alternative_only": 2,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 5941,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            2,
+            0,
+            4
+          ]
+        },
+        {
+          "id": 8754,
+          "rank": 6,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            6,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 3323,
+          "rank": 7,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            8,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "bus",
+        "car",
+        "person",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 3,
+        "alternative_only": 0,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 6334,
+          "rank": 2,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "id": 727,
+          "rank": 3,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            0,
+            5,
+            3
+          ]
+        },
+        {
+          "id": 9704,
+          "rank": 8,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            10,
+            11,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "cow",
+        "person",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 4,
+        "alternative_only": 0,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 1974,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            4,
+            0
+          ]
+        },
+        {
+          "id": 25,
+          "rank": 4,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            1,
+            0
+          ]
+        },
+        {
+          "id": 8081,
+          "rank": 6,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            4,
+            0
+          ]
+        },
+        {
+          "id": 8605,
+          "rank": 7,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "couch",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 0,
+        "alternative_only": 1,
+        "no_compatible_retained": 2
+      },
+      "positives": [
+        {
+          "id": 314,
+          "rank": 4,
+          "state": "no_compatible_retained",
+          "one_compatible_slot_tuple": null
+        },
+        {
+          "id": 6826,
+          "rank": 6,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            11,
+            0,
+            1
+          ]
+        },
+        {
+          "id": 7057,
+          "rank": 7,
+          "state": "no_compatible_retained",
+          "one_compatible_slot_tuple": null
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "bicycle",
+        "person",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 7,
+        "alternative_only": 2,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 7447,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "id": 527,
+          "rank": 2,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 8046,
+          "rank": 3,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "id": 1403,
+          "rank": 4,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            0,
+            6,
+            2
+          ]
+        },
+        {
+          "id": 1496,
+          "rank": 5,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            6,
+            0
+          ]
+        },
+        {
+          "id": 2475,
+          "rank": 6,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            2,
+            5,
+            0
+          ]
+        },
+        {
+          "id": 8765,
+          "rank": 7,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            6,
+            0
+          ]
+        },
+        {
+          "id": 7186,
+          "rank": 8,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            0,
+            4,
+            2
+          ]
+        },
+        {
+          "id": 3542,
+          "rank": 10,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            2,
+            6,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "horizontal"
+      ],
+      "counts": {
+        "selected_confirmed": 4,
+        "alternative_only": 2,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 5412,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "id": 9854,
+          "rank": 2,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            6,
+            0,
+            8
+          ]
+        },
+        {
+          "id": 3115,
+          "rank": 4,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "id": 3853,
+          "rank": 5,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            0,
+            7,
+            1
+          ]
+        },
+        {
+          "id": 547,
+          "rank": 8,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            1,
+            0,
+            7
+          ]
+        },
+        {
+          "id": 9514,
+          "rank": 10,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "dining table",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 0,
+        "alternative_only": 0,
+        "no_compatible_retained": 0
+      },
+      "positives": []
+    },
+    {
+      "key": [
+        "car",
+        "person",
+        "motorcycle",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 1,
+        "alternative_only": 2,
+        "no_compatible_retained": 1
+      },
+      "positives": [
+        {
+          "id": 3833,
+          "rank": 2,
+          "state": "no_compatible_retained",
+          "one_compatible_slot_tuple": null
+        },
+        {
+          "id": 7368,
+          "rank": 3,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "id": 9322,
+          "rank": 7,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            3,
+            0,
+            5
+          ]
+        },
+        {
+          "id": 8828,
+          "rank": 9,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            2,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "chair",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 0,
+        "alternative_only": 0,
+        "no_compatible_retained": 2
+      },
+      "positives": [
+        {
+          "id": 4128,
+          "rank": 2,
+          "state": "no_compatible_retained",
+          "one_compatible_slot_tuple": null
+        },
+        {
+          "id": 3853,
+          "rank": 4,
+          "state": "no_compatible_retained",
+          "one_compatible_slot_tuple": null
+        }
+      ]
+    },
+    {
+      "key": [
+        "bicycle",
+        "person",
+        "bicycle",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 2,
+        "alternative_only": 1,
+        "no_compatible_retained": 2
+      },
+      "positives": [
+        {
+          "id": 4417,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            5,
+            0,
+            4
+          ]
+        },
+        {
+          "id": 155,
+          "rank": 2,
+          "state": "no_compatible_retained",
+          "one_compatible_slot_tuple": null
+        },
+        {
+          "id": 3388,
+          "rank": 5,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            4,
+            0,
+            3
+          ]
+        },
+        {
+          "id": 8367,
+          "rank": 7,
+          "state": "no_compatible_retained",
+          "one_compatible_slot_tuple": null
+        },
+        {
+          "id": 1496,
+          "rank": 9,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            4,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "potted plant",
+        "person",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 0,
+        "alternative_only": 0,
+        "no_compatible_retained": 0
+      },
+      "positives": []
+    },
+    {
+      "key": [
+        "person",
+        "car",
+        "person",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 1,
+        "alternative_only": 1,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 8560,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "id": 3631,
+          "rank": 2,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            3,
+            6,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "car",
+        "person",
+        "car",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 1,
+        "alternative_only": 1,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 4959,
+          "rank": 5,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            8,
+            2,
+            6
+          ]
+        },
+        {
+          "id": 1923,
+          "rank": 10,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            5,
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 1,
+        "alternative_only": 0,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 4449,
+          "rank": 8,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            4,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "motorcycle",
+        "person",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 1,
+        "alternative_only": 0,
+        "no_compatible_retained": 1
+      },
+      "positives": [
+        {
+          "id": 2185,
+          "rank": 1,
+          "state": "no_compatible_retained",
+          "one_compatible_slot_tuple": null
+        },
+        {
+          "id": 3833,
+          "rank": 4,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            2,
+            5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "bottle",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 3,
+        "alternative_only": 1,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 4469,
+          "rank": 1,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            13,
+            1,
+            4
+          ]
+        },
+        {
+          "id": 2773,
+          "rank": 3,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "id": 4476,
+          "rank": 6,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            5,
+            1,
+            0
+          ]
+        },
+        {
+          "id": 8520,
+          "rank": 8,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            0,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 2,
+        "alternative_only": 0,
+        "no_compatible_retained": 0
+      },
+      "positives": [
+        {
+          "id": 547,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            14,
+            9,
+            2
+          ]
+        },
+        {
+          "id": 2788,
+          "rank": 7,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            3,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "bottle",
+        "person",
+        "vertical"
+      ],
+      "counts": {
+        "selected_confirmed": 2,
+        "alternative_only": 2,
+        "no_compatible_retained": 1
+      },
+      "positives": [
+        {
+          "id": 6380,
+          "rank": 1,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            5,
+            6,
+            0
+          ]
+        },
+        {
+          "id": 4469,
+          "rank": 2,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            2,
+            13,
+            1
+          ]
+        },
+        {
+          "id": 5442,
+          "rank": 3,
+          "state": "alternative_only",
+          "one_compatible_slot_tuple": [
+            3,
+            8,
+            0
+          ]
+        },
+        {
+          "id": 3590,
+          "rank": 5,
+          "state": "selected_confirmed",
+          "one_compatible_slot_tuple": [
+            0,
+            6,
+            1
+          ]
+        },
+        {
+          "id": 3459,
+          "rank": 10,
+          "state": "no_compatible_retained",
+          "one_compatible_slot_tuple": null
+        }
+      ]
+    }
+  ],
+  "index_sha256": "f521012af5087efb2f85bf5ff315c0fe848e6a583df8107255cbb12771f7d5c5",
+  "selected_sha256": "724f1a80d9ef2fbc5ff1fea663f7cb0da54d71d8457db43c76b7be182a650e43",
+  "policy_sha256": "f82029412f63c43849d3e4bfdc419aec55a40ae1c23b3b6d885fcbc8937edd9b"
+}

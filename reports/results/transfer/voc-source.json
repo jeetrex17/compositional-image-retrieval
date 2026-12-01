@@ -1,0 +1,11 @@
+{
+  "source": "https://thor.robots.ox.ac.uk/pascal/VOC/voc2007/VOCtest_06-Nov-2007.tar",
+  "archive_bytes": 451020800,
+  "sha256": "6836888e2e01dca84577a849d339fa4f73e1e4f135d312430c4856b5609b4892",
+  "md5": "b6e924de25625d8de591ea690078ad9f",
+  "sha256_reference": "https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/url_checksums/voc.txt",
+  "md5_reference": "https://github.com/pytorch/vision/blob/main/torchvision/datasets/voc.py",
+  "jpeg_originals": 4952,
+  "xml_annotations": 4952,
+  "test_split_manifests": 1
+}

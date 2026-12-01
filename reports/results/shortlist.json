@@ -1,0 +1,43 @@
+{
+  "gallery_images": 5000,
+  "queries": 128,
+  "device": "mps",
+  "scoring_seconds": 270.9354636250064,
+  "metrics": {
+    "recall@1": {
+      "baseline": 0.2890625,
+      "reranked": 0.4609375,
+      "delta": 0.171875,
+      "delta_ci95": [
+        0.09375,
+        0.25
+      ],
+      "gained": 25,
+      "lost": 3
+    },
+    "recall@5": {
+      "baseline": 0.4609375,
+      "reranked": 0.59375,
+      "delta": 0.1328125,
+      "delta_ci95": [
+        0.078125,
+        0.1953125
+      ],
+      "gained": 17,
+      "lost": 0
+    },
+    "recall@10": {
+      "baseline": 0.625,
+      "reranked": 0.625,
+      "delta": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "shortlist_hits": 80,
+  "elapsed_seconds": 327.3915081669984
+}

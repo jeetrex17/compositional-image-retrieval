@@ -1,0 +1,101 @@
+{
+  "overall": {
+    "pairs": 240,
+    "owlv2_added_strict_wins": 52,
+    "owlv2_lost_strict_wins": 4,
+    "owlv2_minus_fasterrcnn_strict_accuracy": {
+      "mean": 0.2,
+      "ci95": [
+        0.1375,
+        0.26666666666666666
+      ]
+    },
+    "owlv2_minus_fasterrcnn_tie_halfcredit_accuracy": {
+      "mean": 0.1,
+      "ci95": [
+        0.06666666666666667,
+        0.13541666666666666
+      ]
+    },
+    "fasterrcnn_halfcredit_accuracy": {
+      "mean": 0.53125,
+      "ci95": [
+        0.5166666666666667,
+        0.5458333333333333
+      ]
+    },
+    "owlv2_halfcredit_accuracy": {
+      "mean": 0.63125,
+      "ci95": [
+        0.5958333333333333,
+        0.66875
+      ]
+    }
+  },
+  "between": {
+    "pairs": 120,
+    "owlv2_added_strict_wins": 23,
+    "owlv2_lost_strict_wins": 1,
+    "owlv2_minus_fasterrcnn_strict_accuracy": {
+      "mean": 0.18333333333333332,
+      "ci95": [
+        0.10344143404488232,
+        0.2734564012096773
+      ]
+    },
+    "owlv2_minus_fasterrcnn_tie_halfcredit_accuracy": {
+      "mean": 0.09166666666666666,
+      "ci95": [
+        0.05084745762711865,
+        0.1371068548387096
+      ]
+    },
+    "fasterrcnn_halfcredit_accuracy": {
+      "mean": 0.5166666666666667,
+      "ci95": [
+        0.49603014592933947,
+        0.5401785714285714
+      ]
+    },
+    "owlv2_halfcredit_accuracy": {
+      "mean": 0.6083333333333333,
+      "ci95": [
+        0.5666666666666667,
+        0.6547721674876846
+      ]
+    }
+  },
+  "same_witness": {
+    "pairs": 120,
+    "owlv2_added_strict_wins": 29,
+    "owlv2_lost_strict_wins": 3,
+    "owlv2_minus_fasterrcnn_strict_accuracy": {
+      "mean": 0.21666666666666667,
+      "ci95": [
+        0.13559322033898305,
+        0.3
+      ]
+    },
+    "owlv2_minus_fasterrcnn_tie_halfcredit_accuracy": {
+      "mean": 0.10833333333333334,
+      "ci95": [
+        0.06779661016949153,
+        0.15
+      ]
+    },
+    "fasterrcnn_halfcredit_accuracy": {
+      "mean": 0.5458333333333333,
+      "ci95": [
+        0.521551724137931,
+        0.5720338983050848
+      ]
+    },
+    "owlv2_halfcredit_accuracy": {
+      "mean": 0.6541666666666667,
+      "ci95": [
+        0.6096422697368421,
+        0.7
+      ]
+    }
+  }
+}

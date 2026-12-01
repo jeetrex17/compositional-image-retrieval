@@ -1,0 +1,23 @@
+{
+  "pairs": 300,
+  "images": 600,
+  "twins": 150,
+  "sources": 583,
+  "shared_source_across_blocks": 0,
+  "shared_source_across_splits": 0,
+  "pairs_with_changes_outside_movement_rectangles": 0,
+  "changed_pixels_min_median_max": [
+    908,
+    7781.0,
+    18287
+  ],
+  "test_centroid_geometry_control": {
+    "wins": 119,
+    "ties": 2,
+    "losses": 119
+  },
+  "test_family_counts": {
+    "same_witness": 120,
+    "between": 120
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "all": {
+    "qwen_margin": {
+      "pairs": 240,
+      "wins": 114,
+      "ties": 0,
+      "losses": 126,
+      "strict_win_rate": 0.475,
+      "ci95": [
+        0.4083333333333333,
+        0.5416666666666666
+      ],
+      "twins": {
+        "count": 120,
+        "both_correct": {
+          "qwen_margin": {
+            "wins": 27,
+            "accuracy": 0.225,
+            "ci95": [
+              0.15833333333333333,
+              0.2916666666666667
+            ]
+          }
+        }
+      }
+    },
+    "qwen_official_probability": {
+      "pairs": 240,
+      "wins": 111,
+      "ties": 9,
+      "losses": 120,
+      "strict_win_rate": 0.4625,
+      "ci95": [
+        0.3958333333333333,
+        0.5291666666666667
+      ],
+      "twins": {
+        "count": 120,
+        "both_correct": {
+          "qwen_official_probability": {
+            "wins": 26,
+            "accuracy": 0.21666666666666667,
+            "ci95": [
+              0.15,
+              0.2916666666666667
+            ]
+          }
+        }
+      }
+    }
+  },
+  "between": {
+    "qwen_margin": {
+      "pairs": 120,
+      "wins": 67,
+      "ties": 0,
+      "losses": 53,
+      "strict_win_rate": 0.5583333333333333,
+      "ci95": [
+        0.4745762711864407,
+        0.6491447368421052
+      ],
+      "twins": {
+        "count": 60,
+        "both_correct": {
+          "qwen_margin": {
+            "wins": 19,
+            "accuracy": 0.31666666666666665,
+            "ci95": [
+              0.22950819672131148,
+              0.42105263157894735
+            ]
+          }
+        }
+      }
+    },
+    "qwen_official_probability": {
+      "pairs": 120,
+      "wins": 67,
+      "ties": 1,
+      "losses": 52,
+      "strict_win_rate": 0.5583333333333333,
+      "ci95": [
+        0.4745762711864407,
+        0.6491447368421052
+      ],
+      "twins": {
+        "count": 60,
+        "both_correct": {
+          "qwen_official_probability": {
+            "wins": 19,
+            "accuracy": 0.31666666666666665,
+            "ci95": [
+              0.22950819672131148,
+              0.42105263157894735
+            ]
+          }
+        }
+      }
+    }
+  },
+  "same_witness": {
+    "qwen_margin": {
+      "pairs": 120,
+      "wins": 47,
+      "ties": 0,
+      "losses": 73,
+      "strict_win_rate": 0.39166666666666666,
+      "ci95": [
+        0.3016810344827586,
+        0.49193548387096775
+      ],
+      "twins": {
+        "count": 60,
+        "both_correct": {
+          "qwen_margin": {
+            "wins": 8,
+            "accuracy": 0.13333333333333333,
+            "ci95": [
+              0.05,
+              0.22582166768107112
+            ]
+          }
+        }
+      }
+    },
+    "qwen_official_probability": {
+      "pairs": 120,
+      "wins": 44,
+      "ties": 8,
+      "losses": 68,
+      "strict_win_rate": 0.36666666666666664,
+      "ci95": [
+        0.26979166666666665,
+        0.46876201923076916
+      ],
+      "twins": {
+        "count": 60,
+        "both_correct": {
+          "qwen_official_probability": {
+            "wins": 7,
+            "accuracy": 0.11666666666666667,
+            "ci95": [
+              0.03569862155388471,
+              0.20967741935483872
+            ]
+          }
+        }
+      }
+    }
+  },
+  "paired_differences": {
+    "siglip2": {
+      "difference": -0.0375,
+      "ci95": [
+        -0.11666666666666667,
+        0.041666666666666664
+      ]
+    },
+    "detector_bound": {
+      "difference": 0.20833333333333334,
+      "ci95": [
+        0.1375,
+        0.2709374999999994
+      ]
+    }
+  },
+  "run": {
+    "revision": "4bd860ac4f15ad1897a214615cccc700f8f71818",
+    "weights_sha256": "466ec01961061e9d7f804b4fb1625fb6f406106cd1567e026096d4736fa9d5b9",
+    "manifest_sha256": "5d485b9ed2518cf3d1c8f77e423c7ccf52f0a3ab5ddd74e22c99529879547f8a",
+    "device": "mps",
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "dtype": "bfloat16",
+    "attention": "sdpa"
+  }
+}

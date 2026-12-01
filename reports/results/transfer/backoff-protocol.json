@@ -1,0 +1,9 @@
+{
+  "status": "Fixed before calculating combined rankings. The individual COCO and composite method results were already known. The VOC scores and Qwen pair outcomes had not been observed.",
+  "rule": "Sort by descending shared-assignment geometry score, then descending fallback model score, then ascending image ID. Compare with an independent-edge first stage with the same fallback and with each component alone. No weight, calibration, threshold optimization or exclusion of a zero geometry score.",
+  "pair_primary": "All 240 balanced test pairs. Primary fallback is pinned SigLIP2. First-stage diagnostic is OWLv2; repeat with Faster R-CNN. Secondary fallback Qwen3-VL-Reranker-2B when all pair scores are available. Strict preference and both-twins-correct; exact ties never count as wins.",
+  "pair_accounting": "Count calls avoided in a hypothetical uncached two-image decision where geometry is checked first and only exact ties use two secondary image-query scores. This is not measured end-to-end latency or a gallery-wide savings estimate.",
+  "gallery_primary": "On the external VOC protocol compare shared-first plus SigLIP2 against independent-first plus SigLIP2, using identical candidates and exact two-key ordering. Macro AUC against disconnected foils is primary. Positive-only nDCG@10 and set recall@10 are secondary. Evaluate the previous COCO validation panel as a retrospective comparison.",
+  "uncertainty": "Paired block percentile bootstrap with 2000 draws and seed 2026. Use source blocks for composites and unordered noun-multiset groups for gallery queries. Report sparse or single-group panels explicitly. All results are conditional on the sampled gallery.",
+  "generalization": "VOC queries come from boxes using a fixed selection policy. Human-authored language analysis is separate. No human perceptual relevance labels or external user query study are implied."
+}

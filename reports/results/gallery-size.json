@@ -1,0 +1,58 @@
+{
+  "dataset": "COCO 2017 validation captions",
+  "model": "data/local/tinyclip",
+  "model_files_sha256": {
+    "config.json": "c586d856dbd5589b67525db9e791ee0917402405672c7773aead373efb7d7bca",
+    "model.safetensors": "9339ee3d736344d0ddcaa6c03edc9f89688f08caaea5401220885233da726fcc",
+    "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+    "tokenizer.json": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842"
+  },
+  "index_sha256": "3e86c1451ab4acf22dfb5e9aaf7aa536e5673787bc9f9cb8c6837450b8e4e8c2",
+  "annotations_sha256": "afe3b30e403dd7f228e2373023abbd60042a6e10ec6874d3652df034d289ebb9",
+  "full_ids_sha256": "167bb2ec347383996936c190ef6809f1dab5f621c29cb6b293f24eb4f71e251b",
+  "subset_ids_sha256": "828bedecca05f401f0a23b080aeb809314ecd98f718da82f77a1c742948c1f69",
+  "full_images": 5000,
+  "subset_images": 1000,
+  "queries": 5003,
+  "seed": 2026,
+  "batch_size": 64,
+  "device": "mps",
+  "python": "3.11.16",
+  "packages": {
+    "numpy": "2.4.6",
+    "faiss-cpu": "1.16.0",
+    "torch": "2.15.0",
+    "transformers": "4.57.6"
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_unit": "paired source image, caption-weighted recall; fixed sampled gallery",
+  "metrics": {
+    "recall@1": {
+      "subset": 0.41255246851888866,
+      "full": 0.23345992404557267,
+      "delta_full_minus_subset": -0.17909254447331602,
+      "delta_ci95": [
+        -0.19272483806477408,
+        -0.16493320221381763
+      ]
+    },
+    "recall@5": {
+      "subset": 0.718768738756746,
+      "full": 0.46112332600439737,
+      "delta_full_minus_subset": -0.2576454127523486,
+      "delta_ci95": [
+        -0.27392744246161516,
+        -0.242254647211673
+      ]
+    },
+    "recall@10": {
+      "subset": 0.841495102938237,
+      "full": 0.5852488506895862,
+      "delta_full_minus_subset": -0.25624625224865083,
+      "delta_ci95": [
+        -0.2721319524138397,
+        -0.24030027749140107
+      ]
+    }
+  }
+}

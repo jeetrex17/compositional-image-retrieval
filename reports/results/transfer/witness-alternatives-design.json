@@ -1,0 +1,8 @@
+{
+  "status": "Declared after inspecting the COCO selected-witness summary, before inspecting VOC selected-witness outcomes. Treat COCO as exploratory and VOC as the prespecified transfer check.",
+  "cohort": "Same top ten shared-score results per query. Restrict this decomposition to retrieved images in the frozen positive set.",
+  "correct_selected": "The displayed a,b,c slots jointly match a valid annotated chain under witness-design.json.",
+  "correct_alternative_only": "The displayed slots are unconfirmed, but at least one alternative injective assignment over the same image's existing 16 quantized category/confidence/box slots has strictly positive score under the original query, and jointly matches three distinct eligible GT boxes of the correct classes at IoU>=0.50 satisfying the original 5% geometry.",
+  "no_compatible_retained_assignment": "No positively scoring assignment over the retained slots and no compatible annotated chain satisfy that criterion together. Covers detection, localization, compression/packing, duplicates and incomplete labels; does not identify which was responsible.",
+  "check": "Every confirmed displayed witness must have a compatible assignment in the retained index. Recompute displayed evidence and compare with archived witness audit before applying the decomposition."
+}

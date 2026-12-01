@@ -1,0 +1,23 @@
+{
+  "query_file": "data/local/relations/coco-prereg-cjaiwsj9/queries.jsonl",
+  "query_sha256": "526c1facf7ac6e293d02a9ae3c011ecfac8674e10db1027ac90e0d5717bef430",
+  "index_sha256": "72443a4199cec6d2cd4a57a6a8d3d7c5de5b970b63e2b8474ea1636b208c8b7c",
+  "protocol": "One warmup pass in source order, 5 shuffled paired-query passes using NumPy PCG64 seed 2026, persistent local httpx Client. Start before GET, end after consuming JSON; JPEG/render excluded. Full exhaustive scores, ordered IDs and both witness boxes separately checked after each call.",
+  "gallery_size": 5000,
+  "method": "regions",
+  "k": 10,
+  "queries": 34,
+  "seed": 2026,
+  "warmup_queries": 34,
+  "measured_requests": 170,
+  "median_ms": 7.016146,
+  "p95_ms": 27.70282934999999,
+  "min_hits": 10,
+  "max_hits": 10,
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "versions": {
+    "uvicorn": "0.55.0",
+    "numpy": "2.4.6",
+    "httpx": "0.29.0"
+  }
+}

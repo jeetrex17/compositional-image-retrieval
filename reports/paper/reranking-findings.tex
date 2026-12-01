@@ -1,0 +1,14 @@
+\begin{table}[h!]\centering\small
+\caption{Reranking exactly the same 87 query--photo candidates on VOC. Each of the eight queries receives equal weight. These scores describe a candidate set constructed from annotations.}\label{tab:matched}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Method & Foil AUC & nDCG@5\\\midrule
+Independent edges & .323 & .520\\
+SigLIP2-B/16 & .404 & .298\\
+Qwen3-VL-Reranker-2B, full query & .557 & .440\\
+Shared assignment & .792 & .796\\\bottomrule
+\end{tabular*}
+\end{table}
+
+The panel contains 31 positive, 24 disconnected and 32 other noun-sharing query--photo combinations over 84 distinct photos. Native Qwen probabilities give .552 AUC and .432 nDCG@5. The effect size for shared assignment versus the primary Qwen score is .234 AUC. Four queries on each axis were selected without reference to model outcomes. With the same nouns and counts but with relational words removed, Qwen scores .435 AUC and .351 nDCG@5. The full query gains .122 AUC; the eight-group two-sided sign-flip reference is .125. The small panel leaves considerable uncertainty about how often relation wording helps.
+
+On the edited pairs Qwen wins 114/240 (47.5\%, block interval 40.8--54.2\%) and answers both questions in 27/120 twins. Native scores yield 111 wins, nine ties and 120 losses. Using Qwen only to resolve OWLv2 geometry ties gives 143/240 strict wins and 48/120 correct twins. Independent geometry with the same fallback gives 129/240. Qwen alone wins 67/120 between cases and 47/120 cases that require two clauses to refer to the same instance.

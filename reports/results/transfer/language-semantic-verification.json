@@ -1,0 +1,598 @@
+{
+  "first_30_counts": {
+    "no": 17,
+    "ambiguous": 7,
+    "yes": 6
+  },
+  "three_box_85_counts": {
+    "ambiguous": 41,
+    "yes": 17,
+    "no": 27
+  },
+  "within_85_clear_target_cases": {
+    "captions": 17,
+    "distinct_photos": 17,
+    "horizontal": 16,
+    "horizontal_5pct": 14
+  },
+  "first_30_text_review": [
+    {
+      "image_id": "5972945043",
+      "line": 3,
+      "code": "no"
+    },
+    {
+      "image_id": "5869269064",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "1067675215",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "5191902508",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2421340833",
+      "line": 3,
+      "code": "no"
+    },
+    {
+      "image_id": "2504704808",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "3268428191",
+      "line": 5,
+      "code": "no"
+    },
+    {
+      "image_id": "4494936715",
+      "line": 4,
+      "code": "yes"
+    },
+    {
+      "image_id": "2245916742",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "4760159167",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "8158019748",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "695851277",
+      "line": 1,
+      "code": "yes"
+    },
+    {
+      "image_id": "4814816650",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "4757663654",
+      "line": 2,
+      "code": "yes"
+    },
+    {
+      "image_id": "429499185",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "408986190",
+      "line": 3,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2583217692",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "3182490419",
+      "line": 3,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "3036641436",
+      "line": 4,
+      "code": "yes"
+    },
+    {
+      "image_id": "2119381041",
+      "line": 4,
+      "code": "yes"
+    },
+    {
+      "image_id": "1829597760",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "2305872258",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2773474615",
+      "line": 5,
+      "code": "yes"
+    },
+    {
+      "image_id": "4492480277",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "7984431466",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2674742398",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "190878894",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "2077063153",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "421706022",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "4430466345",
+      "line": 1,
+      "code": "no"
+    }
+  ],
+  "all_85_text_review": [
+    {
+      "image_id": "4937770903",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "188043055",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "3232237447",
+      "line": 3,
+      "code": "yes"
+    },
+    {
+      "image_id": "506367606",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "973353650",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "695851277",
+      "line": 1,
+      "code": "yes"
+    },
+    {
+      "image_id": "7984431466",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2578289278",
+      "line": 3,
+      "code": "no"
+    },
+    {
+      "image_id": "3036641436",
+      "line": 4,
+      "code": "yes"
+    },
+    {
+      "image_id": "3182490419",
+      "line": 3,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "472925731",
+      "line": 4,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "4811895528",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "6206340700",
+      "line": 1,
+      "code": "yes"
+    },
+    {
+      "image_id": "4494936715",
+      "line": 4,
+      "code": "yes"
+    },
+    {
+      "image_id": "4937770903",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "1679732375",
+      "line": 3,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2245916742",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "876493846",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "4914994391",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2074686457",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "134973484",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "8158019748",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "1604496657",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2419591925",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "408986190",
+      "line": 4,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "4757663654",
+      "line": 2,
+      "code": "yes"
+    },
+    {
+      "image_id": "2663736862",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2616224337",
+      "line": 3,
+      "code": "no"
+    },
+    {
+      "image_id": "2330310763",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "190878894",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "408986190",
+      "line": 3,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "429499185",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "2654018684",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "4635113623",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "394563330",
+      "line": 2,
+      "code": "yes"
+    },
+    {
+      "image_id": "3356642567",
+      "line": 4,
+      "code": "yes"
+    },
+    {
+      "image_id": "2421340833",
+      "line": 3,
+      "code": "no"
+    },
+    {
+      "image_id": "6939396159",
+      "line": 4,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2245916742",
+      "line": 2,
+      "code": "yes"
+    },
+    {
+      "image_id": "3116379964",
+      "line": 1,
+      "code": "yes"
+    },
+    {
+      "image_id": "188043055",
+      "line": 3,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "4628572465",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "3992015885",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2968885599",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "973353650",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2402088539",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "3068994801",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "3977907058",
+      "line": 3,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2562166462",
+      "line": 5,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "4799652268",
+      "line": 3,
+      "code": "no"
+    },
+    {
+      "image_id": "472925731",
+      "line": 5,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "3935633359",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "4924679654",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "4911612023",
+      "line": 3,
+      "code": "yes"
+    },
+    {
+      "image_id": "454709143",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "876493846",
+      "line": 2,
+      "code": "yes"
+    },
+    {
+      "image_id": "4857617461",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "2818419321",
+      "line": 3,
+      "code": "yes"
+    },
+    {
+      "image_id": "185404966",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "4543755321",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "4466645345",
+      "line": 3,
+      "code": "no"
+    },
+    {
+      "image_id": "2119381041",
+      "line": 4,
+      "code": "yes"
+    },
+    {
+      "image_id": "2567145979",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "7146078471",
+      "line": 4,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "2572584029",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "7558058046",
+      "line": 1,
+      "code": "yes"
+    },
+    {
+      "image_id": "2773474615",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "4619702530",
+      "line": 1,
+      "code": "yes"
+    },
+    {
+      "image_id": "3084034954",
+      "line": 3,
+      "code": "yes"
+    },
+    {
+      "image_id": "4494936715",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "2466712155",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "472925731",
+      "line": 2,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "522214663",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "4889307357",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "1344692842",
+      "line": 4,
+      "code": "no"
+    },
+    {
+      "image_id": "3157622277",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "815909075",
+      "line": 5,
+      "code": "no"
+    },
+    {
+      "image_id": "429174232",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "4049278176",
+      "line": 4,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "239112510",
+      "line": 2,
+      "code": "no"
+    },
+    {
+      "image_id": "5191902508",
+      "line": 1,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "3014169370",
+      "line": 4,
+      "code": "no"
+    },
+    {
+      "image_id": "408986190",
+      "line": 5,
+      "code": "ambiguous"
+    },
+    {
+      "image_id": "4492480277",
+      "line": 1,
+      "code": "no"
+    },
+    {
+      "image_id": "3014169370",
+      "line": 3,
+      "code": "no"
+    }
+  ],
+  "labeler": "One model-assisted, text-only review with source image IDs and geometry withheld during coding. No human verification or new judgments of photographic relevance. A yes requires an explicit physical target between the stated anchors, ambiguity is retained when the preposition can also attach to another phrase. Geometry-positive counts are diagnostic, post hoc, and conditional on this selection."
+}

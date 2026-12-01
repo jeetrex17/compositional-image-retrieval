@@ -1,0 +1,33 @@
+{
+  "source": "Frozen balanced benchmark test media",
+  "items": 480,
+  "digest_schema": "For every item in the SHA-ordered input list, append UTF-8 relative path, a null byte, then 32-byte SHA-256 of photo file; SHA-256 of concatenation.",
+  "ordered_payloads_sha256": "7c58280fb8c66a2cb4bdea9cd0e0ce86699c1c82b3874d553647da1be3c37492",
+  "resolution": [
+    640,
+    480
+  ],
+  "mode": "RGB",
+  "prompt_equivalence": {
+    "comparison": "Unmodified official Python text/image formatter plus default template vs pinned reranker.jinja serialization",
+    "composite_unique_captions": 228,
+    "voc_unique_original_captions": 8,
+    "voc_unique_noun_only_captions": 8,
+    "unique_serialized_prompts": 244,
+    "all_byte_identical": true,
+    "file_names_absent": true
+  },
+  "image_equivalence": {
+    "upstream_qwen_vl_utils": "0.0.14",
+    "unique_photos": 564,
+    "all_resized_pixels_exact": true,
+    "systematic_model_input_probes": 26,
+    "all_input_tensors_exact": true,
+    "tensor_keys": [
+      "attention_mask",
+      "image_grid_thw",
+      "input_ids",
+      "pixel_values"
+    ]
+  }
+}

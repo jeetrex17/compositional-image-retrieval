@@ -1,0 +1,973 @@
+{
+  "vcoco_revision": "489cc4db74f2f10ab4b134f67da3874afbf245ab",
+  "vcoco_test_images": 4946,
+  "coco_gallery_images": 5000,
+  "overlap": 579,
+  "seed": 2026,
+  "max_pairs": 64,
+  "max_per_stratum": 3,
+  "pairs": [
+    {
+      "object": "cake",
+      "verbs": [
+        "eat",
+        "hold"
+      ],
+      "images": [
+        368752,
+        231879
+      ],
+      "prompts": [
+        "a person eating the cake",
+        "a person holding the cake"
+      ]
+    },
+    {
+      "object": "skateboard",
+      "verbs": [
+        "hold",
+        "look"
+      ],
+      "images": [
+        455555,
+        65350
+      ],
+      "prompts": [
+        "a person holding the skateboard",
+        "a person looking at the skateboard"
+      ]
+    },
+    {
+      "object": "cell phone",
+      "verbs": [
+        "carry",
+        "look"
+      ],
+      "images": [
+        100624,
+        89648
+      ],
+      "prompts": [
+        "a person carrying the cell phone",
+        "a person looking at the cell phone"
+      ]
+    },
+    {
+      "object": "surfboard",
+      "verbs": [
+        "hold",
+        "surf"
+      ],
+      "images": [
+        425702,
+        482735
+      ],
+      "prompts": [
+        "a person holding the surfboard",
+        "a person surfing on the surfboard"
+      ]
+    },
+    {
+      "object": "snowboard",
+      "verbs": [
+        "hold",
+        "snowboard"
+      ],
+      "images": [
+        378244,
+        97278
+      ],
+      "prompts": [
+        "a person holding the snowboard",
+        "a person snowboarding on the snowboard"
+      ]
+    },
+    {
+      "object": "frisbee",
+      "verbs": [
+        "catch",
+        "look"
+      ],
+      "images": [
+        409198,
+        223955
+      ],
+      "prompts": [
+        "a person catching the frisbee",
+        "a person looking at the frisbee"
+      ]
+    },
+    {
+      "object": "sports ball",
+      "verbs": [
+        "hold",
+        "kick"
+      ],
+      "images": [
+        345466,
+        479953
+      ],
+      "prompts": [
+        "a person holding the sports ball",
+        "a person kicking the sports ball"
+      ]
+    },
+    {
+      "object": "sports ball",
+      "verbs": [
+        "look",
+        "throw"
+      ],
+      "images": [
+        74092,
+        434548
+      ],
+      "prompts": [
+        "a person looking at the sports ball",
+        "a person throwing the sports ball"
+      ]
+    },
+    {
+      "object": "frisbee",
+      "verbs": [
+        "catch",
+        "throw"
+      ],
+      "images": [
+        328238,
+        325991
+      ],
+      "prompts": [
+        "a person catching the frisbee",
+        "a person throwing the frisbee"
+      ]
+    },
+    {
+      "object": "surfboard",
+      "verbs": [
+        "carry",
+        "jump"
+      ],
+      "images": [
+        246883,
+        6460
+      ],
+      "prompts": [
+        "a person carrying the surfboard",
+        "a person jumping with the surfboard"
+      ]
+    },
+    {
+      "object": "sports ball",
+      "verbs": [
+        "kick",
+        "throw"
+      ],
+      "images": [
+        559842,
+        430961
+      ],
+      "prompts": [
+        "a person kicking the sports ball",
+        "a person throwing the sports ball"
+      ]
+    },
+    {
+      "object": "sports ball",
+      "verbs": [
+        "kick",
+        "look"
+      ],
+      "images": [
+        371552,
+        261732
+      ],
+      "prompts": [
+        "a person kicking the sports ball",
+        "a person looking at the sports ball"
+      ]
+    },
+    {
+      "object": "laptop",
+      "verbs": [
+        "look",
+        "work_on_computer"
+      ],
+      "images": [
+        477805,
+        166478
+      ],
+      "prompts": [
+        "a person looking at the laptop",
+        "a person working on the laptop"
+      ]
+    },
+    {
+      "object": "book",
+      "verbs": [
+        "look",
+        "read"
+      ],
+      "images": [
+        531036,
+        578545
+      ],
+      "prompts": [
+        "a person looking at the book",
+        "a person reading the book"
+      ]
+    },
+    {
+      "object": "wine glass",
+      "verbs": [
+        "drink",
+        "look"
+      ],
+      "images": [
+        425361,
+        417632
+      ],
+      "prompts": [
+        "a person drinking from the wine glass",
+        "a person looking at the wine glass"
+      ]
+    },
+    {
+      "object": "bench",
+      "verbs": [
+        "lay",
+        "sit"
+      ],
+      "images": [
+        30828,
+        459153
+      ],
+      "prompts": [
+        "a person lying on the bench",
+        "a person sitting on the bench"
+      ]
+    },
+    {
+      "object": "cup",
+      "verbs": [
+        "drink",
+        "look"
+      ],
+      "images": [
+        276055,
+        203629
+      ],
+      "prompts": [
+        "a person drinking from the cup",
+        "a person looking at the cup"
+      ]
+    },
+    {
+      "object": "sandwich",
+      "verbs": [
+        "eat",
+        "look"
+      ],
+      "images": [
+        25386,
+        341828
+      ],
+      "prompts": [
+        "a person eating the sandwich",
+        "a person looking at the sandwich"
+      ]
+    },
+    {
+      "object": "surfboard",
+      "verbs": [
+        "carry",
+        "look"
+      ],
+      "images": [
+        489339,
+        190007
+      ],
+      "prompts": [
+        "a person carrying the surfboard",
+        "a person looking at the surfboard"
+      ]
+    },
+    {
+      "object": "bed",
+      "verbs": [
+        "lay",
+        "sit"
+      ],
+      "images": [
+        317999,
+        451155
+      ],
+      "prompts": [
+        "a person lying on the bed",
+        "a person sitting on the bed"
+      ]
+    },
+    {
+      "object": "surfboard",
+      "verbs": [
+        "hold",
+        "jump"
+      ],
+      "images": [
+        516173,
+        263403
+      ],
+      "prompts": [
+        "a person holding the surfboard",
+        "a person jumping with the surfboard"
+      ]
+    },
+    {
+      "object": "couch",
+      "verbs": [
+        "lay",
+        "sit"
+      ],
+      "images": [
+        251572,
+        565877
+      ],
+      "prompts": [
+        "a person lying on the couch",
+        "a person sitting on the couch"
+      ]
+    },
+    {
+      "object": "sports ball",
+      "verbs": [
+        "catch",
+        "throw"
+      ],
+      "images": [
+        515982,
+        452515
+      ],
+      "prompts": [
+        "a person catching the sports ball",
+        "a person throwing the sports ball"
+      ]
+    },
+    {
+      "object": "handbag",
+      "verbs": [
+        "carry",
+        "look"
+      ],
+      "images": [
+        147740,
+        398377
+      ],
+      "prompts": [
+        "a person carrying the handbag",
+        "a person looking at the handbag"
+      ]
+    },
+    {
+      "object": "sports ball",
+      "verbs": [
+        "catch",
+        "hold"
+      ],
+      "images": [
+        451879,
+        515579
+      ],
+      "prompts": [
+        "a person catching the sports ball",
+        "a person holding the sports ball"
+      ]
+    },
+    {
+      "object": "surfboard",
+      "verbs": [
+        "hold",
+        "look"
+      ],
+      "images": [
+        380711,
+        230819
+      ],
+      "prompts": [
+        "a person holding the surfboard",
+        "a person looking at the surfboard"
+      ]
+    },
+    {
+      "object": "suitcase",
+      "verbs": [
+        "carry",
+        "sit"
+      ],
+      "images": [
+        12280,
+        55150
+      ],
+      "prompts": [
+        "a person carrying the suitcase",
+        "a person sitting on the suitcase"
+      ]
+    },
+    {
+      "object": "handbag",
+      "verbs": [
+        "carry",
+        "hold"
+      ],
+      "images": [
+        329041,
+        222118
+      ],
+      "prompts": [
+        "a person carrying the handbag",
+        "a person holding the handbag"
+      ]
+    },
+    {
+      "object": "frisbee",
+      "verbs": [
+        "look",
+        "throw"
+      ],
+      "images": [
+        153229,
+        572900
+      ],
+      "prompts": [
+        "a person looking at the frisbee",
+        "a person throwing the frisbee"
+      ]
+    },
+    {
+      "object": "surfboard",
+      "verbs": [
+        "jump",
+        "look"
+      ],
+      "images": [
+        331604,
+        490171
+      ],
+      "prompts": [
+        "a person jumping with the surfboard",
+        "a person looking at the surfboard"
+      ]
+    },
+    {
+      "object": "snowboard",
+      "verbs": [
+        "hold",
+        "jump"
+      ],
+      "images": [
+        341719,
+        407650
+      ],
+      "prompts": [
+        "a person holding the snowboard",
+        "a person jumping with the snowboard"
+      ]
+    },
+    {
+      "object": "sports ball",
+      "verbs": [
+        "catch",
+        "kick"
+      ],
+      "images": [
+        187055,
+        438862
+      ],
+      "prompts": [
+        "a person catching the sports ball",
+        "a person kicking the sports ball"
+      ]
+    },
+    {
+      "object": "frisbee",
+      "verbs": [
+        "catch",
+        "hold"
+      ],
+      "images": [
+        163118,
+        328337
+      ],
+      "prompts": [
+        "a person catching the frisbee",
+        "a person holding the frisbee"
+      ]
+    },
+    {
+      "object": "surfboard",
+      "verbs": [
+        "carry",
+        "surf"
+      ],
+      "images": [
+        364557,
+        334530
+      ],
+      "prompts": [
+        "a person carrying the surfboard",
+        "a person surfing on the surfboard"
+      ]
+    },
+    {
+      "object": "cake",
+      "verbs": [
+        "eat",
+        "look"
+      ],
+      "images": [
+        321214,
+        144003
+      ],
+      "prompts": [
+        "a person eating the cake",
+        "a person looking at the cake"
+      ]
+    },
+    {
+      "object": "cell phone",
+      "verbs": [
+        "hold",
+        "talk_on_phone"
+      ],
+      "images": [
+        119365,
+        71938
+      ],
+      "prompts": [
+        "a person holding the cell phone",
+        "a person talking on the cell phone"
+      ]
+    },
+    {
+      "object": "skateboard",
+      "verbs": [
+        "look",
+        "skateboard"
+      ],
+      "images": [
+        25096,
+        476258
+      ],
+      "prompts": [
+        "a person looking at the skateboard",
+        "a person skateboarding on the skateboard"
+      ]
+    },
+    {
+      "object": "horse",
+      "verbs": [
+        "hold",
+        "look"
+      ],
+      "images": [
+        275392,
+        492282
+      ],
+      "prompts": [
+        "a person holding the horse",
+        "a person looking at the horse"
+      ]
+    },
+    {
+      "object": "skateboard",
+      "verbs": [
+        "hold",
+        "skateboard"
+      ],
+      "images": [
+        304180,
+        71877
+      ],
+      "prompts": [
+        "a person holding the skateboard",
+        "a person skateboarding on the skateboard"
+      ]
+    },
+    {
+      "object": "skateboard",
+      "verbs": [
+        "jump",
+        "look"
+      ],
+      "images": [
+        535306,
+        87476
+      ],
+      "prompts": [
+        "a person jumping with the skateboard",
+        "a person looking at the skateboard"
+      ]
+    },
+    {
+      "object": "backpack",
+      "verbs": [
+        "carry",
+        "hold"
+      ],
+      "images": [
+        412894,
+        470779
+      ],
+      "prompts": [
+        "a person carrying the backpack",
+        "a person holding the backpack"
+      ]
+    },
+    {
+      "object": "pizza",
+      "verbs": [
+        "eat",
+        "look"
+      ],
+      "images": [
+        382125,
+        246436
+      ],
+      "prompts": [
+        "a person eating the pizza",
+        "a person looking at the pizza"
+      ]
+    },
+    {
+      "object": "laptop",
+      "verbs": [
+        "hold",
+        "look"
+      ],
+      "images": [
+        504074,
+        306139
+      ],
+      "prompts": [
+        "a person holding the laptop",
+        "a person looking at the laptop"
+      ]
+    },
+    {
+      "object": "frisbee",
+      "verbs": [
+        "hold",
+        "throw"
+      ],
+      "images": [
+        319184,
+        269316
+      ],
+      "prompts": [
+        "a person holding the frisbee",
+        "a person throwing the frisbee"
+      ]
+    },
+    {
+      "object": "frisbee",
+      "verbs": [
+        "hold",
+        "look"
+      ],
+      "images": [
+        401244,
+        82986
+      ],
+      "prompts": [
+        "a person holding the frisbee",
+        "a person looking at the frisbee"
+      ]
+    },
+    {
+      "object": "cell phone",
+      "verbs": [
+        "look",
+        "talk_on_phone"
+      ],
+      "images": [
+        326970,
+        48564
+      ],
+      "prompts": [
+        "a person looking at the cell phone",
+        "a person talking on the cell phone"
+      ]
+    },
+    {
+      "object": "snowboard",
+      "verbs": [
+        "jump",
+        "look"
+      ],
+      "images": [
+        37689,
+        451043
+      ],
+      "prompts": [
+        "a person jumping with the snowboard",
+        "a person looking at the snowboard"
+      ]
+    },
+    {
+      "object": "banana",
+      "verbs": [
+        "carry",
+        "eat"
+      ],
+      "images": [
+        453708,
+        550714
+      ],
+      "prompts": [
+        "a person carrying the banana",
+        "a person eating the banana"
+      ]
+    },
+    {
+      "object": "dining table",
+      "verbs": [
+        "hold",
+        "look"
+      ],
+      "images": [
+        177489,
+        356424
+      ],
+      "prompts": [
+        "a person holding the dining table",
+        "a person looking at the dining table"
+      ]
+    },
+    {
+      "object": "dog",
+      "verbs": [
+        "carry",
+        "look"
+      ],
+      "images": [
+        140203,
+        107226
+      ],
+      "prompts": [
+        "a person carrying the dog",
+        "a person looking at the dog"
+      ]
+    },
+    {
+      "object": "cell phone",
+      "verbs": [
+        "carry",
+        "look"
+      ],
+      "images": [
+        388903,
+        380913
+      ],
+      "prompts": [
+        "a person carrying the cell phone",
+        "a person looking at the cell phone"
+      ]
+    },
+    {
+      "object": "surfboard",
+      "verbs": [
+        "hold",
+        "surf"
+      ],
+      "images": [
+        193674,
+        390246
+      ],
+      "prompts": [
+        "a person holding the surfboard",
+        "a person surfing on the surfboard"
+      ]
+    },
+    {
+      "object": "frisbee",
+      "verbs": [
+        "catch",
+        "throw"
+      ],
+      "images": [
+        127263,
+        568213
+      ],
+      "prompts": [
+        "a person catching the frisbee",
+        "a person throwing the frisbee"
+      ]
+    },
+    {
+      "object": "sports ball",
+      "verbs": [
+        "kick",
+        "throw"
+      ],
+      "images": [
+        225405,
+        37988
+      ],
+      "prompts": [
+        "a person kicking the sports ball",
+        "a person throwing the sports ball"
+      ]
+    },
+    {
+      "object": "sports ball",
+      "verbs": [
+        "kick",
+        "look"
+      ],
+      "images": [
+        135604,
+        440184
+      ],
+      "prompts": [
+        "a person kicking the sports ball",
+        "a person looking at the sports ball"
+      ]
+    },
+    {
+      "object": "laptop",
+      "verbs": [
+        "look",
+        "work_on_computer"
+      ],
+      "images": [
+        393569,
+        524456
+      ],
+      "prompts": [
+        "a person looking at the laptop",
+        "a person working on the laptop"
+      ]
+    },
+    {
+      "object": "book",
+      "verbs": [
+        "look",
+        "read"
+      ],
+      "images": [
+        536038,
+        172617
+      ],
+      "prompts": [
+        "a person looking at the book",
+        "a person reading the book"
+      ]
+    },
+    {
+      "object": "cup",
+      "verbs": [
+        "drink",
+        "look"
+      ],
+      "images": [
+        347254,
+        284764
+      ],
+      "prompts": [
+        "a person drinking from the cup",
+        "a person looking at the cup"
+      ]
+    },
+    {
+      "object": "bed",
+      "verbs": [
+        "lay",
+        "sit"
+      ],
+      "images": [
+        415882,
+        51610
+      ],
+      "prompts": [
+        "a person lying on the bed",
+        "a person sitting on the bed"
+      ]
+    },
+    {
+      "object": "surfboard",
+      "verbs": [
+        "hold",
+        "look"
+      ],
+      "images": [
+        389197,
+        498807
+      ],
+      "prompts": [
+        "a person holding the surfboard",
+        "a person looking at the surfboard"
+      ]
+    },
+    {
+      "object": "frisbee",
+      "verbs": [
+        "look",
+        "throw"
+      ],
+      "images": [
+        509403,
+        343803
+      ],
+      "prompts": [
+        "a person looking at the frisbee",
+        "a person throwing the frisbee"
+      ]
+    },
+    {
+      "object": "frisbee",
+      "verbs": [
+        "catch",
+        "hold"
+      ],
+      "images": [
+        342971,
+        283520
+      ],
+      "prompts": [
+        "a person catching the frisbee",
+        "a person holding the frisbee"
+      ]
+    },
+    {
+      "object": "cake",
+      "verbs": [
+        "eat",
+        "look"
+      ],
+      "images": [
+        47801,
+        350679
+      ],
+      "prompts": [
+        "a person eating the cake",
+        "a person looking at the cake"
+      ]
+    },
+    {
+      "object": "horse",
+      "verbs": [
+        "hold",
+        "look"
+      ],
+      "images": [
+        276024,
+        547886
+      ],
+      "prompts": [
+        "a person holding the horse",
+        "a person looking at the horse"
+      ]
+    }
+  ],
+  "selection": "Distinct photos, shared role noun, positive target verb; no annotated agent has the opposing verb in that image.",
+  "primary": "Change in strict text-to-image success from whole BLIP to an equal mean of whole and predicted union-crop BLIP. Missing boxes fall back to full."
+}

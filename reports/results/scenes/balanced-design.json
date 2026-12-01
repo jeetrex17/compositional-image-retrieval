@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "seed": 2026,
+  "size": [
+    640,
+    480
+  ],
+  "pairs": 300,
+  "images": 600,
+  "splits": {
+    "dev": 60,
+    "test": 240
+  },
+  "families": {
+    "same_witness": 150,
+    "between": 150
+  },
+  "source_blocks": 30,
+  "unique_source_photos": 583,
+  "source_license": {
+    "url": "http://creativecommons.org/licenses/by/2.0/",
+    "id": 4,
+    "name": "Attribution License"
+  },
+  "manifest_sha256": "5d485b9ed2518cf3d1c8f77e423c7ccf52f0a3ab5ddd74e22c99529879547f8a",
+  "image_format": "Lossless RGB PNG. Segmented photographic cutouts on two distinct low-clutter photographic crops per twin. Within each pair a single cutout is translated.",
+  "source_partition": "Seeded permutation of sorted CC BY 2.0 COCO validation source IDs distributed round-robin to disjoint blocks. No source is shared between blocks. A background has no COCO annotation for any queried category.",
+  "limitations": "These are composites assembled from COCO photographs. Layout biases, cutout edges and unannotated incidental objects may affect results. Figure metadata and staged substitutions do not establish generalization to other image sources.",
+  "semantic_twins": 150,
+  "design": "After a foreground-centroid shortcut was discovered in v1, v2 was fixed before v2 model scoring. Every twin uses the same five foreground assets, exact sizes and positions in both movement states. Each asks a different query, with the opposite state correct. Backgrounds are sampled once without replacement and held fixed within each pair.",
+  "uncertainty": "Twins remain in the same disjoint source block. Resample entire source blocks."
+}

@@ -1,0 +1,426 @@
+{
+  "overall": {
+    "pairs": 240,
+    "source_blocks": 24,
+    "scores": {
+      "oracle_bound": {
+        "wins": 240,
+        "ties": 0,
+        "losses": 0,
+        "accuracy": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "oracle_independent": {
+        "wins": 120,
+        "ties": 120,
+        "losses": 0,
+        "accuracy": 0.5,
+        "ci95": [
+          0.4583333333333333,
+          0.5416666666666666
+        ]
+      },
+      "detector_bound": {
+        "wins": 16,
+        "ties": 223,
+        "losses": 1,
+        "accuracy": 0.06666666666666667,
+        "ci95": [
+          0.0375,
+          0.1
+        ]
+      },
+      "detector_independent": {
+        "wins": 14,
+        "ties": 221,
+        "losses": 5,
+        "accuracy": 0.058333333333333334,
+        "ci95": [
+          0.025,
+          0.09166666666666666
+        ]
+      },
+      "siglip2": {
+        "wins": 123,
+        "ties": 0,
+        "losses": 117,
+        "accuracy": 0.5125,
+        "ci95": [
+          0.4625,
+          0.5625
+        ]
+      }
+    },
+    "by_detector_coverage": {
+      "all_query_classes_in_both": {
+        "covered": {
+          "pairs": 18,
+          "detector_bound_wins": 14,
+          "detector_independent_wins": 11
+        },
+        "uncovered": {
+          "pairs": 222,
+          "detector_bound_wins": 2,
+          "detector_independent_wins": 3
+        }
+      },
+      "all_pasted_instances_localized_in_both": {
+        "covered": {
+          "pairs": 2,
+          "detector_bound_wins": 2,
+          "detector_independent_wins": 1
+        },
+        "uncovered": {
+          "pairs": 238,
+          "detector_bound_wins": 14,
+          "detector_independent_wins": 13
+        }
+      }
+    },
+    "twins": {
+      "count": 120,
+      "both_correct": {
+        "oracle_bound": {
+          "wins": 120,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "oracle_independent": {
+          "wins": 60,
+          "accuracy": 0.5,
+          "ci95": [
+            0.4583333333333333,
+            0.5416666666666666
+          ]
+        },
+        "detector_bound": {
+          "wins": 1,
+          "accuracy": 0.008333333333333333,
+          "ci95": [
+            0.0,
+            0.025
+          ]
+        },
+        "detector_independent": {
+          "wins": 1,
+          "accuracy": 0.008333333333333333,
+          "ci95": [
+            0.0,
+            0.025
+          ]
+        },
+        "siglip2": {
+          "wins": 29,
+          "accuracy": 0.24166666666666667,
+          "ci95": [
+            0.175,
+            0.30833333333333335
+          ]
+        }
+      }
+    },
+    "images_with_all_pasted_instances_localized": 4,
+    "pairs_with_all_pasted_instances_localized": 2,
+    "both_images_have_all_query_classes": 18,
+    "paired_bound_minus_independent": {
+      "delta": 0.008333333333333333,
+      "wins": 3,
+      "losses": 1,
+      "ci95": [
+        -0.008333333333333333,
+        0.025
+      ]
+    }
+  },
+  "by_family": {
+    "between": {
+      "pairs": 120,
+      "source_blocks": 24,
+      "scores": {
+        "oracle_bound": {
+          "wins": 120,
+          "ties": 0,
+          "losses": 0,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "oracle_independent": {
+          "wins": 120,
+          "ties": 0,
+          "losses": 0,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "detector_bound": {
+          "wins": 5,
+          "ties": 114,
+          "losses": 1,
+          "accuracy": 0.041666666666666664,
+          "ci95": [
+            0.00819672131147541,
+            0.08594423491379306
+          ]
+        },
+        "detector_independent": {
+          "wins": 6,
+          "ties": 113,
+          "losses": 1,
+          "accuracy": 0.05,
+          "ci95": [
+            0.015384615384615385,
+            0.09482758620689655
+          ]
+        },
+        "siglip2": {
+          "wins": 55,
+          "ties": 0,
+          "losses": 65,
+          "accuracy": 0.4583333333333333,
+          "ci95": [
+            0.375,
+            0.5363636363636364
+          ]
+        }
+      },
+      "by_detector_coverage": {
+        "all_query_classes_in_both": {
+          "covered": {
+            "pairs": 6,
+            "detector_bound_wins": 4,
+            "detector_independent_wins": 4
+          },
+          "uncovered": {
+            "pairs": 114,
+            "detector_bound_wins": 1,
+            "detector_independent_wins": 2
+          }
+        },
+        "all_pasted_instances_localized_in_both": {
+          "covered": {
+            "pairs": 0,
+            "detector_bound_wins": 0,
+            "detector_independent_wins": 0
+          },
+          "uncovered": {
+            "pairs": 120,
+            "detector_bound_wins": 5,
+            "detector_independent_wins": 6
+          }
+        }
+      },
+      "twins": {
+        "count": 60,
+        "both_correct": {
+          "oracle_bound": {
+            "wins": 60,
+            "accuracy": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "oracle_independent": {
+            "wins": 60,
+            "accuracy": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "detector_bound": {
+            "wins": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "detector_independent": {
+            "wins": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "siglip2": {
+            "wins": 10,
+            "accuracy": 0.16666666666666666,
+            "ci95": [
+              0.08196721311475409,
+              0.25862068965517243
+            ]
+          }
+        }
+      },
+      "images_with_all_pasted_instances_localized": 0,
+      "pairs_with_all_pasted_instances_localized": 0,
+      "both_images_have_all_query_classes": 6,
+      "paired_bound_minus_independent": {
+        "delta": -0.008333333333333333,
+        "wins": 0,
+        "losses": 1,
+        "ci95": [
+          -0.025423728813559324,
+          0.0
+        ]
+      }
+    },
+    "same_witness": {
+      "pairs": 120,
+      "source_blocks": 24,
+      "scores": {
+        "oracle_bound": {
+          "wins": 120,
+          "ties": 0,
+          "losses": 0,
+          "accuracy": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "oracle_independent": {
+          "wins": 0,
+          "ties": 120,
+          "losses": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "detector_bound": {
+          "wins": 11,
+          "ties": 109,
+          "losses": 0,
+          "accuracy": 0.09166666666666666,
+          "ci95": [
+            0.04310344827586207,
+            0.1440677966101695
+          ]
+        },
+        "detector_independent": {
+          "wins": 8,
+          "ties": 108,
+          "losses": 4,
+          "accuracy": 0.06666666666666667,
+          "ci95": [
+            0.023809523809523808,
+            0.12096774193548387
+          ]
+        },
+        "siglip2": {
+          "wins": 68,
+          "ties": 0,
+          "losses": 52,
+          "accuracy": 0.5666666666666667,
+          "ci95": [
+            0.48360655737704916,
+            0.652542372881356
+          ]
+        }
+      },
+      "by_detector_coverage": {
+        "all_query_classes_in_both": {
+          "covered": {
+            "pairs": 12,
+            "detector_bound_wins": 10,
+            "detector_independent_wins": 7
+          },
+          "uncovered": {
+            "pairs": 108,
+            "detector_bound_wins": 1,
+            "detector_independent_wins": 1
+          }
+        },
+        "all_pasted_instances_localized_in_both": {
+          "covered": {
+            "pairs": 2,
+            "detector_bound_wins": 2,
+            "detector_independent_wins": 1
+          },
+          "uncovered": {
+            "pairs": 118,
+            "detector_bound_wins": 9,
+            "detector_independent_wins": 7
+          }
+        }
+      },
+      "twins": {
+        "count": 60,
+        "both_correct": {
+          "oracle_bound": {
+            "wins": 60,
+            "accuracy": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "oracle_independent": {
+            "wins": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "detector_bound": {
+            "wins": 1,
+            "accuracy": 0.016666666666666666,
+            "ci95": [
+              0.0,
+              0.05084745762711865
+            ]
+          },
+          "detector_independent": {
+            "wins": 1,
+            "accuracy": 0.016666666666666666,
+            "ci95": [
+              0.0,
+              0.05084745762711865
+            ]
+          },
+          "siglip2": {
+            "wins": 19,
+            "accuracy": 0.31666666666666665,
+            "ci95": [
+              0.2033898305084746,
+              0.4406779661016949
+            ]
+          }
+        }
+      },
+      "images_with_all_pasted_instances_localized": 4,
+      "pairs_with_all_pasted_instances_localized": 2,
+      "both_images_have_all_query_classes": 12,
+      "paired_bound_minus_independent": {
+        "delta": 0.025,
+        "wins": 3,
+        "losses": 0,
+        "ci95": [
+          0.0,
+          0.053595779220779086
+        ]
+      }
+    }
+  },
+  "protocol": "Test split only. Prefer the positive image strictly over its same-assets counterfactual. Ties fail. All rendered photos retained. 2,000 paired bootstrap draws over source blocks, seed 2026.",
+  "coverage": "Class counts use predictions before index truncation. Localization diagnostic requires a distinct same-class detected box at IoU >= 0.5 for every pasted instance, including distractors.",
+  "manifest_sha256": "5d485b9ed2518cf3d1c8f77e423c7ccf52f0a3ab5ddd74e22c99529879547f8a",
+  "detector_output_sha256": "c6bd3229dc97474abf1755bf629e363603f9d4d869e045d6406e10a78499779a",
+  "dense_sha256": "b044b9a4d2866b07f7326b45068663741a480aa156264979254dac9bf412bef1"
+}

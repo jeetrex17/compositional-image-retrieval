@@ -1,0 +1,215 @@
+{
+  "policy_sha256": "68e7eef4a506f5d206651cd37799eb8429aa6acd2a8820d1375197b089284474",
+  "protocol_sha256": "a2c83d463811dbf99b40d8ba05b84134af55df6a5ae40b2e5dc9f1ed345b48ed",
+  "gallery_size": 4948,
+  "queries": [
+    {
+      "key": [
+        "person",
+        "cow",
+        "person",
+        "horizontal"
+      ],
+      "caption": "a photo of a person to the left of a cow and another person to the right of that same cow.",
+      "positive": [
+        25,
+        1974,
+        7044,
+        8605
+      ],
+      "foil": [
+        986,
+        7554
+      ],
+      "other": [
+        297,
+        5141,
+        5797,
+        8111
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "potted plant",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a person above a potted plant and another person below that same potted plant.",
+      "positive": [
+        784,
+        7332,
+        7913
+      ],
+      "foil": [
+        3020,
+        5088
+      ],
+      "other": [
+        124,
+        5937,
+        8271,
+        9854
+      ]
+    },
+    {
+      "key": [
+        "dog",
+        "person",
+        "dog",
+        "horizontal"
+      ],
+      "caption": "a photo of a dog to the left of a person and another dog to the right of that same person.",
+      "positive": [
+        1026,
+        1037,
+        2341,
+        6580
+      ],
+      "foil": [
+        5308,
+        5835,
+        7625
+      ],
+      "other": [
+        3418,
+        3592,
+        3819,
+        9802
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "motorcycle",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a person above a motorcycle and another person below that same motorcycle.",
+      "positive": [
+        2185,
+        8619,
+        8689,
+        8694
+      ],
+      "foil": [
+        2739,
+        3989,
+        5506
+      ],
+      "other": [
+        1157,
+        8455,
+        8901,
+        9139
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "dining table",
+        "horizontal"
+      ],
+      "caption": "a photo of a person to the left of a chair and a dining table to the right of that same chair.",
+      "positive": [
+        547,
+        4640,
+        8073,
+        9514
+      ],
+      "foil": [
+        226,
+        1856,
+        3323,
+        3617
+      ],
+      "other": [
+        377,
+        2788,
+        6142,
+        7228
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "bottle",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a person above a bottle and another person below that same bottle.",
+      "positive": [
+        3459,
+        6195,
+        9297,
+        9482
+      ],
+      "foil": [
+        2773,
+        4476
+      ],
+      "other": [
+        3278,
+        6432,
+        8287,
+        9164
+      ]
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "bottle",
+        "horizontal"
+      ],
+      "caption": "a photo of a bottle to the left of a person and another bottle to the right of that same person.",
+      "positive": [
+        2773,
+        4721,
+        5721,
+        7744
+      ],
+      "foil": [
+        4355,
+        4640,
+        8520,
+        9297
+      ],
+      "other": [
+        280,
+        1429,
+        6248,
+        6390
+      ]
+    },
+    {
+      "key": [
+        "car",
+        "person",
+        "car",
+        "vertical"
+      ],
+      "caption": "a photo of a car above a person and another car below that same person.",
+      "positive": [
+        1923,
+        2242,
+        3631,
+        4183
+      ],
+      "foil": [
+        984,
+        1382,
+        8152,
+        8560
+      ],
+      "other": [
+        2141,
+        2446,
+        7423,
+        9077
+      ]
+    }
+  ],
+  "candidate_pairs": 87
+}

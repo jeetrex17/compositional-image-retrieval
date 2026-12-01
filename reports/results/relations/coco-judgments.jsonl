@@ -1,0 +1,34 @@
+{"subject": "bowl", "relation": "left", "object": "cup", "relevant": [110999, 323151, 355325, 460494, 476787, 532129, 558854], "reverse": [91779, 183965, 307172]}
+{"subject": "bowl", "relation": "right", "object": "cup", "relevant": [91779, 183965, 307172], "reverse": [110999, 323151, 355325, 460494, 476787, 532129, 558854]}
+{"subject": "cake", "relation": "left", "object": "cup", "relevant": [156643, 245026, 253452], "reverse": [117425, 318114, 368752]}
+{"subject": "cake", "relation": "right", "object": "cup", "relevant": [117425, 318114, 368752], "reverse": [156643, 245026, 253452]}
+{"subject": "chair", "relation": "left", "object": "couch", "relevant": [4495, 344621, 416534, 559543], "reverse": [395701, 530061, 532761, 555972, 568584, 580410]}
+{"subject": "chair", "relation": "right", "object": "couch", "relevant": [395701, 530061, 532761, 555972, 568584, 580410], "reverse": [4495, 344621, 416534, 559543]}
+{"subject": "chair", "relation": "left", "object": "laptop", "relevant": [190236, 195918, 425361], "reverse": [135872, 345252, 527427]}
+{"subject": "chair", "relation": "right", "object": "laptop", "relevant": [135872, 345252, 527427], "reverse": [190236, 195918, 425361]}
+{"subject": "chair", "relation": "left", "object": "person", "relevant": [147415, 365208, 449661, 489764], "reverse": [26465, 50326, 170474, 195842, 246968, 286182]}
+{"subject": "chair", "relation": "right", "object": "person", "relevant": [26465, 50326, 170474, 195842, 246968, 286182], "reverse": [147415, 365208, 449661, 489764]}
+{"subject": "chair", "relation": "left", "object": "tv", "relevant": [4495, 77396, 246308, 366141, 464358, 509699], "reverse": [195842, 232088, 296231, 345252, 386912, 416534, 442323, 449661, 491497]}
+{"subject": "chair", "relation": "right", "object": "tv", "relevant": [195842, 232088, 296231, 345252, 386912, 416534, 442323, 449661, 491497], "reverse": [4495, 77396, 246308, 366141, 464358, 509699]}
+{"subject": "couch", "relation": "left", "object": "dining table", "relevant": [13729, 13923, 216497, 435208, 555972], "reverse": [60449, 340175, 458410, 472046, 482917, 541773]}
+{"subject": "couch", "relation": "right", "object": "dining table", "relevant": [60449, 340175, 458410, 472046, 482917, 541773], "reverse": [13729, 13923, 216497, 435208, 555972]}
+{"subject": "couch", "relation": "left", "object": "tv", "relevant": [13923, 29596, 37740, 47769, 104666, 233825, 319100, 395701, 491366, 532761], "reverse": [36936, 39477, 242934, 405970, 416534, 458410, 463618, 467176, 491497]}
+{"subject": "couch", "relation": "right", "object": "tv", "relevant": [36936, 39477, 242934, 405970, 416534, 458410, 463618, 467176, 491497], "reverse": [13923, 29596, 37740, 47769, 104666, 233825, 319100, 395701, 491366, 532761]}
+{"subject": "dining table", "relation": "left", "object": "refrigerator", "relevant": [30213, 37777, 136355, 397354], "reverse": [14038, 446522, 525083, 575970]}
+{"subject": "dining table", "relation": "right", "object": "refrigerator", "relevant": [14038, 446522, 525083, 575970], "reverse": [30213, 37777, 136355, 397354]}
+{"subject": "dog", "relation": "left", "object": "person", "relevant": [126110, 295478, 404484], "reverse": [190140, 311190, 357459, 367195, 371699]}
+{"subject": "dog", "relation": "right", "object": "person", "relevant": [190140, 311190, 357459, 367195, 371699], "reverse": [126110, 295478, 404484]}
+{"subject": "keyboard", "relation": "left", "object": "laptop", "relevant": [26564, 46031, 195918, 225757], "reverse": [1503, 226171, 302030, 316015]}
+{"subject": "keyboard", "relation": "right", "object": "laptop", "relevant": [1503, 226171, 302030, 316015], "reverse": [26564, 46031, 195918, 225757]}
+{"subject": "laptop", "relation": "left", "object": "person", "relevant": [51610, 340894, 426241], "reverse": [86582, 111609, 425361]}
+{"subject": "laptop", "relation": "right", "object": "person", "relevant": [86582, 111609, 425361], "reverse": [51610, 340894, 426241]}
+{"subject": "laptop", "relation": "left", "object": "tv", "relevant": [77396, 148620, 154705, 226171, 302030, 316015, 426241], "reverse": [26564, 46031, 360951]}
+{"subject": "laptop", "relation": "right", "object": "tv", "relevant": [26564, 46031, 360951], "reverse": [77396, 148620, 154705, 226171, 302030, 316015, 426241]}
+{"subject": "oven", "relation": "left", "object": "refrigerator", "relevant": [802, 30213, 37777, 40471, 56127, 127182, 226984, 248111, 280930, 292060, 384661, 397354, 445846, 480122, 527750, 565776], "reverse": [7574, 186980, 222825, 382696, 429598, 445658, 485844, 507081]}
+{"subject": "oven", "relation": "right", "object": "refrigerator", "relevant": [7574, 186980, 222825, 382696, 429598, 445658, 485844, 507081], "reverse": [802, 30213, 37777, 40471, 56127, 127182, 226984, 248111, 280930, 292060, 384661, 397354, 445846, 480122, 527750, 565776]}
+{"subject": "person", "relation": "left", "object": "tv", "relevant": [9772, 12576, 84362, 139077, 455937, 515077, 533145, 575081], "reverse": [160556, 195842, 404484, 449661, 457078]}
+{"subject": "person", "relation": "right", "object": "tv", "relevant": [160556, 195842, 404484, 449661, 457078], "reverse": [9772, 12576, 84362, 139077, 455937, 515077, 533145, 575081]}
+{"subject": "refrigerator", "relation": "left", "object": "sink", "relevant": [74209, 415194, 429598], "reverse": [30213, 66231, 292060, 437898]}
+{"subject": "refrigerator", "relation": "right", "object": "sink", "relevant": [30213, 66231, 292060, 437898], "reverse": [74209, 415194, 429598]}
+{"subject": "sink", "relation": "left", "object": "toilet", "relevant": [3156, 34760, 90108, 110884, 267903, 350833, 403385], "reverse": [27982, 58029, 157807, 163258, 195165, 327769, 389804, 397327, 462614, 489091, 569917]}
+{"subject": "sink", "relation": "right", "object": "toilet", "relevant": [27982, 58029, 157807, 163258, 195165, 327769, 389804, 397327, 462614, 489091, 569917], "reverse": [3156, 34760, 90108, 110884, 267903, 350833, 403385]}

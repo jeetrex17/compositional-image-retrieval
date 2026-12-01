@@ -1,0 +1,355 @@
+{
+  "dataset": "COCO 2017 validation",
+  "coco_image_id": 13659,
+  "file_name": "000000013659.jpg",
+  "image_width": 640,
+  "image_height": 480,
+  "jpeg_sha256": "b357d19dee467587a8788ac4e5b45677f4fde1b62726c690795e188ae75d822b",
+  "rank": 8,
+  "returned_score": 0.7954890131950378,
+  "annotation_positive": true,
+  "query_key": [
+    "chair",
+    "person",
+    "dining table",
+    "horizontal"
+  ],
+  "query": {
+    "objects": {
+      "a": "chair",
+      "b": "person",
+      "c": "dining table"
+    },
+    "relations": [
+      [
+        "a",
+        "left",
+        "b"
+      ],
+      [
+        "b",
+        "left",
+        "c"
+      ]
+    ]
+  },
+  "display_query": "A chair left of a person left of a dining table",
+  "selection_rule": "First alternative-only result with COCO license 4 in the frozen COCO audit query order and ascending rank, verified against the photographer’s Flickr page.",
+  "normalization": "XYXY coordinates divided by image width and height, origin at top left. Predicted coordinates decoded from the uint8 index. Reference boxes clipped to image bounds.",
+  "returned": {
+    "a": {
+      "label": "chair",
+      "slot_zero_based": 13,
+      "box_xyxy": [
+        0.058823529411764705,
+        0.3607843137254902,
+        0.1411764705882353,
+        0.42745098039215684
+      ],
+      "best_iou_any_eligible_same_class": 0.0,
+      "iou_to_matched_reference": 0.0
+    },
+    "b": {
+      "label": "person",
+      "slot_zero_based": 0,
+      "box_xyxy": [
+        0.24705882352941178,
+        0.4666666666666667,
+        0.5882352941176471,
+        0.9921568627450981
+      ],
+      "best_iou_any_eligible_same_class": 0.9237848917336998,
+      "iou_to_matched_reference": 0.9237848917336998
+    },
+    "c": {
+      "label": "dining table",
+      "slot_zero_based": 10,
+      "box_xyxy": [
+        0.6039215686274509,
+        0.30980392156862746,
+        0.8549019607843137,
+        0.5882352941176471
+      ],
+      "best_iou_any_eligible_same_class": 0.8222664092552234,
+      "iou_to_matched_reference": 0.8222664092552234
+    }
+  },
+  "audit_alternative": {
+    "a": {
+      "label": "chair",
+      "slot_zero_based": 8,
+      "box_xyxy": [
+        0.2980392156862745,
+        0.2627450980392157,
+        0.4,
+        0.4
+      ],
+      "best_iou_any_eligible_same_class": 0.6865419920978441,
+      "iou_to_matched_reference": 0.6865419920978441
+    },
+    "b": {
+      "label": "person",
+      "slot_zero_based": 0,
+      "box_xyxy": [
+        0.24705882352941178,
+        0.4666666666666667,
+        0.5882352941176471,
+        0.9921568627450981
+      ],
+      "best_iou_any_eligible_same_class": 0.9237848917336998,
+      "iou_to_matched_reference": 0.9237848917336998
+    },
+    "c": {
+      "label": "dining table",
+      "slot_zero_based": 10,
+      "box_xyxy": [
+        0.6039215686274509,
+        0.30980392156862746,
+        0.8549019607843137,
+        0.5882352941176471
+      ],
+      "best_iou_any_eligible_same_class": 0.8222664092552234,
+      "iou_to_matched_reference": 0.8222664092552234
+    }
+  },
+  "matched_reference": {
+    "a": {
+      "annotation_id": 107179,
+      "label": "chair",
+      "box_xyxy": [
+        0.29471875000000003,
+        0.25929166666666664,
+        0.434078125,
+        0.4055625
+      ],
+      "judgment_center": [
+        0.3643984375,
+        0.3324270833333333
+      ]
+    },
+    "b": {
+      "annotation_id": 199407,
+      "label": "person",
+      "box_xyxy": [
+        0.23759375,
+        0.45241666666666663,
+        0.5933437500000001,
+        0.9979583333333333
+      ],
+      "judgment_center": [
+        0.41546874999999994,
+        0.7251875000000001
+      ]
+    },
+    "c": {
+      "annotation_id": 119383,
+      "label": "dining table",
+      "box_xyxy": [
+        0.60009375,
+        0.3013333333333333,
+        0.896296875,
+        0.58825
+      ],
+      "judgment_center": [
+        0.7481953125,
+        0.44479166666666664
+      ]
+    }
+  },
+  "all_eligible_reference_boxes_for_query_categories": [
+    {
+      "annotation_id": 103597,
+      "label": "chair",
+      "box_xyxy": [
+        0.56975,
+        0.6042916666666667,
+        0.762875,
+        0.9519375
+      ],
+      "judgment_center": [
+        0.6663125,
+        0.7781145833333334
+      ]
+    },
+    {
+      "annotation_id": 105100,
+      "label": "chair",
+      "box_xyxy": [
+        0.477734375,
+        0.303,
+        0.623046875,
+        0.5604375
+      ],
+      "judgment_center": [
+        0.550390625,
+        0.43171875
+      ]
+    },
+    {
+      "annotation_id": 105395,
+      "label": "chair",
+      "box_xyxy": [
+        0.753546875,
+        0.3610416666666667,
+        0.8900937499999999,
+        0.6717291666666667
+      ],
+      "judgment_center": [
+        0.8218203125000001,
+        0.5163854166666667
+      ]
+    },
+    {
+      "annotation_id": 107179,
+      "label": "chair",
+      "box_xyxy": [
+        0.29471875000000003,
+        0.25929166666666664,
+        0.434078125,
+        0.4055625
+      ],
+      "judgment_center": [
+        0.3643984375,
+        0.3324270833333333
+      ]
+    },
+    {
+      "annotation_id": 119383,
+      "label": "dining table",
+      "box_xyxy": [
+        0.60009375,
+        0.3013333333333333,
+        0.896296875,
+        0.58825
+      ],
+      "judgment_center": [
+        0.7481953125,
+        0.44479166666666664
+      ]
+    },
+    {
+      "annotation_id": 199407,
+      "label": "person",
+      "box_xyxy": [
+        0.23759375,
+        0.45241666666666663,
+        0.5933437500000001,
+        0.9979583333333333
+      ],
+      "judgment_center": [
+        0.41546874999999994,
+        0.7251875000000001
+      ]
+    },
+    {
+      "annotation_id": 201643,
+      "label": "person",
+      "box_xyxy": [
+        0.635390625,
+        0.02022916666666667,
+        0.768546875,
+        0.3146041666666667
+      ],
+      "judgment_center": [
+        0.70196875,
+        0.16741666666666669
+      ]
+    },
+    {
+      "annotation_id": 212964,
+      "label": "person",
+      "box_xyxy": [
+        0.51775,
+        0.19602083333333334,
+        0.72140625,
+        0.552875
+      ],
+      "judgment_center": [
+        0.6195781250000001,
+        0.3744479166666667
+      ]
+    },
+    {
+      "annotation_id": 213292,
+      "label": "person",
+      "box_xyxy": [
+        0.8110156249999999,
+        0.15758333333333333,
+        0.9977968749999999,
+        0.49920833333333337
+      ],
+      "judgment_center": [
+        0.9044062499999999,
+        0.32839583333333333
+      ]
+    },
+    {
+      "annotation_id": 1934026,
+      "label": "chair",
+      "box_xyxy": [
+        0.4408125,
+        0.45377083333333335,
+        0.518421875,
+        0.6471666666666667
+      ],
+      "judgment_center": [
+        0.4796171875,
+        0.5504687500000001
+      ]
+    },
+    {
+      "annotation_id": 1941594,
+      "label": "chair",
+      "box_xyxy": [
+        0.8866250000000001,
+        0.3344166666666667,
+        0.9543125000000001,
+        0.5932291666666667
+      ],
+      "judgment_center": [
+        0.9204687500000001,
+        0.4638229166666667
+      ]
+    },
+    {
+      "annotation_id": 2008612,
+      "label": "person",
+      "box_xyxy": [
+        0.7502187499999999,
+        0.15675,
+        0.810359375,
+        0.32179166666666664
+      ],
+      "judgment_center": [
+        0.7802890625,
+        0.23927083333333332
+      ]
+    }
+  ],
+  "failed_roles": [
+    "a"
+  ],
+  "failure": "The returned chair has IoU 0.0 with every eligible reference chair. The other two returned roles are part of the matched reference chain.",
+  "reference_criteria": "Same class with IoU ≥ 0.50 for each role, three distinct annotations, adjacent reference centers separated by ≥ 0.05 of the image width along the query axis.",
+  "alternative_origin": "First retained detector-slot assignment in the frozen audit enumeration that passes matching. No change to model scoring or image rank.",
+  "photo_source": {
+    "title": "Weekend Hacking",
+    "photographer": "Angus Gratton",
+    "photographer_url": "https://www.flickr.com/photos/angusgr",
+    "source_url": "https://www.flickr.com/photos/angusgr/5987177856/",
+    "flickr_photo_id": "5987177856",
+    "license": "Creative Commons Attribution 2.0 Generic",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "verification": "Original Flickr photo page og:title, ImageObject author and license, and visible license link; COCO instances_val2017 image license 4.",
+    "modifications": "Same full COCO JPEG shown twice, with role boxes, a reference-chair outline, and numbered labels added."
+  },
+  "provenance_sha256": {
+    "index": "c9ec2f37acfcfeb30cd117442df5a7502c411507f54b02b2ad0be6c69f76228a",
+    "audit": "8a20a8a7e683f5b46df38dcc8461522b2b29420061ebfcdc3e99c7993cec33b8",
+    "alternative_audit": "fd5143f50eb4ca6c90018a39ce485a61eb18719e9fbd20fad7fbfe30d0063c70",
+    "protocol": "54f37abaef50b3ffac809a359daf126ae7c16999faf24e1b61d29dbc7f90cf12",
+    "audit_policy": "5ea659952820d6d58a4c4232752ff8fc678ea8dc366153dbd3e8e5cc6384f864",
+    "alternative_policy": "f82029412f63c43849d3e4bfdc419aec55a40ae1c23b3b6d885fcbc8937edd9b"
+  },
+  "caption": "A correct image can have an unconfirmed explanation. For a chair left of a person left of a dining table, COCO validation image 013659 ranks eighth. The returned chair box has zero overlap with every eligible annotated chair. Replacing that box with another retained chair detection confirms all three roles at IoU ≥ 0.50. The person and table boxes are identical in both panels. The audit used annotations to find the alternative after retrieval. Photograph: “Weekend Hacking” by Angus Gratton, CC BY 2.0, with bounding boxes and labels added."
+}

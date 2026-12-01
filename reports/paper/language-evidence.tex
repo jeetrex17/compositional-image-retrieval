@@ -1,0 +1,21 @@
+\section{What do human-authored descriptions tell us?}
+Neither COCO nor VOC supplies a human-authored search query for the three-box ordering task. We therefore asked a narrower question of the independently collected Flickr30k Entities captions and phrase annotations \citep{plummer2015flickr,young2014images}. Do complete, unchanged descriptions look like the queries supported by the demo? This audit covers annotations and text. It does not use Flickr30k images, produce a retrieval accuracy, or measure how people would phrase requests to a search engine.
+
+\begin{table}[h!]\centering\small
+\caption{Coverage of frozen text screens. A counted lexical cue does not guarantee that the relevant entities can be recovered from the caption.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Endpoint & Official test & Full release\\\midrule
+Captions & 5,000 & 158,915\\
+Accepted unchanged by the deployed grammar & 0 & 0\\
+Contain the word \emph{between} & 2 & 548\\
+Surface rule identifies candidate entity roles for \emph{between} & 0 & 156\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Why extracting three boxes is insufficient.}
+The exploratory surface rule uses entity-tagged phrases surrounding \emph{between}. Of 156 candidate extractions, 85 in the full release have one target box and two unambiguous anchor boxes under the rule. Their centers obey horizontal ordering in 77 cases. A mechanical count of ordered boxes would give a misleading impression of semantic accuracy: a clothing phrase can appear immediately before a locative phrase even though the caption describes the position of the person wearing the clothing.
+
+A text-only model inspection of 30 candidates selected by a frozen hash rule classified six extracted targets as clear, seven as ambiguous and 17 as incorrect. A subsequent review of all 85 box-resolved candidates marked 17 clear, 41 ambiguous and 27 incorrect. Sixteen of those 17 clear cases satisfied horizontal ordering, and 14 also satisfied the five-percent separation margin. None came from the official test split. These are judgments by one model, not independent human labels. They identify a failure mode and motivate a human study. They do not establish the prevalence of these queries in ordinary search.
+
+\textbf{Implication for evaluation.}
+The system can retrieve a scene described by formal object variables and still fail at two other tasks: mapping an unconstrained request onto those variables, and grounding the retrieved variables in the intended physical instances. The controlled ranking results, the witness audit and this caption census measure different parts of that process. A future user-query study should record the original request and separately judge the retrieved image and the highlighted instances, with independent raters and an adjudication rule for ambiguous phrases.

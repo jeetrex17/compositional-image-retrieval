@@ -1,0 +1,32 @@
+{
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "ijson": "3.6.0",
+    "architecture": "arm64",
+    "environment_variables": {
+      "PYTHONPATH": ".:data/local/whole-scenes/eval-deps",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "commands_from_repository_root": [
+    ".venv/bin/python -m cir.witness_rerank train",
+    ".venv/bin/python -m cir.witness_rerank evaluate",
+    ".venv/bin/python -m cir.witness_rerank photo-sensitivity"
+  ],
+  "dependencies": "ijson is included in the project relations extra. Supply the frozen COCO annotation ZIP, VOC XML, the previously built combined COCO index and two frozen test indexes at the paths in --help. All three actions run on CPU.",
+  "checks": [
+    "A fresh fit and both gallery evaluations into a temporary output directory reproduced all three initial report files byte-for-byte.",
+    "An annotation-grounding check using the prior selected-witness matcher applied to the three archived chosen slot tuples on each of 480 hits agreed on every original, learned and confidence-control outcome.",
+    "An independent reviewer separately reconstructed all 480 learned/control choices using independent geometry and scoring code, all 960 original and learned labels from source annotations, and all 5000 training IDs from source manifests."
+  ],
+  "outputs_sha256": {
+    "witness-rerank-model.json": "51a4b3df4367aad559fbea10e6ff0d68b31c64f1d34080d16f3fedae044d9508",
+    "witness-rerank-coco.json": "af48cce3baaf2c632e5f3ba01c315dabcbc6fa80330effecc1b1874711dfb78a",
+    "witness-rerank-voc.json": "35fb2a5d30fe4008b284631991bfc440ecdd5b258a1ca2dfed471212c58f7c6c",
+    "witness-rerank-photo-sensitivity.json": "8a902bd16b089c289263a0c698c23a2fb27e866d8fca29633a8274c1f005f6d0"
+  },
+  "exposure": "The frozen COCO-trained Faster R-CNN generated both train and test detections. The selector training sample excluded every identified Flickr source in both test collections. The hypothesis was chosen after the preceding audits on these two same galleries. The bootstrap distributions condition on the observed gallery or query panel and cannot remove hypothesis-selection bias."
+}

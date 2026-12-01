@@ -1,0 +1,5 @@
+{
+  "candidate_manifest": "voc-candidates.json",
+  "primary_contrast": "Shared Faster R-CNN binding minus Qwen3-VL-Reranker-2B on macro disconnected-foil AUC over the fixed candidate panel.",
+  "secondary": "Record macro nDCG@5 and macro foil AUC separately for global SigLIP2, independent geometry, shared geometry and Qwen. Compute exact two-sided sign-flip reference over mean AUC differences, using the same sign for all queries with an identical unordered multiset of category names. The reference assumes sign symmetry within these groups and is descriptive given overlapping photographs and the small, deliberately constructed panel."
+}

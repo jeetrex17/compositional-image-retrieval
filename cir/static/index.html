@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search COCO photos with natural-language descriptions.">
+  <title>COCO Image Search</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="width masthead-inner">
+      <a class="wordmark" href="/">
+        <span class="mark" aria-hidden="true"></span>
+        Compositional Image Retrieval
+      </a>
+      <a class="dataset-link" href="https://cocodataset.org/">COCO 2017 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="width">
+    <section class="search-area" aria-labelledby="page-title">
+      <h1 id="page-title">Search the photo gallery</h1>
+      <nav class="search-modes" aria-label="Search mode">
+        <a id="caption-mode" href="/" aria-current="page">By description</a>
+        <a id="relation-mode" href="/?mode=relations">By relationship</a>
+        <a id="scene-mode" href="/?mode=scenes">Whole scenes</a>
+      </nav>
+      <p id="search-hint" class="intro">Describe the scene you want to find in the COCO collection.</p>
+      <form id="search-form" role="search">
+        <label class="visually-hidden" for="query">Describe an image</label>
+        <div class="input-row">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="query" name="q" type="search" required maxlength="300" autocomplete="off"
+                 placeholder="A dog to the left of a person">
+          <button class="submit" type="submit">Search <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <div class="examples" id="caption-examples" aria-label="Example queries">
+        <span>Try</span>
+        <button type="button" data-query="a dog to the left of a person">A dog to the left of a person</button>
+        <button type="button" data-query="two people on a bench">Two people on a bench</button>
+        <button type="button" data-query="a vase with yellow flowers">A vase with yellow flowers</button>
+      </div>
+      <div class="examples" id="scene-examples" aria-label="Whole-scene queries" hidden>
+        <span>Try</span>
+        <button type="button" data-query="a cup between two bottles">A cup between two bottles</button>
+        <button type="button" data-query="a dog left of a person with a bicycle to the right of that same person">A dog and bicycle on opposite sides of the same person</button>
+      </div>
+      <form id="relationship-form" role="search" hidden>
+        <div class="relationship-inputs">
+          <label>First object<select id="subject" name="subject" required></select></label>
+          <label>Position<select id="relation" name="relation">
+            <option value="left">left of</option>
+            <option value="right">right of</option>
+            <option value="above">above</option>
+            <option value="below">below</option>
+          </select></label>
+          <label>Second object<select id="object" name="object" required></select></label>
+          <button class="submit" type="submit">Search <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="examples">
+          <button type="button" id="swap-objects">Swap objects</button>
+        </div>
+      </form>
+      <noscript><p>Enable JavaScript to search the gallery.</p></noscript>
+    </section>
+    <section id="results-section" aria-labelledby="results-title">
+      <div class="results-header">
+        <h2 id="results-title">Gallery preview</h2>
+        <div class="results-meta">
+          <p id="results-status" role="status">Loading photos…</p>
+          <button type="button" id="reverse-query" hidden>Swap objects</button>
+          <button type="button" id="reset" hidden>Clear search</button>
+        </div>
+      </div>
+      <ol id="results" class="results" aria-label="Photos"></ol>
+    </section>
+  </main>
+  <dialog id="photo-detail" aria-labelledby="detail-title">
+    <div class="detail-header">
+      <h2 id="detail-title">Photo detail</h2>
+      <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <div class="detail-media"><span class="photo-frame" id="detail-frame"><img id="detail-image" alt=""></span></div>
+    <p id="box-legend" hidden></p>
+    <div class="detail-meta">
+      <p id="detail-caption"></p>
+      <p id="detail-score"></p>
+      <p id="detail-source" hidden><span id="preview-size">Local preview</span> · <a id="original-photo" target="_blank" rel="noopener noreferrer">Open original photo ↗</a></p>
+    </div>
+  </dialog>
+</body>
+</html>

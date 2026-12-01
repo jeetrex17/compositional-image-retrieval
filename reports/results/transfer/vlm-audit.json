@@ -1,0 +1,13 @@
+{
+  "raw_image_query_scores": 480,
+  "paired_rows": 240,
+  "manifest_sha256": "5d485b9ed2518cf3d1c8f77e423c7ccf52f0a3ab5ddd74e22c99529879547f8a",
+  "raw_order_shuffled_by_hash": true,
+  "positive_over_negative": {
+    "loss": 126,
+    "win": 114
+  },
+  "both_twins_correct": 27,
+  "native_vs_fp32_sigmoid_max_abs": 0.003248073053492284,
+  "native_vs_margin_spearman_r": 0.9999238791510853
+}

@@ -1,0 +1,523 @@
+{
+  "dataset": "PASCAL VOC2007 test",
+  "method": "Whole-image SigLIP2 cosine, same fixed chain prompts as COCO",
+  "model": [
+    "google/siglip2-base-patch16-224",
+    "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+    "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b"
+  ],
+  "device": "mps",
+  "batch_size": 8,
+  "elapsed_seconds": 141.6080932499899,
+  "gallery_size": 4948,
+  "gallery_id_sha256": "31d3eb9919f5a2661667873142943aa926f58070244d6d9dfd4fce7a4e0ca555",
+  "protocol_sha256": "227fdec6ddf51d5fafac6f7119e91ba7567dcb2203926be787dab2ad39b0d477",
+  "matrix_sha256": "a9d8058d0f69ef391cfd81cc337dbbf267058943358a79352bbfad507ed845ee",
+  "queries": [
+    {
+      "key": [
+        "chair",
+        "person",
+        "dining table",
+        "horizontal"
+      ],
+      "caption": "a photo of a chair to the left of a person and a dining table to the right of that same person.",
+      "foil_auc": null,
+      "ndcg@10": null,
+      "recall@10": null,
+      "top": null
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "chair",
+        "horizontal"
+      ],
+      "caption": "a photo of a dining table to the left of a person and a chair to the right of that same person.",
+      "foil_auc": 0.6444444444444445,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7393,
+        2499,
+        9311,
+        1489,
+        4098,
+        6745,
+        6056,
+        8686,
+        6662,
+        1179
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "dining table",
+        "horizontal"
+      ],
+      "caption": "a photo of a person to the left of a chair and a dining table to the right of that same chair.",
+      "foil_auc": 0.4523809523809524,
+      "ndcg@10": 0.08274602130532002,
+      "recall@10": 0.14285714285714285,
+      "top": [
+        7785,
+        9311,
+        6745,
+        9263,
+        6662,
+        85,
+        299,
+        1629,
+        8073,
+        4712
+      ]
+    },
+    {
+      "key": [
+        "cup",
+        "person",
+        "dining table",
+        "horizontal"
+      ],
+      "caption": "a photo of a cup to the left of a person and a dining table to the right of that same person.",
+      "foil_auc": null,
+      "ndcg@10": null,
+      "recall@10": null,
+      "top": null
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "cup",
+        "horizontal"
+      ],
+      "caption": "a photo of a dining table to the left of a person and a cup to the right of that same person.",
+      "foil_auc": null,
+      "ndcg@10": null,
+      "recall@10": null,
+      "top": null
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "person",
+        "horizontal"
+      ],
+      "caption": "a photo of a dining table to the left of a chair and a person to the right of that same chair.",
+      "foil_auc": 0.5357142857142857,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        9311,
+        7785,
+        7393,
+        6745,
+        1179,
+        8947,
+        1773,
+        4098,
+        6923,
+        6662
+      ]
+    },
+    {
+      "key": [
+        "chair",
+        "person",
+        "chair",
+        "horizontal"
+      ],
+      "caption": "a photo of a chair to the left of a person and another chair to the right of that same person.",
+      "foil_auc": 0.3586206896551724,
+      "ndcg@10": 0.2200917662980802,
+      "recall@10": 0.034482758620689655,
+      "top": [
+        7785,
+        9263,
+        4139,
+        5858,
+        9274,
+        5555,
+        2930,
+        1629,
+        8646,
+        8844
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "dining table",
+        "horizontal"
+      ],
+      "caption": "a photo of a dining table to the left of a chair and another dining table to the right of that same chair.",
+      "foil_auc": 0.7777777777777778,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        6923,
+        8947,
+        5844,
+        3502,
+        1179,
+        749,
+        1773,
+        2506,
+        3761,
+        8113
+      ]
+    },
+    {
+      "key": [
+        "pizza",
+        "person",
+        "dining table",
+        "horizontal"
+      ],
+      "caption": "a photo of a pizza to the left of a person and a dining table to the right of that same person.",
+      "foil_auc": null,
+      "ndcg@10": null,
+      "recall@10": null,
+      "top": null
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "dining table",
+        "horizontal"
+      ],
+      "caption": "a photo of a dining table to the left of a person and another dining table to the right of that same person.",
+      "foil_auc": 1.0,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        2499,
+        6056,
+        6662,
+        7393,
+        1489,
+        8686,
+        8257,
+        85,
+        9311,
+        4098
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "cup",
+        "horizontal"
+      ],
+      "caption": "a photo of a dining table to the left of a chair and a cup to the right of that same chair.",
+      "foil_auc": null,
+      "ndcg@10": null,
+      "recall@10": null,
+      "top": null
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "horizontal"
+      ],
+      "caption": "a photo of a person to the left of a chair and another person to the right of that same chair.",
+      "foil_auc": 0.43253968253968256,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7785,
+        9274,
+        1629,
+        9263,
+        9651,
+        8131,
+        8721,
+        3295,
+        85,
+        3206
+      ]
+    },
+    {
+      "key": [
+        "chair",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "caption": "a photo of a chair above a person and another chair below that same person.",
+      "foil_auc": 0.5795454545454546,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7785,
+        9843,
+        9263,
+        8844,
+        5555,
+        9274,
+        1629,
+        4139,
+        9651,
+        90
+      ]
+    },
+    {
+      "key": [
+        "chair",
+        "dining table",
+        "chair",
+        "vertical"
+      ],
+      "caption": "a photo of a chair above a dining table and another chair below that same dining table.",
+      "foil_auc": 0.4666666666666667,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        8947,
+        5844,
+        6923,
+        2506,
+        1773,
+        749,
+        5555,
+        6461,
+        8490,
+        2322
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a dining table above a chair and a person below that same chair.",
+      "foil_auc": 0.5,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7785,
+        9311,
+        6745,
+        7393,
+        4098,
+        1179,
+        6662,
+        366,
+        8947,
+        1773
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a person above a chair and another person below that same chair.",
+      "foil_auc": 0.15873015873015872,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7785,
+        9274,
+        9651,
+        90,
+        1629,
+        9263,
+        8844,
+        3206,
+        8131,
+        9843
+      ]
+    },
+    {
+      "key": [
+        "chair",
+        "person",
+        "dining table",
+        "vertical"
+      ],
+      "caption": "a photo of a chair above a person and a dining table below that same person.",
+      "foil_auc": 0.8,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7785,
+        6745,
+        9311,
+        6662,
+        7393,
+        4098,
+        5555,
+        9263,
+        8844,
+        2499
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "caption": "a photo of a dining table above a person and a chair below that same person.",
+      "foil_auc": 0.5555555555555556,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        2499,
+        7393,
+        7785,
+        1489,
+        4098,
+        6056,
+        8686,
+        6662,
+        9311,
+        6745
+      ]
+    },
+    {
+      "key": [
+        "chair",
+        "couch",
+        "chair",
+        "vertical"
+      ],
+      "caption": "a photo of a chair above a couch and another chair below that same couch.",
+      "foil_auc": 0.5,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        9635,
+        1461,
+        1349,
+        3208,
+        1117,
+        7364,
+        9435,
+        9222,
+        5767,
+        8646
+      ]
+    },
+    {
+      "key": [
+        "chair",
+        "dining table",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a chair above a dining table and a person below that same dining table.",
+      "foil_auc": 0.3333333333333333,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7785,
+        9311,
+        6745,
+        4098,
+        7393,
+        6662,
+        1773,
+        8947,
+        5555,
+        6081
+      ]
+    },
+    {
+      "key": [
+        "couch",
+        "chair",
+        "couch",
+        "vertical"
+      ],
+      "caption": "a photo of a couch above a chair and another couch below that same chair.",
+      "foil_auc": null,
+      "ndcg@10": null,
+      "recall@10": null,
+      "top": null
+    },
+    {
+      "key": [
+        "couch",
+        "chair",
+        "dining table",
+        "vertical"
+      ],
+      "caption": "a photo of a couch above a chair and a dining table below that same chair.",
+      "foil_auc": 0.0,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        8947,
+        9486,
+        9635,
+        3208,
+        7832,
+        1461,
+        1117,
+        5767,
+        9222,
+        6461
+      ]
+    },
+    {
+      "key": [
+        "chair",
+        "dining table",
+        "pizza",
+        "vertical"
+      ],
+      "caption": "a photo of a chair above a dining table and a pizza below that same dining table.",
+      "foil_auc": null,
+      "ndcg@10": null,
+      "recall@10": null,
+      "top": null
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "dining table",
+        "vertical"
+      ],
+      "caption": "a photo of a person above a chair and a dining table below that same chair.",
+      "foil_auc": 0.0,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7785,
+        6745,
+        9311,
+        4098,
+        3206,
+        6662,
+        8686,
+        7393,
+        8947,
+        5555
+      ]
+    }
+  ],
+  "estimable_queries": 17,
+  "macro": {
+    "foil_auc": 0.476194647137852,
+    "ndcg@10": 0.017813987506082363,
+    "recall@10": 0.010431758910460736
+  }
+}

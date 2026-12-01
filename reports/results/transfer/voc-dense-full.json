@@ -1,0 +1,600 @@
+{
+  "dataset": "PASCAL VOC2007 test",
+  "method": "Whole-image SigLIP2 cosine, same fixed chain prompts as COCO",
+  "model": [
+    "google/siglip2-base-patch16-224",
+    "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+    "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b"
+  ],
+  "device": "mps",
+  "batch_size": 8,
+  "elapsed_seconds": 141.6080932499899,
+  "gallery_size": 4948,
+  "gallery_id_sha256": "31d3eb9919f5a2661667873142943aa926f58070244d6d9dfd4fce7a4e0ca555",
+  "protocol_sha256": "a2c83d463811dbf99b40d8ba05b84134af55df6a5ae40b2e5dc9f1ed345b48ed",
+  "matrix_sha256": "2b5fb399d808024116b5c966185d59d48b2df24e30e2e37d172138771a2834e4",
+  "queries": [
+    {
+      "key": [
+        "person",
+        "chair",
+        "dining table",
+        "horizontal"
+      ],
+      "caption": "a photo of a person to the left of a chair and a dining table to the right of that same chair.",
+      "foil_auc": 0.4523809523809524,
+      "ndcg@10": 0.08274602130532002,
+      "recall@10": 0.14285714285714285,
+      "top": [
+        7785,
+        9311,
+        6745,
+        9263,
+        6662,
+        85,
+        299,
+        1629,
+        8073,
+        4712
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "motorcycle",
+        "car",
+        "horizontal"
+      ],
+      "caption": "a photo of a person to the left of a motorcycle and a car to the right of that same motorcycle.",
+      "foil_auc": 0.6190476190476191,
+      "ndcg@10": 0.3932591258696538,
+      "recall@10": 0.2857142857142857,
+      "top": [
+        1619,
+        8195,
+        8824,
+        7368,
+        5468,
+        1502,
+        1285,
+        3810,
+        1134,
+        1679
+      ]
+    },
+    {
+      "key": [
+        "bicycle",
+        "person",
+        "bicycle",
+        "horizontal"
+      ],
+      "caption": "a photo of a bicycle to the left of a person and another bicycle to the right of that same person.",
+      "foil_auc": 0.33004926108374383,
+      "ndcg@10": 0.1396181455537491,
+      "recall@10": 0.06896551724137931,
+      "top": [
+        8540,
+        9228,
+        7124,
+        7010,
+        9509,
+        7171,
+        3388,
+        2698,
+        4904,
+        640
+      ]
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "bottle",
+        "horizontal"
+      ],
+      "caption": "a photo of a bottle to the left of a person and another bottle to the right of that same person.",
+      "foil_auc": 0.7552447552447553,
+      "ndcg@10": 0.07336392209936006,
+      "recall@10": 0.07692307692307693,
+      "top": [
+        447,
+        1456,
+        346,
+        7778,
+        8894,
+        7301,
+        9547,
+        4072,
+        4922,
+        4042
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "horse",
+        "person",
+        "horizontal"
+      ],
+      "caption": "a photo of a person to the left of a horse and another person to the right of that same horse.",
+      "foil_auc": 0.296,
+      "ndcg@10": 0.06362078819895173,
+      "recall@10": 0.04,
+      "top": [
+        5505,
+        1183,
+        5882,
+        5513,
+        2596,
+        3562,
+        8027,
+        6728,
+        2331,
+        4545
+      ]
+    },
+    {
+      "key": [
+        "dog",
+        "person",
+        "dog",
+        "horizontal"
+      ],
+      "caption": "a photo of a dog to the left of a person and another dog to the right of that same person.",
+      "foil_auc": 0.2857142857142857,
+      "ndcg@10": 0.07945707943276742,
+      "recall@10": 0.14285714285714285,
+      "top": [
+        9744,
+        7895,
+        7689,
+        4428,
+        3794,
+        1639,
+        5712,
+        1150,
+        8102,
+        6266
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "potted plant",
+        "horizontal"
+      ],
+      "caption": "a photo of a dining table to the left of a chair and a potted plant to the right of that same chair.",
+      "foil_auc": 0.5,
+      "ndcg@10": 0.13905617951077562,
+      "recall@10": 0.25,
+      "top": [
+        8947,
+        4486,
+        6937,
+        6359,
+        7644,
+        8754,
+        6923,
+        3297,
+        3448,
+        6461
+      ]
+    },
+    {
+      "key": [
+        "bus",
+        "car",
+        "person",
+        "horizontal"
+      ],
+      "caption": "a photo of a bus to the left of a car and a person to the right of that same car.",
+      "foil_auc": 0.1,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        252,
+        4099,
+        341,
+        8895,
+        2955,
+        2242,
+        231,
+        4030,
+        2177,
+        4666
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "cow",
+        "person",
+        "horizontal"
+      ],
+      "caption": "a photo of a person to the left of a cow and another person to the right of that same cow.",
+      "foil_auc": 0.5,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        6414,
+        386,
+        2789,
+        6378,
+        9223,
+        5797,
+        6579,
+        1589,
+        6060,
+        297
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "couch",
+        "horizontal"
+      ],
+      "caption": "a photo of a dining table to the left of a chair and a couch to the right of that same chair.",
+      "foil_auc": 0.625,
+      "ndcg@10": 0.28097267762005274,
+      "recall@10": 0.5,
+      "top": [
+        8947,
+        9486,
+        6923,
+        6826,
+        6461,
+        7832,
+        1163,
+        8803,
+        5767,
+        314
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "bicycle",
+        "person",
+        "horizontal"
+      ],
+      "caption": "a photo of a person to the left of a bicycle and another person to the right of that same bicycle.",
+      "foil_auc": 0.30316742081447967,
+      "ndcg@10": 0.2122263659729146,
+      "recall@10": 0.058823529411764705,
+      "top": [
+        9228,
+        3388,
+        8540,
+        7124,
+        5332,
+        9559,
+        5031,
+        2731,
+        4703,
+        9509
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "horizontal"
+      ],
+      "caption": "a photo of a person to the left of a chair and another person to the right of that same chair.",
+      "foil_auc": 0.43253968253968256,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7785,
+        9274,
+        1629,
+        9263,
+        9651,
+        8131,
+        8721,
+        3295,
+        85,
+        3206
+      ]
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "dining table",
+        "vertical"
+      ],
+      "caption": "a photo of a bottle above a person and a dining table below that same person.",
+      "foil_auc": 0.8214285714285714,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        5002,
+        5491,
+        6662,
+        1652,
+        8287,
+        4599,
+        8697,
+        1456,
+        1253,
+        762
+      ]
+    },
+    {
+      "key": [
+        "car",
+        "person",
+        "motorcycle",
+        "vertical"
+      ],
+      "caption": "a photo of a car above a person and a motorcycle below that same person.",
+      "foil_auc": 0.5909090909090909,
+      "ndcg@10": 0.17630010660342915,
+      "recall@10": 0.18181818181818182,
+      "top": [
+        1619,
+        8195,
+        8824,
+        1502,
+        5468,
+        9201,
+        630,
+        3340,
+        7368,
+        9593
+      ]
+    },
+    {
+      "key": [
+        "chair",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "caption": "a photo of a chair above a person and another chair below that same person.",
+      "foil_auc": 0.5795454545454546,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7785,
+        9843,
+        9263,
+        8844,
+        5555,
+        9274,
+        1629,
+        4139,
+        9651,
+        90
+      ]
+    },
+    {
+      "key": [
+        "bicycle",
+        "person",
+        "bicycle",
+        "vertical"
+      ],
+      "caption": "a photo of a bicycle above a person and another bicycle below that same person.",
+      "foil_auc": 0.625,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        9509,
+        9228,
+        7124,
+        8540,
+        7529,
+        7010,
+        7030,
+        6861,
+        3768,
+        4904
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "potted plant",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a person above a potted plant and another person below that same potted plant.",
+      "foil_auc": 0.5,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        8904,
+        1869,
+        1255,
+        6231,
+        4173,
+        6092,
+        5922,
+        8271,
+        7106,
+        7319
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "car",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a person above a car and another person below that same car.",
+      "foil_auc": 0.25,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        2041,
+        9680,
+        9593,
+        5333,
+        9201,
+        9125,
+        7082,
+        9284,
+        2416,
+        9475
+      ]
+    },
+    {
+      "key": [
+        "car",
+        "person",
+        "car",
+        "vertical"
+      ],
+      "caption": "a photo of a car above a person and another car below that same person.",
+      "foil_auc": 0.7466666666666667,
+      "ndcg@10": 0.06625422345438904,
+      "recall@10": 0.06666666666666667,
+      "top": [
+        9201,
+        9593,
+        2041,
+        9680,
+        8658,
+        2416,
+        4245,
+        7797,
+        3385,
+        1891
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a person above a chair and another person below that same chair.",
+      "foil_auc": 0.15873015873015872,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        7785,
+        9274,
+        9651,
+        90,
+        1629,
+        9263,
+        8844,
+        3206,
+        8131,
+        9843
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "motorcycle",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a person above a motorcycle and another person below that same motorcycle.",
+      "foil_auc": 0.24242424242424243,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        1619,
+        8195,
+        4213,
+        7368,
+        2612,
+        1285,
+        1709,
+        643,
+        1502,
+        9857
+      ]
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "bottle",
+        "vertical"
+      ],
+      "caption": "a photo of a bottle above a person and another bottle below that same person.",
+      "foil_auc": 0.7777777777777778,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        346,
+        447,
+        1456,
+        8894,
+        7778,
+        5002,
+        7301,
+        4042,
+        4127,
+        6390
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "caption": "a photo of a dining table above a person and a chair below that same person.",
+      "foil_auc": 0.5555555555555556,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        2499,
+        7393,
+        7785,
+        1489,
+        4098,
+        6056,
+        8686,
+        6662,
+        9311,
+        6745
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "bottle",
+        "person",
+        "vertical"
+      ],
+      "caption": "a photo of a person above a bottle and another person below that same bottle.",
+      "foil_auc": 0.07142857142857142,
+      "ndcg@10": 0.0,
+      "recall@10": 0.0,
+      "top": [
+        447,
+        346,
+        1456,
+        8894,
+        7301,
+        7778,
+        4042,
+        202,
+        5002,
+        9547
+      ]
+    }
+  ],
+  "estimable_queries": 24,
+  "macro": {
+    "foil_auc": 0.46327541942881706,
+    "ndcg@10": 0.07111977648422348,
+    "recall@10": 0.07560939764540171
+  }
+}

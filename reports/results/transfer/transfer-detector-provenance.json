@@ -1,0 +1,42 @@
+{
+  "name": "Frozen predicted-box transfer to PASCAL VOC 2007 test",
+  "runtime": {
+    "batch_size": 4,
+    "cudnn_enabled": false,
+    "device": "cuda",
+    "image_count": 4952,
+    "image_manifest": "0c7531cbf852b06df644e56bfabb8d54e44629ae84db0196c693f151f2b4d8b1",
+    "max_detections": 24,
+    "threshold": 0.2,
+    "torch_version": "2.12.0+cu130",
+    "torchvision_version": "0.27.0+cu130",
+    "weights_sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533"
+  },
+  "hpc": {
+    "slurm_gpu_slice": "RTX 6000, one 24 GB MIG slice",
+    "job_completed": true,
+    "reserved_minutes_limit": 6,
+    "elapsed_seconds": 98
+  },
+  "checkpoint_training": "Torchvision official COCO_V1 detection checkpoint. The reference training recipe uses the COCO dataset and ImageNet-1K V1 pretrained MobileNetV3-Large backbone. No VOC-specific fitting. Flickr-source screening covers the known COCO detection corpus only; all other pretraining exposure is unverified.",
+  "training_recipe": "https://github.com/pytorch/vision/tree/main/references/detection#faster-r-cnn-mobilenetv3-large-fpn",
+  "weights_source": "https://download.pytorch.org/models/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth",
+  "original_detection_row_count": 4952,
+  "screened_evaluation_gallery_size": 4948,
+  "detection_jsonl_sha256": "2c32deefc8936714dffa28bfd84032eb6100d5d9fa83353ec088040555911e8b",
+  "all_photos_index_sha256": "c919c2a1319c1eb9bd01f82a76ce28c731b71651fffd486509e800f5bfeaa1ea",
+  "screened_index_sha256": "f521012af5087efb2f85bf5ff315c0fe848e6a583df8107255cbb12771f7d5c5",
+  "inputs": {
+    "dataset_policy_sha256": "82c3a554fb5e3bdfa767a0bde25a0ae1377bf372641b5a3caa7943275f4feaac",
+    "inference_policy_sha256": "f09257bb9e6c6f125edb9d1cd914d25726843f1d1070a03c5b17230dcd45b6b6",
+    "primary_protocol_sha256": "a2c83d463811dbf99b40d8ba05b84134af55df6a5ae40b2e5dc9f1ed345b48ed",
+    "literal_protocol_sha256": "227fdec6ddf51d5fafac6f7119e91ba7567dcb2203926be787dab2ad39b0d477"
+  },
+  "commands": [
+    "python -m cir.scene_archive_detect --archive VOC_JPEG_ZIP --weights DETECTOR_WEIGHTS --output voc-detections.jsonl --device cuda --disable-cudnn --batch-size 4",
+    "python -m cir.scene_index --detections voc-detections.jsonl --output voc-fasterrcnn.npz",
+    "python -m cir.scene_transfer --index voc-fasterrcnn.npz --protocol reports/results/transfer/voc-protocol.json --report transfer-fasterrcnn.json --judged transfer-judged-scores.json",
+    "python -m cir.scene_transfer --index voc-fasterrcnn.npz --protocol reports/results/transfer/voc-transport.json --report transfer-literal.json --literal"
+  ],
+  "inputs_note": "VOC_JPEG_ZIP contains original JPEGs with six-digit basenames, without XML or resized pixels."
+}

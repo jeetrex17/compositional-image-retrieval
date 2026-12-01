@@ -1,0 +1,14 @@
+{
+  "photos": 123287,
+  "validation": 5000,
+  "training": 118287,
+  "unique_ids": 123287,
+  "detector_categories": 80,
+  "region_payload_bytes": 11835552,
+  "index_bytes": 19731416,
+  "index_sha256": "b13269cd494cd842e52f7f8810141fea1f19fe90ceae4874524f7dc1100971a0",
+  "previews_bytes": 2394563999,
+  "previews_sha256": "b105ae3ce92d0cab514922361ba4d6e7efb1bb78f56085bde32775a5632333da",
+  "previews_checked": 118287,
+  "preview_longest_edge_px": 384
+}

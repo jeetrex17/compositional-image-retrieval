@@ -1,0 +1,9 @@
+{
+  "voc_count": 4952,
+  "coco_counts": {
+    "train2017": 118287,
+    "val2017": 5000
+  },
+  "identical_bytes": [],
+  "method": "Compare every original JPG-named member by file length and CRC32, then confirm all possible overlaps with SHA-256. An exact-byte check cannot identify resized, recropped or re-encoded copies."
+}

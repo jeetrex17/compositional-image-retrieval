@@ -1,0 +1,241 @@
+{
+  "paired_trials": 140,
+  "unique_source_images": 135,
+  "bootstrap": {
+    "seed": 2026,
+    "draws": 2000,
+    "source_cluster_valid_draws": 2000,
+    "method": "Paired within-stratum trial resampling; percentile 95% intervals. Sensitivity resamples original photos and retains draws with all strata represented."
+  },
+  "metrics": {
+    "image_to_text": {
+      "tinyclip": 0.5357142857142858,
+      "blip": 0.6357142857142859,
+      "difference": 0.10000000000000009,
+      "tinyclip_ci95": [
+        0.4642857142857143,
+        0.6073214285714278
+      ],
+      "blip_ci95": [
+        0.5571428571428572,
+        0.7071428571428572
+      ],
+      "difference_ci95": [
+        0.014107142857142823,
+        0.19285714285714284
+      ],
+      "source_cluster_difference_ci95": [
+        0.00908106202792122,
+        0.18739168277028673
+      ],
+      "blip_wins": 32,
+      "tinyclip_wins": 18,
+      "both_correct": 57,
+      "both_wrong": 33
+    },
+    "text_to_image": {
+      "tinyclip": 0.27142857142857146,
+      "blip": 0.5071428571428571,
+      "difference": 0.23571428571428565,
+      "tinyclip_ci95": [
+        0.20714285714285716,
+        0.33571428571428574
+      ],
+      "blip_ci95": [
+        0.43571428571428567,
+        0.5857142857142856
+      ],
+      "difference_ci95": [
+        0.14999999999999997,
+        0.3285714285714285
+      ],
+      "source_cluster_difference_ci95": [
+        0.14207108381630162,
+        0.3279754818594104
+      ],
+      "blip_wins": 43,
+      "tinyclip_wins": 10,
+      "both_correct": 28,
+      "both_wrong": 59
+    },
+    "group": {
+      "tinyclip": 0.2571428571428572,
+      "blip": 0.43571428571428567,
+      "difference": 0.1785714285714285,
+      "tinyclip_ci95": [
+        0.19285714285714287,
+        0.32142857142857145
+      ],
+      "blip_ci95": [
+        0.36428571428571427,
+        0.5073214285714277
+      ],
+      "difference_ci95": [
+        0.0928571428571428,
+        0.26428571428571435
+      ],
+      "source_cluster_difference_ci95": [
+        0.09345141230714889,
+        0.26557787455860765
+      ],
+      "blip_wins": 35,
+      "tinyclip_wins": 10,
+      "both_correct": 26,
+      "both_wrong": 69
+    }
+  },
+  "by_stratum": {
+    "add/att": {
+      "samples": 20,
+      "correct": {
+        "image_to_text": {
+          "tinyclip": 11,
+          "blip": 9
+        },
+        "text_to_image": {
+          "tinyclip": 3,
+          "blip": 6
+        },
+        "group": {
+          "tinyclip": 3,
+          "blip": 5
+        }
+      }
+    },
+    "add/obj": {
+      "samples": 20,
+      "correct": {
+        "image_to_text": {
+          "tinyclip": 16,
+          "blip": 12
+        },
+        "text_to_image": {
+          "tinyclip": 10,
+          "blip": 13
+        },
+        "group": {
+          "tinyclip": 9,
+          "blip": 8
+        }
+      }
+    },
+    "replace/att": {
+      "samples": 20,
+      "correct": {
+        "image_to_text": {
+          "tinyclip": 11,
+          "blip": 14
+        },
+        "text_to_image": {
+          "tinyclip": 9,
+          "blip": 10
+        },
+        "group": {
+          "tinyclip": 8,
+          "blip": 10
+        }
+      }
+    },
+    "replace/obj": {
+      "samples": 20,
+      "correct": {
+        "image_to_text": {
+          "tinyclip": 15,
+          "blip": 19
+        },
+        "text_to_image": {
+          "tinyclip": 10,
+          "blip": 18
+        },
+        "group": {
+          "tinyclip": 10,
+          "blip": 18
+        }
+      }
+    },
+    "replace/rel": {
+      "samples": 20,
+      "correct": {
+        "image_to_text": {
+          "tinyclip": 10,
+          "blip": 12
+        },
+        "text_to_image": {
+          "tinyclip": 6,
+          "blip": 8
+        },
+        "group": {
+          "tinyclip": 6,
+          "blip": 8
+        }
+      }
+    },
+    "swap/att": {
+      "samples": 20,
+      "correct": {
+        "image_to_text": {
+          "tinyclip": 4,
+          "blip": 15
+        },
+        "text_to_image": {
+          "tinyclip": 0,
+          "blip": 10
+        },
+        "group": {
+          "tinyclip": 0,
+          "blip": 8
+        }
+      }
+    },
+    "swap/obj": {
+      "samples": 20,
+      "correct": {
+        "image_to_text": {
+          "tinyclip": 8,
+          "blip": 8
+        },
+        "text_to_image": {
+          "tinyclip": 0,
+          "blip": 6
+        },
+        "group": {
+          "tinyclip": 0,
+          "blip": 4
+        }
+      }
+    }
+  },
+  "models": {
+    "tinyclip": {
+      "id": "wkcn/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M",
+      "revision": "a2a8c6eaa2549ad66eb7c31b85022bf58273a26c",
+      "files_sha256": {
+        "config.json": "c586d856dbd5589b67525db9e791ee0917402405672c7773aead373efb7d7bca",
+        "model.safetensors": "9339ee3d736344d0ddcaa6c03edc9f89688f08caaea5401220885233da726fcc",
+        "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+        "tokenizer.json": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842"
+      }
+    },
+    "blip": {
+      "id": "Salesforce/blip-itm-base-flickr",
+      "revision": "a492fd8ed0b301706ddd08a251a5574f959416ca",
+      "files_sha256": {
+        "config.json": "9c63f0bf54c4683a7ad4ffb8c9846c7cb3d48130b2ba6620c43a7a7eaed0f9fd",
+        "preprocessor_config.json": "0aa66e2e9ac3ea3b5cd4388c35072e22db4e1cc1f96c7872bed07749c712ade1",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "tokenizer_config.json": "86da6fdb761b02f73a05561aba71711c2d7c205fe1fd1744046173a410263925",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "pytorch_model.bin": "8d5e0fa9646853f11ba81db09b89f2265ed60ff1d7e69e594f46e103db391488"
+      }
+    },
+    "device": "mps"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "pyarrow": "26.0.1",
+    "Pillow": "12.3.0"
+  }
+}

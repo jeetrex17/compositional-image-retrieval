@@ -1,0 +1,60 @@
+{
+  "pairs": 240,
+  "twins": 120,
+  "source_blocks": 24,
+  "methods": {
+    "dense": {
+      "wins": 123,
+      "losses": 117,
+      "ties": 0,
+      "strict_accuracy": 0.5125,
+      "ci95": [
+        0.4625,
+        0.5625
+      ],
+      "twins_both_correct": 29,
+      "secondary_pairs": 240
+    },
+    "independent_then_dense": {
+      "wins": 139,
+      "losses": 101,
+      "ties": 0,
+      "strict_accuracy": 0.5791666666666667,
+      "ci95": [
+        0.5208333333333334,
+        0.6375
+      ],
+      "twins_both_correct": 37,
+      "secondary_pairs": 173
+    },
+    "shared_then_dense": {
+      "wins": 152,
+      "losses": 88,
+      "ties": 0,
+      "strict_accuracy": 0.6333333333333333,
+      "ci95": [
+        0.5708333333333333,
+        0.6958333333333333
+      ],
+      "twins_both_correct": 48,
+      "secondary_pairs": 175
+    }
+  },
+  "shared_then_dense_minus_dense": {
+    "difference": 0.12083333333333333,
+    "ci95": [
+      0.07083333333333333,
+      0.175
+    ]
+  },
+  "shared_minus_independent_same_fallback": {
+    "difference": 0.05416666666666667,
+    "ci95": [
+      0.025,
+      0.08333333333333333
+    ]
+  },
+  "inputs": {
+    "balanced-owlv2-pairs.jsonl": "28566c0b9e000da8cba60c2ef49f653daa5cc0858111ad93d9ca2a37cc0d7106"
+  }
+}

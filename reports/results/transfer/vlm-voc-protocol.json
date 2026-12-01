@@ -1,0 +1,28 @@
+{
+  "revision": "4bd860ac4f15ad1897a214615cccc700f8f71818",
+  "candidate_sha256": "dc6736b7660a1ee85d5ae141f5905a88589af1371bd3a20ad7b9cb0cb7537f4b",
+  "n": 87,
+  "primary": "Use full canonical spatial caption with frozen default model settings recorded in vlm-composite-protocol.json. Report equally weighted mean per-query foil AUC, nDCG@5 over all candidates, ascending image ID for ties. Fixed gallery subset only.",
+  "noun_control": "Ablate all relations while retaining the category names and multiplicities. Sort nouns alphabetically, use a/an, use another for a repeated noun, prepend the fixed string a photo containing. All images, candidate-order, model forward pass and ranking metrics fixed. Report paired difference per query and the equal-weighted mean; small fixed panel descriptive only.",
+  "full": [
+    "a photo of a person to the left of a cow and another person to the right of that same cow.",
+    "a photo of a person above a potted plant and another person below that same potted plant.",
+    "a photo of a dog to the left of a person and another dog to the right of that same person.",
+    "a photo of a person above a motorcycle and another person below that same motorcycle.",
+    "a photo of a person to the left of a chair and a dining table to the right of that same chair.",
+    "a photo of a person above a bottle and another person below that same bottle.",
+    "a photo of a bottle to the left of a person and another bottle to the right of that same person.",
+    "a photo of a car above a person and another car below that same person."
+  ],
+  "noun_only": [
+    "a photo containing a cow, a person, and another person.",
+    "a photo containing a person, another person, and a potted plant.",
+    "a photo containing a dog, another dog, and a person.",
+    "a photo containing a motorcycle, a person, and another person.",
+    "a photo containing a chair, a dining table, and a person.",
+    "a photo containing a bottle, a person, and another person.",
+    "a photo containing a bottle, another bottle, and a person.",
+    "a photo containing a car, another car, and a person."
+  ],
+  "default_instruction": "Given a search query, retrieve relevant candidates that answer the query."
+}

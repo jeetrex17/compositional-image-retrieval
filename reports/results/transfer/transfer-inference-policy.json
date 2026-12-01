@@ -1,0 +1,10 @@
+{
+  "dataset": "PASCAL VOC 2007 test",
+  "design": "Freeze query selection from annotations and exclude known COCO-source overlaps by dataset policy before score inspection. Extract all 4952 photos with the unchanged COCO detector. Filter ranking to the frozen gallery IDs.",
+  "methods": ["same-class-injective shared assignment", "independent primitive edges"],
+  "detector": {"name": "Torchvision Faster R-CNN MobileNet V3 Large FPN COCO_V1", "checkpoint_sha256": "fb6a3cc702b1df54c18a44b26708cd083614211062d0c36d2ca7bf9270df3533", "threshold": 0.2, "detection_cap": 24, "packed_slots": 16},
+  "primary": "Shared minus independent macro foil AUC, half credit for tied positive and disconnected foil scores. Keep zero scores.",
+  "secondary": ["set recall@10", "binary nDCG@10", "gains and losses of nonzero support for positives and foils", "positive and foil query-image counts, distinct contributing images, and reused image counts"],
+  "intervals": {"noun_multiset_clusters": "2000 paired percentile bootstrap draws by query noun multiset, seed 2026. Fixed images, using established scene_eval.intervals.", "fixed_query_image_sensitivity": "2000 draws of unit-mean exponential weights per unique judged image, seed 2026. Reuse each image weight across every query and both methods. Compute per-query weighted AUC and average with equal query weight. Report 2.5th and 97.5th percentiles of shared minus independent."},
+  "interpretation": "A fixed external gallery and annotation-supported queries. Sparse foil sets, missed annotations and cross-query image reuse limit generalization. Detector was trained on COCO with a pretrained backbone. Cross-corpus photo duplication may remain even after URL-based screening. No domain-specific training or geometric tuning."
+}

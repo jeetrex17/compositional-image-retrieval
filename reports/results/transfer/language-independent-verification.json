@@ -1,0 +1,31 @@
+{
+  "counts_verified_with_authors_parser": {
+    "train": {
+      "captions": 148915,
+      "between": 531,
+      "two_directions": 17,
+      "two_directions_and_same": 0,
+      "verbatim_grammar": 0
+    },
+    "val": {
+      "captions": 5000,
+      "between": 15,
+      "two_directions": 0,
+      "two_directions_and_same": 0,
+      "verbatim_grammar": 0
+    },
+    "test": {
+      "captions": 5000,
+      "between": 2,
+      "two_directions": 0,
+      "two_directions_and_same": 0,
+      "verbatim_grammar": 0
+    }
+  },
+  "role_and_phrase_id_checks": 156,
+  "unambiguous_three_boxes_checked_with_authors_xml_reader": 85,
+  "authors_reader_sha256": "a1047cc96725b20b716a39bd0693fa0e966f7a7d508f914e2cba1e44123de9df",
+  "source_zip_sha256": "1bdde439e41fa936e31e6d72898f1886d49bb4298f2abcdb50771de4f516b026",
+  "origin": "The authors XML reader subtracts one pixel from every coordinate; a common +1 restores raw XML x centers. Neither order nor gap changes.",
+  "captions_or_images_republished": false
+}

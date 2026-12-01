@@ -1,0 +1,16 @@
+\begin{table}[h!]\centering\small
+\caption{Full-gallery transfer to the same 4,948 VOC photos. Literal transfer reports the 17 of 24 original COCO queries with estimable foil AUC.}\label{tab:voc}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Query selection & Ranking method & Foil AUC & nDCG@10 & Recall@10\\\midrule
+VOC support (24)& SigLIP2 & .463 & .071 & .076\\
+& Independent edges & .435 & .374 & .273\\
+& Shared assignment & .794 & .499 & .385\\\midrule
+COCO unchanged (17)& SigLIP2 & .476 & .018 & .010\\
+& Independent edges & .572 & .336 & .326\\
+& Shared assignment & .651 & .265 & .238\\\bottomrule
+\end{tabular*}
+\end{table}
+
+On the new panel, enforcing consistency raises foil AUC by .358 [.262, .463] across 19 noun groups and nDCG@10 by .125 [.026, .224]. Six previously supported positives and 37 previously supported foils lose support. Because 94 photos appear in multiple noun groups, we also applied a single exponential bootstrap weight to each distinct judged photo across both methods and all queries. This fixed-query sensitivity gives [.287, .426] for the AUC difference. It addresses dependence from repeated photos along a different axis from the noun-group interval.
+
+Changing only the query panel changes the conclusion. On literal transport, foil AUC improves by .078 [$-.137$, .159] while nDCG@10 falls by .070 [$-.142$, .078]. Neither interval resolves the sign. The seven transported queries meeting the original support minimum show a .176 AUC gain but represent only three noun groups. Support-based selection yields a useful stress test of the scoring rule; it does not imply that a fixed workload will benefit equally after its photo collection changes.

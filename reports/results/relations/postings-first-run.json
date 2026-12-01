@@ -1,0 +1,56 @@
+{
+  "images": 5000,
+  "queries": 34,
+  "repeats": 100,
+  "query_sha256": "526c1facf7ac6e293d02a9ae3c011ecfac8674e10db1027ac90e0d5717bef430",
+  "numpy": "2.4.6",
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "python": "3.11.16",
+  "seed": 2026,
+  "timing": "Randomly interleaved warm calls; includes copied positive top-ten IDs and scores. Excludes image I/O, boxes and HTTP.",
+  "storage": "Numeric serving arrays; shared gallery identifiers, label dictionaries, runtime and build scratch excluded.",
+  "methods": {
+    "regions": {
+      "category": {
+        "build_ms": 13.394834,
+        "accelerator_bytes": 35444,
+        "rank_only_bytes": 515444,
+        "with_boxes_bytes": 515444,
+        "median_us": 387.77099999999996,
+        "p95_us": 4479.129199999998,
+        "calls": 3400
+      },
+      "spatial": {
+        "build_ms": 2401.203834,
+        "accelerator_bytes": 801550,
+        "rank_only_bytes": 801550,
+        "with_boxes_bytes": 1281550,
+        "median_us": 7.125,
+        "p95_us": 44.339299999999966,
+        "calls": 3400
+      },
+      "p95_speedup": 101.01939363048133
+    },
+    "pairs": {
+      "category": {
+        "build_ms": 11.370042,
+        "accelerator_bytes": 31234,
+        "rank_only_bytes": 511234,
+        "with_boxes_bytes": 511234,
+        "median_us": 145.0,
+        "p95_us": 946.17855,
+        "calls": 3400
+      },
+      "spatial": {
+        "build_ms": 174.4615,
+        "accelerator_bytes": 464446,
+        "rank_only_bytes": 464446,
+        "with_boxes_bytes": 944446,
+        "median_us": 5.5,
+        "p95_us": 47.2014499999998,
+        "calls": 3400
+      },
+      "p95_speedup": 20.045539914557793
+    }
+  }
+}

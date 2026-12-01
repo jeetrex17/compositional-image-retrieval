@@ -1,0 +1,1177 @@
+{
+  "protocol_sha256": "a2c83d463811dbf99b40d8ba05b84134af55df6a5ae40b2e5dc9f1ed345b48ed",
+  "index_sha256": "c919c2a1319c1eb9bd01f82a76ce28c731b71651fffd486509e800f5bfeaa1ea",
+  "gallery_size": 4948,
+  "detection_gallery_size": 4952,
+  "gallery_id_sha256": "31d3eb9919f5a2661667873142943aa926f58070244d6d9dfd4fce7a4e0ca555",
+  "queries": [
+    {
+      "key": [
+        "person",
+        "chair",
+        "dining table",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.07945707943276742,
+        "recall@10": 0.14285714285714285,
+        "foil_auc": 0.5833333333333334,
+        "positive_supported": 6,
+        "foil_supported": 5,
+        "top": [
+          126,
+          2974,
+          2674,
+          4449,
+          3590,
+          6093,
+          9452,
+          4109,
+          226,
+          9514
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.36650177721905447,
+        "recall@10": 0.2857142857142857,
+        "foil_auc": 0.4047619047619047,
+        "positive_supported": 6,
+        "foil_supported": 6,
+        "top": [
+          547,
+          2674,
+          280,
+          2301,
+          7896,
+          2705,
+          9514,
+          2624,
+          6546,
+          226
+        ]
+      }
+    },
+    {
+      "key": [
+        "person",
+        "motorcycle",
+        "car",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.6724559848537955,
+        "recall@10": 0.5714285714285714,
+        "foil_auc": 0.7380952380952381,
+        "positive_supported": 6,
+        "foil_supported": 2,
+        "top": [
+          4305,
+          5041,
+          8694,
+          3730,
+          8579,
+          2242,
+          467,
+          7368,
+          7961,
+          6567
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.4292486164007478,
+        "recall@10": 0.42857142857142855,
+        "foil_auc": 0.5238095238095238,
+        "positive_supported": 7,
+        "foil_supported": 2,
+        "top": [
+          6567,
+          4305,
+          5041,
+          8694,
+          4650,
+          7961,
+          8579,
+          3730,
+          8689,
+          2242
+        ]
+      }
+    },
+    {
+      "key": [
+        "bicycle",
+        "person",
+        "bicycle",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.3448275862068966,
+        "foil_auc": 0.9371921182266011,
+        "positive_supported": 28,
+        "foil_supported": 7,
+        "top": [
+          3388,
+          4904,
+          7447,
+          1496,
+          5276,
+          1403,
+          2475,
+          6594,
+          2168,
+          527
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.5914640815742044,
+        "recall@10": 0.2413793103448276,
+        "foil_auc": 0.6145320197044335,
+        "positive_supported": 29,
+        "foil_supported": 13,
+        "top": [
+          4637,
+          1496,
+          3746,
+          7447,
+          4904,
+          5925,
+          8046,
+          3388,
+          3795,
+          6032
+        ]
+      }
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "bottle",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.7059054020403314,
+        "recall@10": 0.46153846153846156,
+        "foil_auc": 0.8111888111888113,
+        "positive_supported": 11,
+        "foil_supported": 6,
+        "top": [
+          9075,
+          9782,
+          7744,
+          2712,
+          2773,
+          4721,
+          4476,
+          1569,
+          8520,
+          5237
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.06625422345438904,
+        "recall@10": 0.07692307692307693,
+        "foil_auc": 0.16783216783216784,
+        "positive_supported": 11,
+        "foil_supported": 11,
+        "top": [
+          4355,
+          3725,
+          6432,
+          4118,
+          4819,
+          2705,
+          2904,
+          8520,
+          9075,
+          3590
+        ]
+      }
+    },
+    {
+      "key": [
+        "person",
+        "horse",
+        "person",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.8669479898642711,
+        "recall@10": 0.32,
+        "foil_auc": 0.692,
+        "positive_supported": 25,
+        "foil_supported": 4,
+        "top": [
+          410,
+          3084,
+          166,
+          4629,
+          2573,
+          8593,
+          6401,
+          1769,
+          4006,
+          6580
+        ]
+      },
+      "independent": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.4,
+        "foil_auc": 0.6559999999999999,
+        "positive_supported": 25,
+        "foil_supported": 5,
+        "top": [
+          410,
+          3041,
+          3084,
+          3720,
+          8593,
+          166,
+          2573,
+          4629,
+          8786,
+          2071
+        ]
+      }
+    },
+    {
+      "key": [
+        "dog",
+        "person",
+        "dog",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.6378423595572618,
+        "recall@10": 0.5714285714285714,
+        "foil_auc": 0.9047619047619048,
+        "positive_supported": 7,
+        "foil_supported": 1,
+        "top": [
+          1366,
+          6266,
+          9744,
+          7397,
+          3084,
+          6580,
+          7969,
+          5415,
+          7032,
+          4357
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.6370339733570289,
+        "recall@10": 0.5714285714285714,
+        "foil_auc": 0.4047619047619047,
+        "positive_supported": 7,
+        "foil_supported": 3,
+        "top": [
+          6580,
+          7625,
+          1366,
+          7969,
+          6266,
+          9744,
+          5835,
+          3592,
+          6915,
+          1839
+        ]
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "potted plant",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.6595629128335778,
+        "recall@10": 0.75,
+        "foil_auc": 0.8333333333333334,
+        "positive_supported": 3,
+        "foil_supported": 1,
+        "top": [
+          5941,
+          4712,
+          938,
+          2777,
+          8347,
+          8754,
+          3323,
+          6010,
+          3676,
+          2862
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.24630238874073,
+        "recall@10": 0.25,
+        "foil_auc": 0.5833333333333334,
+        "positive_supported": 3,
+        "foil_supported": 3,
+        "top": [
+          7391,
+          5941,
+          547,
+          9514,
+          4712,
+          3761,
+          938,
+          5976,
+          9662,
+          2777
+        ]
+      }
+    },
+    {
+      "key": [
+        "bus",
+        "car",
+        "person",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.49055949973859936,
+        "recall@10": 0.6,
+        "foil_auc": 1.0,
+        "positive_supported": 5,
+        "foil_supported": 1,
+        "top": [
+          2223,
+          6334,
+          727,
+          6113,
+          9806,
+          8464,
+          2177,
+          9704,
+          3006,
+          9322
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.252016380211836,
+        "recall@10": 0.4,
+        "foil_auc": 0.0,
+        "positive_supported": 5,
+        "foil_supported": 2,
+        "top": [
+          5809,
+          2223,
+          2242,
+          2245,
+          6334,
+          727,
+          341,
+          9806,
+          6113,
+          2177
+        ]
+      }
+    },
+    {
+      "key": [
+        "person",
+        "cow",
+        "person",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.7190932595736889,
+        "recall@10": 0.8,
+        "foil_auc": 0.85,
+        "positive_supported": 4,
+        "foil_supported": 1,
+        "top": [
+          1974,
+          8035,
+          1625,
+          25,
+          1026,
+          8081,
+          8605,
+          5797,
+          986,
+          9768
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.4328368532653788,
+        "recall@10": 0.6,
+        "foil_auc": 0.1,
+        "positive_supported": 4,
+        "foil_supported": 2,
+        "top": [
+          7554,
+          8605,
+          2789,
+          986,
+          3633,
+          1974,
+          8035,
+          4022,
+          1625,
+          25
+        ]
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "couch",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.4373103991125936,
+        "recall@10": 0.75,
+        "foil_auc": 0.875,
+        "positive_supported": 4,
+        "foil_supported": 1,
+        "top": [
+          2777,
+          6923,
+          1600,
+          314,
+          9663,
+          6826,
+          7057,
+          5994,
+          5941,
+          5767
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.13012668333070054,
+        "recall@10": 0.25,
+        "foil_auc": 0.5,
+        "positive_supported": 4,
+        "foil_supported": 2,
+        "top": [
+          2777,
+          6923,
+          6745,
+          5898,
+          5661,
+          1600,
+          314,
+          5976,
+          9663,
+          4366
+        ]
+      }
+    },
+    {
+      "key": [
+        "person",
+        "bicycle",
+        "person",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.9337457765456111,
+        "recall@10": 0.2647058823529412,
+        "foil_auc": 0.9468325791855203,
+        "positive_supported": 33,
+        "foil_supported": 12,
+        "top": [
+          7447,
+          527,
+          8046,
+          1403,
+          1496,
+          2475,
+          8765,
+          7186,
+          8367,
+          3542
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.7015099647232446,
+        "recall@10": 0.23529411764705882,
+        "foil_auc": 0.6685520361990951,
+        "positive_supported": 34,
+        "foil_supported": 12,
+        "top": [
+          4637,
+          1496,
+          3746,
+          7447,
+          4904,
+          5925,
+          8046,
+          3388,
+          3795,
+          6032
+        ]
+      }
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.6719377023185356,
+        "recall@10": 0.21428571428571427,
+        "foil_auc": 0.7976190476190477,
+        "positive_supported": 24,
+        "foil_supported": 3,
+        "top": [
+          5412,
+          9854,
+          2674,
+          3115,
+          3853,
+          1564,
+          1351,
+          547,
+          423,
+          9514
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.5341769051617136,
+        "recall@10": 0.21428571428571427,
+        "foil_auc": 0.4563492063492063,
+        "positive_supported": 24,
+        "foil_supported": 8,
+        "top": [
+          6477,
+          7896,
+          3323,
+          3590,
+          5412,
+          9854,
+          4640,
+          2674,
+          6546,
+          3115
+        ]
+      }
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "dining table",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.0,
+        "recall@10": 0.0,
+        "foil_auc": 0.5357142857142857,
+        "positive_supported": 7,
+        "foil_supported": 2,
+        "top": [
+          1975,
+          1047,
+          5491,
+          4476,
+          4712,
+          5060,
+          2026,
+          3590,
+          4469,
+          4179
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.13743816645714543,
+        "recall@10": 0.14285714285714285,
+        "foil_auc": 0.4642857142857143,
+        "positive_supported": 7,
+        "foil_supported": 3,
+        "top": [
+          1975,
+          1047,
+          6380,
+          5491,
+          5060,
+          3590,
+          9853,
+          4469,
+          4476,
+          6452
+        ]
+      }
+    },
+    {
+      "key": [
+        "car",
+        "person",
+        "motorcycle",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.38852647257634376,
+        "recall@10": 0.36363636363636365,
+        "foil_auc": 0.6363636363636364,
+        "positive_supported": 9,
+        "foil_supported": 1,
+        "top": [
+          8689,
+          3833,
+          7368,
+          1446,
+          364,
+          4249,
+          9322,
+          8734,
+          8828,
+          1889
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.5224955967919312,
+        "recall@10": 0.36363636363636365,
+        "foil_auc": 0.6363636363636364,
+        "positive_supported": 9,
+        "foil_supported": 2,
+        "top": [
+          8828,
+          9322,
+          5087,
+          8579,
+          3833,
+          6469,
+          1446,
+          4864,
+          8689,
+          9111
+        ]
+      }
+    },
+    {
+      "key": [
+        "chair",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.23365080824310536,
+        "recall@10": 0.18181818181818182,
+        "foil_auc": 0.7386363636363636,
+        "positive_supported": 9,
+        "foil_supported": 5,
+        "top": [
+          7849,
+          4128,
+          6546,
+          3853,
+          3650,
+          1760,
+          2426,
+          5898,
+          9853,
+          6145
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.22400556151517556,
+        "recall@10": 0.18181818181818182,
+        "foil_auc": 0.6818181818181818,
+        "positive_supported": 10,
+        "foil_supported": 8,
+        "top": [
+          7207,
+          4128,
+          1757,
+          8528,
+          3853,
+          6663,
+          4516,
+          111,
+          6142,
+          7849
+        ]
+      }
+    },
+    {
+      "key": [
+        "bicycle",
+        "person",
+        "bicycle",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.6708409495009833,
+        "recall@10": 0.625,
+        "foil_auc": 0.875,
+        "positive_supported": 7,
+        "foil_supported": 2,
+        "top": [
+          4417,
+          155,
+          527,
+          7646,
+          3388,
+          5484,
+          8367,
+          6608,
+          1496,
+          3151
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.3618791953854131,
+        "recall@10": 0.25,
+        "foil_auc": 0.4375,
+        "positive_supported": 7,
+        "foil_supported": 2,
+        "top": [
+          4417,
+          4447,
+          7646,
+          1496,
+          527,
+          6608,
+          7186,
+          1256,
+          265,
+          7137
+        ]
+      }
+    },
+    {
+      "key": [
+        "person",
+        "potted plant",
+        "person",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.0,
+        "recall@10": 0.0,
+        "foil_auc": 0.8333333333333334,
+        "positive_supported": 2,
+        "foil_supported": 0,
+        "top": [
+          8751,
+          547,
+          1871,
+          7808,
+          4054,
+          6200,
+          9452,
+          9529,
+          2674,
+          9622
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.0,
+        "recall@10": 0.0,
+        "foil_auc": 0.16666666666666666,
+        "positive_supported": 2,
+        "foil_supported": 2,
+        "top": [
+          8751,
+          2074,
+          3643,
+          547,
+          1871,
+          3755,
+          3942,
+          5088,
+          8458,
+          7648
+        ]
+      }
+    },
+    {
+      "key": [
+        "person",
+        "car",
+        "person",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.3833427799846345,
+        "recall@10": 0.2222222222222222,
+        "foil_auc": 0.7083333333333334,
+        "positive_supported": 9,
+        "foil_supported": 8,
+        "top": [
+          8560,
+          3631,
+          9847,
+          8828,
+          1770,
+          3006,
+          3226,
+          4810,
+          6713,
+          9111
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.2658200052773918,
+        "recall@10": 0.2222222222222222,
+        "foil_auc": 0.4583333333333333,
+        "positive_supported": 9,
+        "foil_supported": 8,
+        "top": [
+          4810,
+          8560,
+          3631,
+          1923,
+          4959,
+          9847,
+          9284,
+          3481,
+          9322,
+          8828
+        ]
+      }
+    },
+    {
+      "key": [
+        "car",
+        "person",
+        "car",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.14876390584057272,
+        "recall@10": 0.13333333333333333,
+        "foil_auc": 0.8133333333333332,
+        "positive_supported": 13,
+        "foil_supported": 4,
+        "top": [
+          3481,
+          9284,
+          8548,
+          8824,
+          4959,
+          5663,
+          9936,
+          7176,
+          1446,
+          1923
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.510069131458292,
+        "recall@10": 0.26666666666666666,
+        "foil_auc": 0.5866666666666667,
+        "positive_supported": 15,
+        "foil_supported": 5,
+        "top": [
+          4810,
+          8560,
+          3631,
+          1923,
+          4959,
+          9847,
+          9284,
+          3481,
+          9322,
+          8828
+        ]
+      }
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.06943122193677728,
+        "recall@10": 0.047619047619047616,
+        "foil_auc": 0.5476190476190476,
+        "positive_supported": 20,
+        "foil_supported": 2,
+        "top": [
+          7207,
+          1757,
+          8528,
+          6663,
+          4516,
+          111,
+          2705,
+          4449,
+          6142,
+          7567
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.08514311764162101,
+        "recall@10": 0.047619047619047616,
+        "foil_auc": 0.4523809523809524,
+        "positive_supported": 20,
+        "foil_supported": 2,
+        "top": [
+          7207,
+          4128,
+          1757,
+          8528,
+          3853,
+          6663,
+          4516,
+          111,
+          6142,
+          7849
+        ]
+      }
+    },
+    {
+      "key": [
+        "person",
+        "motorcycle",
+        "person",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.314880130667631,
+        "recall@10": 0.18181818181818182,
+        "foil_auc": 0.6060606060606061,
+        "positive_supported": 10,
+        "foil_supported": 3,
+        "top": [
+          2185,
+          111,
+          7338,
+          3833,
+          2793,
+          3305,
+          4864,
+          1446,
+          2739,
+          9229
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.17947710508581738,
+        "recall@10": 0.18181818181818182,
+        "foil_auc": 0.27272727272727276,
+        "positive_supported": 10,
+        "foil_supported": 3,
+        "top": [
+          2739,
+          111,
+          2185,
+          5506,
+          5087,
+          1446,
+          7338,
+          3833,
+          2793,
+          3305
+        ]
+      }
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "bottle",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.6571532078621984,
+        "recall@10": 0.6666666666666666,
+        "foil_auc": 0.8888888888888888,
+        "positive_supported": 6,
+        "foil_supported": 1,
+        "top": [
+          4469,
+          2026,
+          2773,
+          2429,
+          3815,
+          4476,
+          5491,
+          8520,
+          4311,
+          4236
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.3212446320893053,
+        "recall@10": 0.3333333333333333,
+        "foil_auc": 0.4444444444444444,
+        "positive_supported": 6,
+        "foil_supported": 3,
+        "top": [
+          6380,
+          4469,
+          2026,
+          2773,
+          5442,
+          9871,
+          3590,
+          2429,
+          9853,
+          3309
+        ]
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.6257049680303419,
+        "recall@10": 0.6666666666666666,
+        "foil_auc": 1.0,
+        "positive_supported": 3,
+        "foil_supported": 2,
+        "top": [
+          547,
+          8245,
+          5898,
+          9853,
+          3650,
+          3323,
+          2788,
+          8941,
+          3853,
+          3485
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.46927872602275644,
+        "recall@10": 0.3333333333333333,
+        "foil_auc": 0.4444444444444444,
+        "positive_supported": 3,
+        "foil_supported": 3,
+        "top": [
+          547,
+          6142,
+          2974,
+          9853,
+          6452,
+          8245,
+          8941,
+          5898,
+          6792,
+          3853
+        ]
+      }
+    },
+    {
+      "key": [
+        "person",
+        "bottle",
+        "person",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.6177639991612476,
+        "recall@10": 0.35714285714285715,
+        "foil_auc": 0.8928571428571429,
+        "positive_supported": 12,
+        "foil_supported": 1,
+        "top": [
+          6380,
+          4469,
+          5442,
+          9871,
+          3590,
+          9853,
+          3309,
+          2250,
+          3815,
+          3459
+        ]
+      },
+      "independent": {
+        "ndcg@10": 0.5174612499126159,
+        "recall@10": 0.2857142857142857,
+        "foil_auc": 0.32142857142857145,
+        "positive_supported": 12,
+        "foil_supported": 2,
+        "top": [
+          6380,
+          4469,
+          2026,
+          2773,
+          5442,
+          9871,
+          3590,
+          2429,
+          9853,
+          3309
+        ]
+      }
+    }
+  ],
+  "macro": {
+    "bound": {
+      "foil_auc": 0.7935623473701566,
+      "ndcg@10": 0.4993698670697862,
+      "recall@10": 0.3848748104592425
+    },
+    "independent": {
+      "foil_auc": 0.4352913325546439,
+      "ndcg@10": 0.3742410139615205,
+      "recall@10": 0.27344230266390507
+    }
+  },
+  "bound_minus_independent": {
+    "foil_auc": {
+      "difference": 0.3582710148155128,
+      "ci95": [
+        0.26190636945434737,
+        0.4632872650531276
+      ]
+    },
+    "ndcg@10": {
+      "difference": 0.1251288531082657,
+      "ci95": [
+        0.02556407505985273,
+        0.2241986338164113
+      ]
+    },
+    "recall@10": {
+      "difference": 0.11143250779533742,
+      "ci95": [
+        0.03444646412411118,
+        0.1888725847257366
+      ]
+    }
+  },
+  "bootstrap_noun_groups": 19,
+  "support": {
+    "positive": {
+      "judgments": 287,
+      "bound_supported": 263,
+      "independent_supported": 269,
+      "lost_with_binding": 6
+    },
+    "foil": {
+      "judgments": 118,
+      "bound_supported": 75,
+      "independent_supported": 112,
+      "lost_with_binding": 37
+    }
+  },
+  "exposure": {
+    "unique_judged_photos": 253,
+    "photos_in_multiple_noun_groups": 94,
+    "maximum_noun_groups_per_photo": 5
+  },
+  "image_weighted_auc_difference": {
+    "draws": 2000,
+    "seed": 2026,
+    "unit": "One Exp(1) multiplier per distinct judged photo, reused across all queries and both methods; fixed query panel.",
+    "ci95": [
+      0.2868486979376996,
+      0.42555725710579934
+    ]
+  }
+}

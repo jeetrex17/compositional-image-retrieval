@@ -1,0 +1,98 @@
+{
+  "owlv2": {
+    "groups": 205,
+    "strict_correct": 200,
+    "strict_accuracy": 0.975609756097561,
+    "complete_pairs": 201,
+    "individual_correct": 402,
+    "gallery_recall_at_1": 0.8268292682926829,
+    "gallery_recall_at_10": 0.9804878048780488
+  },
+  "siglip2": {
+    "groups": 205,
+    "strict_correct": 5,
+    "strict_accuracy": 0.024390243902439025,
+    "complete_pairs": 205,
+    "individual_correct": 209,
+    "gallery_recall_at_1": 0.32682926829268294,
+    "gallery_recall_at_10": 0.824390243902439
+  },
+  "owlv2_pairs_96B": {
+    "groups": 205,
+    "strict_correct": 200,
+    "strict_accuracy": 0.975609756097561,
+    "complete_pairs": 201,
+    "individual_correct": 402,
+    "gallery_recall_at_1": 0.9,
+    "gallery_recall_at_10": 0.9804878048780488,
+    "packed_payload_bytes": 39360
+  },
+  "owlv2_regions_96B": {
+    "groups": 205,
+    "strict_correct": 200,
+    "strict_accuracy": 0.975609756097561,
+    "complete_pairs": 201,
+    "individual_correct": 402,
+    "gallery_recall_at_1": 0.8951219512195122,
+    "gallery_recall_at_10": 0.9804878048780488,
+    "packed_payload_bytes": 39360
+  },
+  "owlv2_bag_96B": {
+    "groups": 205,
+    "strict_correct": 0,
+    "strict_accuracy": 0.0,
+    "complete_pairs": 201,
+    "individual_correct": 203,
+    "gallery_recall_at_1": 0.4317073170731707,
+    "gallery_recall_at_10": 0.9414634146341463,
+    "packed_payload_bytes": 39360
+  },
+  "by_subset": {
+    "A": {
+      "groups": 103,
+      "strict_correct": {
+        "owlv2": 98,
+        "siglip2": 3,
+        "owlv2_pairs_96B": 98,
+        "owlv2_regions_96B": 98,
+        "owlv2_bag_96B": 0
+      }
+    },
+    "B": {
+      "groups": 102,
+      "strict_correct": {
+        "owlv2": 102,
+        "siglip2": 2,
+        "owlv2_pairs_96B": 102,
+        "owlv2_regions_96B": 102,
+        "owlv2_bag_96B": 0
+      }
+    }
+  },
+  "owlv2_vs_siglip2": {
+    "both_correct": 5,
+    "owlv2_only": 195,
+    "siglip2_only": 0,
+    "neither": 5
+  },
+  "strict_difference_95ci": [
+    0.9219512195121952,
+    0.9804878048780488
+  ],
+  "packed_pair_minus_regions_95ci": [
+    0.0,
+    0.0
+  ],
+  "checkpoints": {
+    "owlv2": [
+      "google/owlv2-base-patch16-ensemble",
+      "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+      "e1e130b9e404cf91a75ad45644c1da9d7fa5284085eecc864266a6923efb99e7"
+    ],
+    "siglip2": [
+      "google/siglip2-base-patch16-224",
+      "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+      "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b"
+    ]
+  }
+}

@@ -1,0 +1,2676 @@
+{
+  "protocol_sha256": "a2c83d463811dbf99b40d8ba05b84134af55df6a5ae40b2e5dc9f1ed345b48ed",
+  "index_sha256": "c919c2a1319c1eb9bd01f82a76ce28c731b71651fffd486509e800f5bfeaa1ea",
+  "queries": [
+    {
+      "key": [
+        "person",
+        "chair",
+        "dining table",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 547,
+          "judgment": "positive",
+          "bound": 0.5326251983642578,
+          "independent": 0.9450980424880981
+        },
+        {
+          "id": 4098,
+          "judgment": "positive",
+          "bound": 0.16500060260295868,
+          "independent": 0.16500060260295868
+        },
+        {
+          "id": 4640,
+          "judgment": "positive",
+          "bound": 0.5337442755699158,
+          "independent": 0.5337442755699158
+        },
+        {
+          "id": 8073,
+          "judgment": "positive",
+          "bound": 0.6044815182685852,
+          "independent": 0.6044815182685852
+        },
+        {
+          "id": 8245,
+          "judgment": "positive",
+          "bound": 0.4251439869403839,
+          "independent": 0.7633442878723145
+        },
+        {
+          "id": 9514,
+          "judgment": "positive",
+          "bound": 0.7149490118026733,
+          "independent": 0.8758364915847778
+        },
+        {
+          "id": 9854,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 226,
+          "judgment": "foil",
+          "bound": 0.7397109866142273,
+          "independent": 0.8563578128814697
+        },
+        {
+          "id": 1856,
+          "judgment": "foil",
+          "bound": 0.4034798741340637,
+          "independent": 0.4034798741340637
+        },
+        {
+          "id": 3323,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.5357180833816528
+        },
+        {
+          "id": 3617,
+          "judgment": "foil",
+          "bound": 0.570380687713623,
+          "independent": 0.7394256591796875
+        },
+        {
+          "id": 5898,
+          "judgment": "foil",
+          "bound": 0.27631714940071106,
+          "independent": 0.7923510074615479
+        },
+        {
+          "id": 7896,
+          "judgment": "foil",
+          "bound": 0.022490119561553,
+          "independent": 0.8978251218795776
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "motorcycle",
+        "car",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 1619,
+          "judgment": "positive",
+          "bound": 0.1936528980731964,
+          "independent": 0.1936528980731964
+        },
+        {
+          "id": 3833,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.19704288244247437
+        },
+        {
+          "id": 4305,
+          "judgment": "positive",
+          "bound": 0.9450247883796692,
+          "independent": 0.9450247883796692
+        },
+        {
+          "id": 5041,
+          "judgment": "positive",
+          "bound": 0.9254818558692932,
+          "independent": 0.9254818558692932
+        },
+        {
+          "id": 5316,
+          "judgment": "positive",
+          "bound": 0.4750792980194092,
+          "independent": 0.4750792980194092
+        },
+        {
+          "id": 7368,
+          "judgment": "positive",
+          "bound": 0.6244905591011047,
+          "independent": 0.6439497470855713
+        },
+        {
+          "id": 8694,
+          "judgment": "positive",
+          "bound": 0.8942724466323853,
+          "independent": 0.8942724466323853
+        },
+        {
+          "id": 2185,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 6469,
+          "judgment": "foil",
+          "bound": 0.45532435178756714,
+          "independent": 0.5536250472068787
+        },
+        {
+          "id": 6567,
+          "judgment": "foil",
+          "bound": 0.47643527388572693,
+          "independent": 0.9744920134544373
+        }
+      ]
+    },
+    {
+      "key": [
+        "bicycle",
+        "person",
+        "bicycle",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 527,
+          "judgment": "positive",
+          "bound": 0.9272913932800293,
+          "independent": 0.9862569570541382
+        },
+        {
+          "id": 1403,
+          "judgment": "positive",
+          "bound": 0.9822570085525513,
+          "independent": 0.9862257838249207
+        },
+        {
+          "id": 1496,
+          "judgment": "positive",
+          "bound": 0.9882274866104126,
+          "independent": 0.9941157102584839
+        },
+        {
+          "id": 1606,
+          "judgment": "positive",
+          "bound": 0.7713899612426758,
+          "independent": 0.8860836029052734
+        },
+        {
+          "id": 1620,
+          "judgment": "positive",
+          "bound": 0.5137255191802979,
+          "independent": 0.5137255191802979
+        },
+        {
+          "id": 2168,
+          "judgment": "positive",
+          "bound": 0.9312219023704529,
+          "independent": 0.9540137648582458
+        },
+        {
+          "id": 2239,
+          "judgment": "positive",
+          "bound": 0.013606926426291466,
+          "independent": 0.7302967309951782
+        },
+        {
+          "id": 2325,
+          "judgment": "positive",
+          "bound": 0.598720908164978,
+          "independent": 0.9275484085083008
+        },
+        {
+          "id": 2475,
+          "judgment": "positive",
+          "bound": 0.970348596572876,
+          "independent": 0.9823039770126343
+        },
+        {
+          "id": 3075,
+          "judgment": "positive",
+          "bound": 0.659064769744873,
+          "independent": 0.659064769744873
+        },
+        {
+          "id": 3388,
+          "judgment": "positive",
+          "bound": 0.9921490550041199,
+          "independent": 0.9921490550041199
+        },
+        {
+          "id": 3534,
+          "judgment": "positive",
+          "bound": 0.23602929711341858,
+          "independent": 0.9478521347045898
+        },
+        {
+          "id": 3542,
+          "judgment": "positive",
+          "bound": 0.8332765102386475,
+          "independent": 0.9621679186820984
+        },
+        {
+          "id": 3795,
+          "judgment": "positive",
+          "bound": 0.797160267829895,
+          "independent": 0.9921490550041199
+        },
+        {
+          "id": 3851,
+          "judgment": "positive",
+          "bound": 0.7593603134155273,
+          "independent": 0.9901475310325623
+        },
+        {
+          "id": 4447,
+          "judgment": "positive",
+          "bound": 0.8401680588722229,
+          "independent": 0.8401680588722229
+        },
+        {
+          "id": 4904,
+          "judgment": "positive",
+          "bound": 0.9921490550041199,
+          "independent": 0.9941002130508423
+        },
+        {
+          "id": 5031,
+          "judgment": "positive",
+          "bound": 0.14764094352722168,
+          "independent": 0.960135817527771
+        },
+        {
+          "id": 5276,
+          "judgment": "positive",
+          "bound": 0.9862569570541382,
+          "independent": 0.9901475310325623
+        },
+        {
+          "id": 5301,
+          "judgment": "positive",
+          "bound": 0.5793203711509705,
+          "independent": 0.9729543924331665
+        },
+        {
+          "id": 6032,
+          "judgment": "positive",
+          "bound": 0.8031682968139648,
+          "independent": 0.9921490550041199
+        },
+        {
+          "id": 6594,
+          "judgment": "positive",
+          "bound": 0.9412234425544739,
+          "independent": 0.9412234425544739
+        },
+        {
+          "id": 7324,
+          "judgment": "positive",
+          "bound": 0.3039913475513458,
+          "independent": 0.4500882625579834
+        },
+        {
+          "id": 7447,
+          "judgment": "positive",
+          "bound": 0.9901941418647766,
+          "independent": 0.9941157102584839
+        },
+        {
+          "id": 8046,
+          "judgment": "positive",
+          "bound": 0.8926717042922974,
+          "independent": 0.9921568632125854
+        },
+        {
+          "id": 8367,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.9662191271781921
+        },
+        {
+          "id": 8765,
+          "judgment": "positive",
+          "bound": 0.7822299003601074,
+          "independent": 0.9784136414527893
+        },
+        {
+          "id": 9237,
+          "judgment": "positive",
+          "bound": 0.45514315366744995,
+          "independent": 0.9783350825309753
+        },
+        {
+          "id": 9559,
+          "judgment": "positive",
+          "bound": 0.6884139180183411,
+          "independent": 0.6989969611167908
+        },
+        {
+          "id": 155,
+          "judgment": "foil",
+          "bound": 0.15337571501731873,
+          "independent": 0.15337571501731873
+        },
+        {
+          "id": 283,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9741764068603516
+        },
+        {
+          "id": 1370,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.43793782591819763
+        },
+        {
+          "id": 3746,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9941157102584839
+        },
+        {
+          "id": 4417,
+          "judgment": "foil",
+          "bound": 0.12165341526269913,
+          "independent": 0.9564688801765442
+        },
+        {
+          "id": 4637,
+          "judgment": "foil",
+          "bound": 0.010967442765831947,
+          "independent": 0.9980372786521912
+        },
+        {
+          "id": 4835,
+          "judgment": "foil",
+          "bound": 0.33841150999069214,
+          "independent": 0.8677218556404114
+        },
+        {
+          "id": 5777,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.4548678398132324
+        },
+        {
+          "id": 5925,
+          "judgment": "foil",
+          "bound": 0.043222423642873764,
+          "independent": 0.9921568632125854
+        },
+        {
+          "id": 7186,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9741764068603516
+        },
+        {
+          "id": 7658,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.7559871673583984
+        },
+        {
+          "id": 8551,
+          "judgment": "foil",
+          "bound": 0.030890876427292824,
+          "independent": 0.8680762052536011
+        },
+        {
+          "id": 8745,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 9534,
+          "judgment": "foil",
+          "bound": 0.549509584903717,
+          "independent": 0.9741764068603516
+        }
+      ]
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "bottle",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 1354,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 1652,
+          "judgment": "positive",
+          "bound": 0.2940060794353485,
+          "independent": 0.2940060794353485
+        },
+        {
+          "id": 2773,
+          "judgment": "positive",
+          "bound": 0.8212854862213135,
+          "independent": 0.8212854862213135
+        },
+        {
+          "id": 4476,
+          "judgment": "positive",
+          "bound": 0.8107174038887024,
+          "independent": 0.9562115669250488
+        },
+        {
+          "id": 4599,
+          "judgment": "positive",
+          "bound": 0.47864916920661926,
+          "independent": 0.47864916920661926
+        },
+        {
+          "id": 4721,
+          "judgment": "positive",
+          "bound": 0.8145686388015747,
+          "independent": 0.8992115259170532
+        },
+        {
+          "id": 5002,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 5721,
+          "judgment": "positive",
+          "bound": 0.27000072598457336,
+          "independent": 0.6768521666526794
+        },
+        {
+          "id": 7744,
+          "judgment": "positive",
+          "bound": 0.9060690402984619,
+          "independent": 0.9060690402984619
+        },
+        {
+          "id": 9012,
+          "judgment": "positive",
+          "bound": 0.3115978240966797,
+          "independent": 0.7141387462615967
+        },
+        {
+          "id": 9075,
+          "judgment": "positive",
+          "bound": 0.9742711186408997,
+          "independent": 0.9742711186408997
+        },
+        {
+          "id": 9547,
+          "judgment": "positive",
+          "bound": 0.4283348023891449,
+          "independent": 0.4283348023891449
+        },
+        {
+          "id": 9782,
+          "judgment": "positive",
+          "bound": 0.9352427124977112,
+          "independent": 0.9526506662368774
+        },
+        {
+          "id": 144,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.954319953918457
+        },
+        {
+          "id": 1720,
+          "judgment": "foil",
+          "bound": 0.2424757480621338,
+          "independent": 0.7231014966964722
+        },
+        {
+          "id": 2429,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.8015425801277161
+        },
+        {
+          "id": 2904,
+          "judgment": "foil",
+          "bound": 0.009651608765125275,
+          "independent": 0.9803215265274048
+        },
+        {
+          "id": 4355,
+          "judgment": "foil",
+          "bound": 0.7440943717956543,
+          "independent": 1.0
+        },
+        {
+          "id": 4469,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9721615314483643
+        },
+        {
+          "id": 4640,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.7958369255065918
+        },
+        {
+          "id": 4819,
+          "judgment": "foil",
+          "bound": 0.19764083623886108,
+          "independent": 0.9882041811943054
+        },
+        {
+          "id": 6432,
+          "judgment": "foil",
+          "bound": 0.14797809720039368,
+          "independent": 0.9941157102584839
+        },
+        {
+          "id": 8520,
+          "judgment": "foil",
+          "bound": 0.7781127095222473,
+          "independent": 0.9803215265274048
+        },
+        {
+          "id": 9297,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9384765028953552
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "horse",
+        "person",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 166,
+          "judgment": "positive",
+          "bound": 0.9960706830024719,
+          "independent": 0.9960706830024719
+        },
+        {
+          "id": 410,
+          "judgment": "positive",
+          "bound": 0.9980372786521912,
+          "independent": 0.9980372786521912
+        },
+        {
+          "id": 445,
+          "judgment": "positive",
+          "bound": 0.8821091055870056,
+          "independent": 0.9901785850524902
+        },
+        {
+          "id": 666,
+          "judgment": "positive",
+          "bound": 0.5850563645362854,
+          "independent": 0.5850563645362854
+        },
+        {
+          "id": 2071,
+          "judgment": "positive",
+          "bound": 0.7846567630767822,
+          "independent": 0.9901941418647766
+        },
+        {
+          "id": 2573,
+          "judgment": "positive",
+          "bound": 0.9882274866104126,
+          "independent": 0.9941157102584839
+        },
+        {
+          "id": 3041,
+          "judgment": "positive",
+          "bound": 0.7160888314247131,
+          "independent": 0.9980372786521912
+        },
+        {
+          "id": 3084,
+          "judgment": "positive",
+          "bound": 0.9980372786521912,
+          "independent": 0.9980372786521912
+        },
+        {
+          "id": 3680,
+          "judgment": "positive",
+          "bound": 0.9427663683891296,
+          "independent": 0.9427663683891296
+        },
+        {
+          "id": 3720,
+          "judgment": "positive",
+          "bound": 0.5818921327590942,
+          "independent": 0.9980372786521912
+        },
+        {
+          "id": 3955,
+          "judgment": "positive",
+          "bound": 0.3413858711719513,
+          "independent": 0.3413858711719513
+        },
+        {
+          "id": 4006,
+          "judgment": "positive",
+          "bound": 0.9702534675598145,
+          "independent": 0.9801960587501526
+        },
+        {
+          "id": 4545,
+          "judgment": "positive",
+          "bound": 0.0533333346247673,
+          "independent": 0.0533333346247673
+        },
+        {
+          "id": 4629,
+          "judgment": "positive",
+          "bound": 0.9901941418647766,
+          "independent": 0.9941002130508423
+        },
+        {
+          "id": 4804,
+          "judgment": "positive",
+          "bound": 0.7384743690490723,
+          "independent": 0.7384743690490723
+        },
+        {
+          "id": 6122,
+          "judgment": "positive",
+          "bound": 0.7498842477798462,
+          "independent": 0.7498842477798462
+        },
+        {
+          "id": 6361,
+          "judgment": "positive",
+          "bound": 0.3112887442111969,
+          "independent": 0.9782721996307373
+        },
+        {
+          "id": 6401,
+          "judgment": "positive",
+          "bound": 0.9823509454727173,
+          "independent": 0.9882041811943054
+        },
+        {
+          "id": 6863,
+          "judgment": "positive",
+          "bound": 0.8232928514480591,
+          "independent": 0.9823353290557861
+        },
+        {
+          "id": 7293,
+          "judgment": "positive",
+          "bound": 0.10225442796945572,
+          "independent": 0.5647079944610596
+        },
+        {
+          "id": 8593,
+          "judgment": "positive",
+          "bound": 0.9862257838249207,
+          "independent": 0.9960784316062927
+        },
+        {
+          "id": 8786,
+          "judgment": "positive",
+          "bound": 0.9470080733299255,
+          "independent": 0.9921490550041199
+        },
+        {
+          "id": 9101,
+          "judgment": "positive",
+          "bound": 0.45589178800582886,
+          "independent": 0.9331273436546326
+        },
+        {
+          "id": 9231,
+          "judgment": "positive",
+          "bound": 0.46708598732948303,
+          "independent": 0.9742711186408997
+        },
+        {
+          "id": 9661,
+          "judgment": "positive",
+          "bound": 0.15089257061481476,
+          "independent": 0.9028193354606628
+        },
+        {
+          "id": 1769,
+          "judgment": "foil",
+          "bound": 0.9702534675598145,
+          "independent": 0.9702534675598145
+        },
+        {
+          "id": 3734,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9662191271781921
+        },
+        {
+          "id": 5677,
+          "judgment": "foil",
+          "bound": 0.38229405879974365,
+          "independent": 0.5987633466720581
+        },
+        {
+          "id": 7134,
+          "judgment": "foil",
+          "bound": 0.8688022494316101,
+          "independent": 0.9862569570541382
+        },
+        {
+          "id": 7972,
+          "judgment": "foil",
+          "bound": 0.10321419686079025,
+          "independent": 0.938887357711792
+        }
+      ]
+    },
+    {
+      "key": [
+        "dog",
+        "person",
+        "dog",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 1026,
+          "judgment": "positive",
+          "bound": 0.17351777851581573,
+          "independent": 0.8261611461639404
+        },
+        {
+          "id": 1037,
+          "judgment": "positive",
+          "bound": 0.3274190127849579,
+          "independent": 0.3274190127849579
+        },
+        {
+          "id": 1366,
+          "judgment": "positive",
+          "bound": 0.9960706830024719,
+          "independent": 0.9960706830024719
+        },
+        {
+          "id": 2341,
+          "judgment": "positive",
+          "bound": 0.04039702191948891,
+          "independent": 0.8639793395996094
+        },
+        {
+          "id": 6266,
+          "judgment": "positive",
+          "bound": 0.9882041811943054,
+          "independent": 0.9882041811943054
+        },
+        {
+          "id": 6580,
+          "judgment": "positive",
+          "bound": 0.6230853199958801,
+          "independent": 0.9960784316062927
+        },
+        {
+          "id": 7969,
+          "judgment": "positive",
+          "bound": 0.6063085794448853,
+          "independent": 0.9960706830024719
+        },
+        {
+          "id": 5308,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.8709123134613037
+        },
+        {
+          "id": 5835,
+          "judgment": "foil",
+          "bound": 0.19445782899856567,
+          "independent": 0.986178994178772
+        },
+        {
+          "id": 7625,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9960784316062927
+        }
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "potted plant",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 3323,
+          "judgment": "positive",
+          "bound": 0.7409424781799316,
+          "independent": 0.7959238886833191
+        },
+        {
+          "id": 5941,
+          "judgment": "positive",
+          "bound": 0.9348315596580505,
+          "independent": 0.9488899111747742
+        },
+        {
+          "id": 8754,
+          "judgment": "positive",
+          "bound": 0.8035300374031067,
+          "independent": 0.8035300374031067
+        },
+        {
+          "id": 9854,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 6,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.3176233470439911
+        },
+        {
+          "id": 9514,
+          "judgment": "foil",
+          "bound": 0.5010338425636292,
+          "independent": 0.923427402973175
+        },
+        {
+          "id": 9606,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.36884593963623047
+        }
+      ]
+    },
+    {
+      "key": [
+        "bus",
+        "car",
+        "person",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 14,
+          "judgment": "positive",
+          "bound": 0.21134011447429657,
+          "independent": 0.7860764265060425
+        },
+        {
+          "id": 727,
+          "judgment": "positive",
+          "bound": 0.9356454610824585,
+          "independent": 0.937492847442627
+        },
+        {
+          "id": 3517,
+          "judgment": "positive",
+          "bound": 0.4080508351325989,
+          "independent": 0.4080508351325989
+        },
+        {
+          "id": 6334,
+          "judgment": "positive",
+          "bound": 0.9517785310745239,
+          "independent": 0.9517785310745239
+        },
+        {
+          "id": 9704,
+          "judgment": "positive",
+          "bound": 0.8235294222831726,
+          "independent": 0.8235294222831726
+        },
+        {
+          "id": 2242,
+          "judgment": "foil",
+          "bound": 0.12577372789382935,
+          "independent": 0.9741764068603516
+        },
+        {
+          "id": 5809,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.986178994178772
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "cow",
+        "person",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 25,
+          "judgment": "positive",
+          "bound": 0.6231704354286194,
+          "independent": 0.6231704354286194
+        },
+        {
+          "id": 1974,
+          "judgment": "positive",
+          "bound": 0.9060690402984619,
+          "independent": 0.9060690402984619
+        },
+        {
+          "id": 7044,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 8081,
+          "judgment": "positive",
+          "bound": 0.5896904468536377,
+          "independent": 0.5896904468536377
+        },
+        {
+          "id": 8605,
+          "judgment": "positive",
+          "bound": 0.5665704607963562,
+          "independent": 0.9901941418647766
+        },
+        {
+          "id": 986,
+          "judgment": "foil",
+          "bound": 0.5313946604728699,
+          "independent": 0.9646739959716797
+        },
+        {
+          "id": 7554,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9921258687973022
+        }
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "couch",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 314,
+          "judgment": "positive",
+          "bound": 0.7530004382133484,
+          "independent": 0.7530004382133484
+        },
+        {
+          "id": 1534,
+          "judgment": "positive",
+          "bound": 0.18779511749744415,
+          "independent": 0.6807509064674377
+        },
+        {
+          "id": 6826,
+          "judgment": "positive",
+          "bound": 0.7070578336715698,
+          "independent": 0.7070578336715698
+        },
+        {
+          "id": 7057,
+          "judgment": "positive",
+          "bound": 0.6894826889038086,
+          "independent": 0.6894826889038086
+        },
+        {
+          "id": 1163,
+          "judgment": "foil",
+          "bound": 0.49836331605911255,
+          "independent": 0.49836331605911255
+        },
+        {
+          "id": 5898,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.7787547707557678
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "bicycle",
+        "person",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 155,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.15337571501731873
+        },
+        {
+          "id": 527,
+          "judgment": "positive",
+          "bound": 0.9862569570541382,
+          "independent": 0.9862569570541382
+        },
+        {
+          "id": 1307,
+          "judgment": "positive",
+          "bound": 0.8996389508247375,
+          "independent": 0.8996389508247375
+        },
+        {
+          "id": 1403,
+          "judgment": "positive",
+          "bound": 0.9862257838249207,
+          "independent": 0.9862257838249207
+        },
+        {
+          "id": 1496,
+          "judgment": "positive",
+          "bound": 0.9823353290557861,
+          "independent": 0.9941157102584839
+        },
+        {
+          "id": 1606,
+          "judgment": "positive",
+          "bound": 0.7391270399093628,
+          "independent": 0.8860836029052734
+        },
+        {
+          "id": 2168,
+          "judgment": "positive",
+          "bound": 0.9540137648582458,
+          "independent": 0.9540137648582458
+        },
+        {
+          "id": 2239,
+          "judgment": "positive",
+          "bound": 0.7302967309951782,
+          "independent": 0.7302967309951782
+        },
+        {
+          "id": 2325,
+          "judgment": "positive",
+          "bound": 0.4617520272731781,
+          "independent": 0.9275484085083008
+        },
+        {
+          "id": 2475,
+          "judgment": "positive",
+          "bound": 0.9823039770126343,
+          "independent": 0.9823039770126343
+        },
+        {
+          "id": 3388,
+          "judgment": "positive",
+          "bound": 0.9410457015037537,
+          "independent": 0.9921490550041199
+        },
+        {
+          "id": 3534,
+          "judgment": "positive",
+          "bound": 0.3604038953781128,
+          "independent": 0.9478521347045898
+        },
+        {
+          "id": 3542,
+          "judgment": "positive",
+          "bound": 0.9621679186820984,
+          "independent": 0.9621679186820984
+        },
+        {
+          "id": 3746,
+          "judgment": "positive",
+          "bound": 0.4759821593761444,
+          "independent": 0.9941157102584839
+        },
+        {
+          "id": 3795,
+          "judgment": "positive",
+          "bound": 0.6655212044715881,
+          "independent": 0.9921490550041199
+        },
+        {
+          "id": 3851,
+          "judgment": "positive",
+          "bound": 0.8830999135971069,
+          "independent": 0.9901475310325623
+        },
+        {
+          "id": 4417,
+          "judgment": "positive",
+          "bound": 0.9564688801765442,
+          "independent": 0.9564688801765442
+        },
+        {
+          "id": 4447,
+          "judgment": "positive",
+          "bound": 0.8385190367698669,
+          "independent": 0.8401680588722229
+        },
+        {
+          "id": 4769,
+          "judgment": "positive",
+          "bound": 0.8823511600494385,
+          "independent": 0.8823511600494385
+        },
+        {
+          "id": 4904,
+          "judgment": "positive",
+          "bound": 0.19326744973659515,
+          "independent": 0.9941002130508423
+        },
+        {
+          "id": 5031,
+          "judgment": "positive",
+          "bound": 0.15336614847183228,
+          "independent": 0.960135817527771
+        },
+        {
+          "id": 5276,
+          "judgment": "positive",
+          "bound": 0.5762912631034851,
+          "independent": 0.9901475310325623
+        },
+        {
+          "id": 5301,
+          "judgment": "positive",
+          "bound": 0.8148452639579773,
+          "independent": 0.9729543924331665
+        },
+        {
+          "id": 6032,
+          "judgment": "positive",
+          "bound": 0.9478521347045898,
+          "independent": 0.9921490550041199
+        },
+        {
+          "id": 6292,
+          "judgment": "positive",
+          "bound": 0.3070884048938751,
+          "independent": 0.3070884048938751
+        },
+        {
+          "id": 6544,
+          "judgment": "positive",
+          "bound": 0.7617011070251465,
+          "independent": 0.7617011070251465
+        },
+        {
+          "id": 6594,
+          "judgment": "positive",
+          "bound": 0.7983065843582153,
+          "independent": 0.9412234425544739
+        },
+        {
+          "id": 7186,
+          "judgment": "positive",
+          "bound": 0.9741764068603516,
+          "independent": 0.9741764068603516
+        },
+        {
+          "id": 7324,
+          "judgment": "positive",
+          "bound": 0.10467181354761124,
+          "independent": 0.4500882625579834
+        },
+        {
+          "id": 7447,
+          "judgment": "positive",
+          "bound": 0.9941157102584839,
+          "independent": 0.9941157102584839
+        },
+        {
+          "id": 8046,
+          "judgment": "positive",
+          "bound": 0.9862569570541382,
+          "independent": 0.9921568632125854
+        },
+        {
+          "id": 8551,
+          "judgment": "positive",
+          "bound": 0.21104802191257477,
+          "independent": 0.8680762052536011
+        },
+        {
+          "id": 8765,
+          "judgment": "positive",
+          "bound": 0.9784136414527893,
+          "independent": 0.9784136414527893
+        },
+        {
+          "id": 8839,
+          "judgment": "positive",
+          "bound": 0.5981608629226685,
+          "independent": 0.8767139911651611
+        },
+        {
+          "id": 283,
+          "judgment": "foil",
+          "bound": 0.03689150884747505,
+          "independent": 0.9741764068603516
+        },
+        {
+          "id": 1370,
+          "judgment": "foil",
+          "bound": 0.1635846048593521,
+          "independent": 0.43793782591819763
+        },
+        {
+          "id": 1620,
+          "judgment": "foil",
+          "bound": 0.029866136610507965,
+          "independent": 0.5137255191802979
+        },
+        {
+          "id": 3075,
+          "judgment": "foil",
+          "bound": 0.1264970451593399,
+          "independent": 0.659064769744873
+        },
+        {
+          "id": 4637,
+          "judgment": "foil",
+          "bound": 0.019607843831181526,
+          "independent": 0.9980372786521912
+        },
+        {
+          "id": 4835,
+          "judgment": "foil",
+          "bound": 0.11047016084194183,
+          "independent": 0.8677218556404114
+        },
+        {
+          "id": 5777,
+          "judgment": "foil",
+          "bound": 0.23361153900623322,
+          "independent": 0.4548678398132324
+        },
+        {
+          "id": 5925,
+          "judgment": "foil",
+          "bound": 0.013254876248538494,
+          "independent": 0.9921568632125854
+        },
+        {
+          "id": 7658,
+          "judgment": "foil",
+          "bound": 0.16099105775356293,
+          "independent": 0.7559871673583984
+        },
+        {
+          "id": 8745,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 9237,
+          "judgment": "foil",
+          "bound": 0.11288481950759888,
+          "independent": 0.9783350825309753
+        },
+        {
+          "id": 9534,
+          "judgment": "foil",
+          "bound": 0.04361983761191368,
+          "independent": 0.9741764068603516
+        },
+        {
+          "id": 9559,
+          "judgment": "foil",
+          "bound": 0.011715583503246307,
+          "independent": 0.6989969611167908
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "horizontal"
+      ],
+      "photos": [
+        {
+          "id": 547,
+          "judgment": "positive",
+          "bound": 0.960271954536438,
+          "independent": 0.9664260149002075
+        },
+        {
+          "id": 940,
+          "judgment": "positive",
+          "bound": 0.5463604927062988,
+          "independent": 0.7126041650772095
+        },
+        {
+          "id": 1261,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 1696,
+          "judgment": "positive",
+          "bound": 0.9269466400146484,
+          "independent": 0.9269466400146484
+        },
+        {
+          "id": 2885,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 3115,
+          "judgment": "positive",
+          "bound": 0.9721615314483643,
+          "independent": 0.9721615314483643
+        },
+        {
+          "id": 3245,
+          "judgment": "positive",
+          "bound": 0.9110530614852905,
+          "independent": 0.9414215087890625
+        },
+        {
+          "id": 3590,
+          "judgment": "positive",
+          "bound": 0.8925828337669373,
+          "independent": 0.9901941418647766
+        },
+        {
+          "id": 3617,
+          "judgment": "positive",
+          "bound": 0.570380687713623,
+          "independent": 0.7394256591796875
+        },
+        {
+          "id": 3853,
+          "judgment": "positive",
+          "bound": 0.9705703854560852,
+          "independent": 0.9705703854560852
+        },
+        {
+          "id": 4128,
+          "judgment": "positive",
+          "bound": 0.6691993474960327,
+          "independent": 0.9372466802597046
+        },
+        {
+          "id": 4363,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 4449,
+          "judgment": "positive",
+          "bound": 0.9031535387039185,
+          "independent": 0.9031535387039185
+        },
+        {
+          "id": 4640,
+          "judgment": "positive",
+          "bound": 0.6269972324371338,
+          "independent": 0.9823353290557861
+        },
+        {
+          "id": 4661,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 4668,
+          "judgment": "positive",
+          "bound": 0.32515841722488403,
+          "independent": 0.9106824398040771
+        },
+        {
+          "id": 4791,
+          "judgment": "positive",
+          "bound": 0.43133553862571716,
+          "independent": 0.43133553862571716
+        },
+        {
+          "id": 5412,
+          "judgment": "positive",
+          "bound": 0.9882274866104126,
+          "independent": 0.9882274866104126
+        },
+        {
+          "id": 5596,
+          "judgment": "positive",
+          "bound": 0.6362133622169495,
+          "independent": 0.6362133622169495
+        },
+        {
+          "id": 5725,
+          "judgment": "positive",
+          "bound": 0.3400684595108032,
+          "independent": 0.3400684595108032
+        },
+        {
+          "id": 5907,
+          "judgment": "positive",
+          "bound": 0.5021708607673645,
+          "independent": 0.5021708607673645
+        },
+        {
+          "id": 7567,
+          "judgment": "positive",
+          "bound": 0.8841376304626465,
+          "independent": 0.9478521347045898
+        },
+        {
+          "id": 7896,
+          "judgment": "positive",
+          "bound": 0.8849798440933228,
+          "independent": 0.9921490550041199
+        },
+        {
+          "id": 8245,
+          "judgment": "positive",
+          "bound": 0.6496087908744812,
+          "independent": 0.8408450484275818
+        },
+        {
+          "id": 9514,
+          "judgment": "positive",
+          "bound": 0.9478521347045898,
+          "independent": 0.9565734267234802
+        },
+        {
+          "id": 9529,
+          "judgment": "positive",
+          "bound": 0.8772225975990295,
+          "independent": 0.8772225975990295
+        },
+        {
+          "id": 9854,
+          "judgment": "positive",
+          "bound": 0.986178994178772,
+          "independent": 0.986178994178772
+        },
+        {
+          "id": 9962,
+          "judgment": "positive",
+          "bound": 0.4675179421901703,
+          "independent": 0.4675179421901703
+        },
+        {
+          "id": 226,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9541749358177185
+        },
+        {
+          "id": 2159,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.8263257741928101
+        },
+        {
+          "id": 3323,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9901941418647766
+        },
+        {
+          "id": 4366,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.8408450484275818
+        },
+        {
+          "id": 5184,
+          "judgment": "foil",
+          "bound": 0.9078244566917419,
+          "independent": 0.9078244566917419
+        },
+        {
+          "id": 5766,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.9024806618690491
+        },
+        {
+          "id": 6145,
+          "judgment": "foil",
+          "bound": 0.8338475823402405,
+          "independent": 0.8699786067008972
+        },
+        {
+          "id": 6477,
+          "judgment": "foil",
+          "bound": 0.1996179223060608,
+          "independent": 0.9960706830024719
+        },
+        {
+          "id": 9708,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.0
+        }
+      ]
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "dining table",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 144,
+          "judgment": "positive",
+          "bound": 0.14904895424842834,
+          "independent": 0.2120107114315033
+        },
+        {
+          "id": 280,
+          "judgment": "positive",
+          "bound": 0.2613469362258911,
+          "independent": 0.2613469362258911
+        },
+        {
+          "id": 1105,
+          "judgment": "positive",
+          "bound": 0.13869532942771912,
+          "independent": 0.13869532942771912
+        },
+        {
+          "id": 4640,
+          "judgment": "positive",
+          "bound": 0.19079050421714783,
+          "independent": 0.4075482189655304
+        },
+        {
+          "id": 6380,
+          "judgment": "positive",
+          "bound": 0.2167908400297165,
+          "independent": 0.7151948809623718
+        },
+        {
+          "id": 8520,
+          "judgment": "positive",
+          "bound": 0.2087721824645996,
+          "independent": 0.29953569173812866
+        },
+        {
+          "id": 9297,
+          "judgment": "positive",
+          "bound": 0.12391549348831177,
+          "independent": 0.20427846908569336
+        },
+        {
+          "id": 3459,
+          "judgment": "foil",
+          "bound": 0.2483295202255249,
+          "independent": 0.45519840717315674
+        },
+        {
+          "id": 4469,
+          "judgment": "foil",
+          "bound": 0.3980051875114441,
+          "independent": 0.6480965614318848
+        },
+        {
+          "id": 4819,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.2358214557170868
+        },
+        {
+          "id": 9482,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.0
+        }
+      ]
+    },
+    {
+      "key": [
+        "car",
+        "person",
+        "motorcycle",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 1476,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 2185,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 3677,
+          "judgment": "positive",
+          "bound": 0.13914671540260315,
+          "independent": 0.4205775260925293
+        },
+        {
+          "id": 3833,
+          "judgment": "positive",
+          "bound": 0.5311257243156433,
+          "independent": 0.6874344944953918
+        },
+        {
+          "id": 4870,
+          "judgment": "positive",
+          "bound": 0.24487519264221191,
+          "independent": 0.24487519264221191
+        },
+        {
+          "id": 6469,
+          "judgment": "positive",
+          "bound": 0.254819393157959,
+          "independent": 0.6681498289108276
+        },
+        {
+          "id": 6567,
+          "judgment": "positive",
+          "bound": 0.21539492905139923,
+          "independent": 0.4495074450969696
+        },
+        {
+          "id": 7368,
+          "judgment": "positive",
+          "bound": 0.51861172914505,
+          "independent": 0.51861172914505
+        },
+        {
+          "id": 8824,
+          "judgment": "positive",
+          "bound": 0.29078012704849243,
+          "independent": 0.29078012704849243
+        },
+        {
+          "id": 8828,
+          "judgment": "positive",
+          "bound": 0.40683674812316895,
+          "independent": 0.8180583715438843
+        },
+        {
+          "id": 9322,
+          "judgment": "positive",
+          "bound": 0.4428364336490631,
+          "independent": 0.8021806478500366
+        },
+        {
+          "id": 5041,
+          "judgment": "foil",
+          "bound": 0.37718623876571655,
+          "independent": 0.37718623876571655
+        },
+        {
+          "id": 8694,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.37663906812667847
+        }
+      ]
+    },
+    {
+      "key": [
+        "chair",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 547,
+          "judgment": "positive",
+          "bound": 0.12458068132400513,
+          "independent": 0.12458068132400513
+        },
+        {
+          "id": 2788,
+          "judgment": "positive",
+          "bound": 0.3545033037662506,
+          "independent": 0.44514426589012146
+        },
+        {
+          "id": 3049,
+          "judgment": "positive",
+          "bound": 0.3951927721500397,
+          "independent": 0.3951927721500397
+        },
+        {
+          "id": 3323,
+          "judgment": "positive",
+          "bound": 0.27908948063850403,
+          "independent": 0.32270267605781555
+        },
+        {
+          "id": 3853,
+          "judgment": "positive",
+          "bound": 0.5427833795547485,
+          "independent": 0.7781127095222473
+        },
+        {
+          "id": 4128,
+          "judgment": "positive",
+          "bound": 0.6876909732818604,
+          "independent": 0.9111551642417908
+        },
+        {
+          "id": 4449,
+          "judgment": "positive",
+          "bound": 0.20831280946731567,
+          "independent": 0.6932052969932556
+        },
+        {
+          "id": 4661,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 5725,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.25938737392425537
+        },
+        {
+          "id": 7739,
+          "judgment": "positive",
+          "bound": 0.14818799495697021,
+          "independent": 0.14818799495697021
+        },
+        {
+          "id": 7896,
+          "judgment": "positive",
+          "bound": 0.3362993896007538,
+          "independent": 0.3459303081035614
+        },
+        {
+          "id": 1169,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.11803798377513885
+        },
+        {
+          "id": 1696,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.11675983667373657
+        },
+        {
+          "id": 2974,
+          "judgment": "foil",
+          "bound": 0.004858024418354034,
+          "independent": 0.30272209644317627
+        },
+        {
+          "id": 3115,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.08837832510471344
+        },
+        {
+          "id": 3590,
+          "judgment": "foil",
+          "bound": 0.23681005835533142,
+          "independent": 0.6945887804031372
+        },
+        {
+          "id": 4366,
+          "judgment": "foil",
+          "bound": 0.06879641115665436,
+          "independent": 0.08182846009731293
+        },
+        {
+          "id": 6145,
+          "judgment": "foil",
+          "bound": 0.45087093114852905,
+          "independent": 0.45087093114852905
+        },
+        {
+          "id": 6274,
+          "judgment": "foil",
+          "bound": 0.04759358987212181,
+          "independent": 0.25466328859329224
+        }
+      ]
+    },
+    {
+      "key": [
+        "bicycle",
+        "person",
+        "bicycle",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 155,
+          "judgment": "positive",
+          "bound": 0.4673190712928772,
+          "independent": 0.4673190712928772
+        },
+        {
+          "id": 283,
+          "judgment": "positive",
+          "bound": 0.10363578796386719,
+          "independent": 0.10363578796386719
+        },
+        {
+          "id": 1496,
+          "judgment": "positive",
+          "bound": 0.25580015778541565,
+          "independent": 0.6317124962806702
+        },
+        {
+          "id": 2631,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 3388,
+          "judgment": "positive",
+          "bound": 0.3805503249168396,
+          "independent": 0.3805503249168396
+        },
+        {
+          "id": 4417,
+          "judgment": "positive",
+          "bound": 0.4687484800815582,
+          "independent": 0.9583723545074463
+        },
+        {
+          "id": 8367,
+          "judgment": "positive",
+          "bound": 0.2730080783367157,
+          "independent": 0.2730080783367157
+        },
+        {
+          "id": 9237,
+          "judgment": "positive",
+          "bound": 0.2131568044424057,
+          "independent": 0.2131568044424057
+        },
+        {
+          "id": 6594,
+          "judgment": "foil",
+          "bound": 0.09695427864789963,
+          "independent": 0.2359391748905182
+        },
+        {
+          "id": 7137,
+          "judgment": "foil",
+          "bound": 0.09957102686166763,
+          "independent": 0.4969979226589203
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "potted plant",
+        "person",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 784,
+          "judgment": "positive",
+          "bound": 0.20108109712600708,
+          "independent": 0.20108109712600708
+        },
+        {
+          "id": 7332,
+          "judgment": "positive",
+          "bound": 0.04744217172265053,
+          "independent": 0.04744217172265053
+        },
+        {
+          "id": 7913,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 3020,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.18845750391483307
+        },
+        {
+          "id": 5088,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.6242290139198303
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "car",
+        "person",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 624,
+          "judgment": "positive",
+          "bound": 0.3060310482978821,
+          "independent": 0.3060310482978821
+        },
+        {
+          "id": 693,
+          "judgment": "positive",
+          "bound": 0.2799535095691681,
+          "independent": 0.2799535095691681
+        },
+        {
+          "id": 984,
+          "judgment": "positive",
+          "bound": 0.5321314930915833,
+          "independent": 0.5321314930915833
+        },
+        {
+          "id": 1776,
+          "judgment": "positive",
+          "bound": 0.26590442657470703,
+          "independent": 0.26590442657470703
+        },
+        {
+          "id": 1883,
+          "judgment": "positive",
+          "bound": 0.22224543988704681,
+          "independent": 0.22754213213920593
+        },
+        {
+          "id": 3631,
+          "judgment": "positive",
+          "bound": 0.8861530423164368,
+          "independent": 0.8898072838783264
+        },
+        {
+          "id": 8560,
+          "judgment": "positive",
+          "bound": 0.8901183605194092,
+          "independent": 0.8901183605194092
+        },
+        {
+          "id": 8694,
+          "judgment": "positive",
+          "bound": 0.6401827335357666,
+          "independent": 0.6401827335357666
+        },
+        {
+          "id": 9376,
+          "judgment": "positive",
+          "bound": 0.4679446816444397,
+          "independent": 0.4679446816444397
+        },
+        {
+          "id": 293,
+          "judgment": "foil",
+          "bound": 0.010395090095698833,
+          "independent": 0.28011906147003174
+        },
+        {
+          "id": 1382,
+          "judgment": "foil",
+          "bound": 0.2819115221500397,
+          "independent": 0.2819115221500397
+        },
+        {
+          "id": 1923,
+          "judgment": "foil",
+          "bound": 0.431162029504776,
+          "independent": 0.8833980560302734
+        },
+        {
+          "id": 2242,
+          "judgment": "foil",
+          "bound": 0.2956410348415375,
+          "independent": 0.5061897039413452
+        },
+        {
+          "id": 4810,
+          "judgment": "foil",
+          "bound": 0.7070578336715698,
+          "independent": 0.9408724904060364
+        },
+        {
+          "id": 4959,
+          "judgment": "foil",
+          "bound": 0.42356953024864197,
+          "independent": 0.8584421277046204
+        },
+        {
+          "id": 7339,
+          "judgment": "foil",
+          "bound": 0.12070613354444504,
+          "independent": 0.451985239982605
+        },
+        {
+          "id": 8152,
+          "judgment": "foil",
+          "bound": 0.2007758617401123,
+          "independent": 0.26378023624420166
+        }
+      ]
+    },
+    {
+      "key": [
+        "car",
+        "person",
+        "car",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 293,
+          "judgment": "positive",
+          "bound": 0.28011906147003174,
+          "independent": 0.28011906147003174
+        },
+        {
+          "id": 1222,
+          "judgment": "positive",
+          "bound": 0.2792566418647766,
+          "independent": 0.2792566418647766
+        },
+        {
+          "id": 1572,
+          "judgment": "positive",
+          "bound": 0.32607418298721313,
+          "independent": 0.32607418298721313
+        },
+        {
+          "id": 1923,
+          "judgment": "positive",
+          "bound": 0.6041804552078247,
+          "independent": 0.8833980560302734
+        },
+        {
+          "id": 2242,
+          "judgment": "positive",
+          "bound": 0.07163646817207336,
+          "independent": 0.5061897039413452
+        },
+        {
+          "id": 3385,
+          "judgment": "positive",
+          "bound": 0.22458958625793457,
+          "independent": 0.42565712332725525
+        },
+        {
+          "id": 3631,
+          "judgment": "positive",
+          "bound": 0.23222017288208008,
+          "independent": 0.8898072838783264
+        },
+        {
+          "id": 4183,
+          "judgment": "positive",
+          "bound": 0.2569391131401062,
+          "independent": 0.5315021872520447
+        },
+        {
+          "id": 4810,
+          "judgment": "positive",
+          "bound": 0.4146709144115448,
+          "independent": 0.9408724904060364
+        },
+        {
+          "id": 4959,
+          "judgment": "positive",
+          "bound": 0.6757925152778625,
+          "independent": 0.8584421277046204
+        },
+        {
+          "id": 7339,
+          "judgment": "positive",
+          "bound": 0.4497222900390625,
+          "independent": 0.451985239982605
+        },
+        {
+          "id": 7358,
+          "judgment": "positive",
+          "bound": 0.1884143352508545,
+          "independent": 0.21023628115653992
+        },
+        {
+          "id": 7961,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.4124321937561035
+        },
+        {
+          "id": 9119,
+          "judgment": "positive",
+          "bound": 0.4974880814552307,
+          "independent": 0.4974880814552307
+        },
+        {
+          "id": 9376,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.4679446816444397
+        },
+        {
+          "id": 693,
+          "judgment": "foil",
+          "bound": 0.12627056241035461,
+          "independent": 0.2799535095691681
+        },
+        {
+          "id": 984,
+          "judgment": "foil",
+          "bound": 0.053235772997140884,
+          "independent": 0.5321314930915833
+        },
+        {
+          "id": 1382,
+          "judgment": "foil",
+          "bound": 0.24059689044952393,
+          "independent": 0.2819115221500397
+        },
+        {
+          "id": 8152,
+          "judgment": "foil",
+          "bound": 0.019410163164138794,
+          "independent": 0.26378023624420166
+        },
+        {
+          "id": 8560,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.8901183605194092
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 547,
+          "judgment": "positive",
+          "bound": 0.12458068132400513,
+          "independent": 0.12458068132400513
+        },
+        {
+          "id": 1169,
+          "judgment": "positive",
+          "bound": 0.11803798377513885,
+          "independent": 0.11803798377513885
+        },
+        {
+          "id": 1244,
+          "judgment": "positive",
+          "bound": 0.14108195900917053,
+          "independent": 0.14108195900917053
+        },
+        {
+          "id": 1696,
+          "judgment": "positive",
+          "bound": 0.11675983667373657,
+          "independent": 0.11675983667373657
+        },
+        {
+          "id": 2788,
+          "judgment": "positive",
+          "bound": 0.4289005398750305,
+          "independent": 0.44514426589012146
+        },
+        {
+          "id": 2974,
+          "judgment": "positive",
+          "bound": 0.30272209644317627,
+          "independent": 0.30272209644317627
+        },
+        {
+          "id": 3115,
+          "judgment": "positive",
+          "bound": 0.08837832510471344,
+          "independent": 0.08837832510471344
+        },
+        {
+          "id": 3139,
+          "judgment": "positive",
+          "bound": 0.6580035090446472,
+          "independent": 0.6580035090446472
+        },
+        {
+          "id": 3341,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 3590,
+          "judgment": "positive",
+          "bound": 0.249984472990036,
+          "independent": 0.6945887804031372
+        },
+        {
+          "id": 3853,
+          "judgment": "positive",
+          "bound": 0.5194184184074402,
+          "independent": 0.7781127095222473
+        },
+        {
+          "id": 4366,
+          "judgment": "positive",
+          "bound": 0.08182846009731293,
+          "independent": 0.08182846009731293
+        },
+        {
+          "id": 4449,
+          "judgment": "positive",
+          "bound": 0.6932052969932556,
+          "independent": 0.6932052969932556
+        },
+        {
+          "id": 5725,
+          "judgment": "positive",
+          "bound": 0.25938737392425537,
+          "independent": 0.25938737392425537
+        },
+        {
+          "id": 5907,
+          "judgment": "positive",
+          "bound": 0.10988152027130127,
+          "independent": 0.10988152027130127
+        },
+        {
+          "id": 6093,
+          "judgment": "positive",
+          "bound": 0.07462245225906372,
+          "independent": 0.07462245225906372
+        },
+        {
+          "id": 6145,
+          "judgment": "positive",
+          "bound": 0.22760961949825287,
+          "independent": 0.45087093114852905
+        },
+        {
+          "id": 6274,
+          "judgment": "positive",
+          "bound": 0.25466328859329224,
+          "independent": 0.25466328859329224
+        },
+        {
+          "id": 6954,
+          "judgment": "positive",
+          "bound": 0.39050033688545227,
+          "independent": 0.39050033688545227
+        },
+        {
+          "id": 7896,
+          "judgment": "positive",
+          "bound": 0.3459303081035614,
+          "independent": 0.3459303081035614
+        },
+        {
+          "id": 8957,
+          "judgment": "positive",
+          "bound": 0.20880374312400818,
+          "independent": 0.20880374312400818
+        },
+        {
+          "id": 3323,
+          "judgment": "foil",
+          "bound": 0.180181086063385,
+          "independent": 0.32270267605781555
+        },
+        {
+          "id": 4128,
+          "judgment": "foil",
+          "bound": 0.6049025654792786,
+          "independent": 0.9111551642417908
+        },
+        {
+          "id": 4661,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.0
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "motorcycle",
+        "person",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 55,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 201,
+          "judgment": "positive",
+          "bound": 0.43936610221862793,
+          "independent": 0.43936610221862793
+        },
+        {
+          "id": 2185,
+          "judgment": "positive",
+          "bound": 0.7468920946121216,
+          "independent": 0.7942758202552795
+        },
+        {
+          "id": 2379,
+          "judgment": "positive",
+          "bound": 0.33352339267730713,
+          "independent": 0.33352339267730713
+        },
+        {
+          "id": 3833,
+          "judgment": "positive",
+          "bound": 0.5499404668807983,
+          "independent": 0.5499404668807983
+        },
+        {
+          "id": 5354,
+          "judgment": "positive",
+          "bound": 0.14491724967956543,
+          "independent": 0.14491724967956543
+        },
+        {
+          "id": 5931,
+          "judgment": "positive",
+          "bound": 0.3133111894130707,
+          "independent": 0.3133111894130707
+        },
+        {
+          "id": 6921,
+          "judgment": "positive",
+          "bound": 0.2677428126335144,
+          "independent": 0.2677428126335144
+        },
+        {
+          "id": 8619,
+          "judgment": "positive",
+          "bound": 0.09823677688837051,
+          "independent": 0.09823677688837051
+        },
+        {
+          "id": 8689,
+          "judgment": "positive",
+          "bound": 0.420694500207901,
+          "independent": 0.46663281321525574
+        },
+        {
+          "id": 8694,
+          "judgment": "positive",
+          "bound": 0.37663906812667847,
+          "independent": 0.37663906812667847
+        },
+        {
+          "id": 2739,
+          "judgment": "foil",
+          "bound": 0.48484277725219727,
+          "independent": 0.8416311144828796
+        },
+        {
+          "id": 3989,
+          "judgment": "foil",
+          "bound": 0.25137457251548767,
+          "independent": 0.25137457251548767
+        },
+        {
+          "id": 5506,
+          "judgment": "foil",
+          "bound": 0.06340771913528442,
+          "independent": 0.7265347838401794
+        }
+      ]
+    },
+    {
+      "key": [
+        "bottle",
+        "person",
+        "bottle",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 144,
+          "judgment": "positive",
+          "bound": 0.17829136550426483,
+          "independent": 0.2120107114315033
+        },
+        {
+          "id": 2773,
+          "judgment": "positive",
+          "bound": 0.6267613768577576,
+          "independent": 0.6267613768577576
+        },
+        {
+          "id": 4469,
+          "judgment": "positive",
+          "bound": 0.6480965614318848,
+          "independent": 0.6480965614318848
+        },
+        {
+          "id": 4476,
+          "judgment": "positive",
+          "bound": 0.33438438177108765,
+          "independent": 0.33438438177108765
+        },
+        {
+          "id": 8520,
+          "judgment": "positive",
+          "bound": 0.29953569173812866,
+          "independent": 0.29953569173812866
+        },
+        {
+          "id": 9297,
+          "judgment": "positive",
+          "bound": 0.05756187066435814,
+          "independent": 0.20427846908569336
+        },
+        {
+          "id": 4640,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.4075482189655304
+        },
+        {
+          "id": 4819,
+          "judgment": "foil",
+          "bound": 0.2358214557170868,
+          "independent": 0.2358214557170868
+        },
+        {
+          "id": 6195,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.33948445320129395
+        }
+      ]
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 547,
+          "judgment": "positive",
+          "bound": 0.8523954153060913,
+          "independent": 0.8523954153060913
+        },
+        {
+          "id": 2788,
+          "judgment": "positive",
+          "bound": 0.26894956827163696,
+          "independent": 0.4306102395057678
+        },
+        {
+          "id": 7896,
+          "judgment": "positive",
+          "bound": 0.07455030083656311,
+          "independent": 0.07455030083656311
+        },
+        {
+          "id": 2974,
+          "judgment": "foil",
+          "bound": 0.009064795449376106,
+          "independent": 0.7089649438858032
+        },
+        {
+          "id": 3139,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.32260701060295105
+        },
+        {
+          "id": 6142,
+          "judgment": "foil",
+          "bound": 0.037933189421892166,
+          "independent": 0.7876107096672058
+        }
+      ]
+    },
+    {
+      "key": [
+        "person",
+        "bottle",
+        "person",
+        "vertical"
+      ],
+      "photos": [
+        {
+          "id": 144,
+          "judgment": "positive",
+          "bound": 0.2120107114315033,
+          "independent": 0.2120107114315033
+        },
+        {
+          "id": 3459,
+          "judgment": "positive",
+          "bound": 0.45519840717315674,
+          "independent": 0.45519840717315674
+        },
+        {
+          "id": 3590,
+          "judgment": "positive",
+          "bound": 0.5260508060455322,
+          "independent": 0.5382703542709351
+        },
+        {
+          "id": 4268,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 4469,
+          "judgment": "positive",
+          "bound": 0.6480965614318848,
+          "independent": 0.6480965614318848
+        },
+        {
+          "id": 4640,
+          "judgment": "positive",
+          "bound": 0.4075482189655304,
+          "independent": 0.4075482189655304
+        },
+        {
+          "id": 4819,
+          "judgment": "positive",
+          "bound": 0.2358214557170868,
+          "independent": 0.2358214557170868
+        },
+        {
+          "id": 5442,
+          "judgment": "positive",
+          "bound": 0.6044815182685852,
+          "independent": 0.6044815182685852
+        },
+        {
+          "id": 6195,
+          "judgment": "positive",
+          "bound": 0.29740458726882935,
+          "independent": 0.33948445320129395
+        },
+        {
+          "id": 6380,
+          "judgment": "positive",
+          "bound": 0.7151948809623718,
+          "independent": 0.7151948809623718
+        },
+        {
+          "id": 7532,
+          "judgment": "positive",
+          "bound": 0.06753108650445938,
+          "independent": 0.06753108650445938
+        },
+        {
+          "id": 8520,
+          "judgment": "positive",
+          "bound": 0.29953569173812866,
+          "independent": 0.29953569173812866
+        },
+        {
+          "id": 9297,
+          "judgment": "positive",
+          "bound": 0.20427846908569336,
+          "independent": 0.20427846908569336
+        },
+        {
+          "id": 9482,
+          "judgment": "positive",
+          "bound": 0.0,
+          "independent": 0.0
+        },
+        {
+          "id": 2773,
+          "judgment": "foil",
+          "bound": 0.06651579588651657,
+          "independent": 0.6267613768577576
+        },
+        {
+          "id": 4476,
+          "judgment": "foil",
+          "bound": 0.0,
+          "independent": 0.33438438177108765
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+\section{When the photograph is right, are the boxes right?}
+A result for a cup between two bottles makes two claims. It says that the photo contains the arrangement, and it points to three particular objects. A crowded photograph can satisfy the first claim even when the displayed boxes identify the wrong cup or bottles.
+
+For each of the 24 queries in each collection, we logged the three slots returned for each top-ten result. To confirm a displayed assignment, all three slots must match distinct annotated objects of the specified categories at IoU $\geq .50$, and those same objects must satisfy the ordering and separation used to judge relevance. Multiple valid chains can satisfy a query. We credit a match to any one of them. We then search all other compatible assignments in the same 16 slots. This distinguishes a choice the scorer could have made from an answer absent from its retained representation. Both audits use the original ranking. The COCO alternative-assignment analysis is retrospective; the corresponding VOC rule was fixed before examining the VOC witness results.
+
+
+
+The original system displays confirmed boxes in 44 of 113 annotation-positive COCO results (38.9\%) and 59 of 90 on VOC (65.6\%). In another 44 COCO and 22 VOC results, changing only the chosen boxes could recover a confirmed answer. For the remaining 25 and nine, respectively, every compatible assignment in the retained slots fails the test. Missing annotations, localization errors, detector misses and the 16-slot cap can all affect confirmation. An unconfirmed highlight therefore needs inspection before it can be called a visual error.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=.94\linewidth]{witness-example.pdf}
+\caption{COCO validation photo 013659, ranked eighth for a chair left of a person left of a dining table. The displayed chair has zero overlap with every eligible annotated chair. Another retained chair reaches .687 IoU; the person and table stay fixed at .924 and .822 IoU. Annotation agreement selects the example and the alternative. Image credit in the appendix.}\label{fig:real-witness}
+\end{figure}
+\newpage
+\section{Selecting evidence with the image ranking fixed}
+\input{witness-selector}

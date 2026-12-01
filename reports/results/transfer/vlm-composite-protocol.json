@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen3-VL-Reranker-2B",
+  "revision": "4bd860ac4f15ad1897a214615cccc700f8f71818",
+  "weights_sha256": "466ec01961061e9d7f804b4fb1625fb6f406106cd1567e026096d4736fa9d5b9",
+  "manifest_sha256": "5d485b9ed2518cf3d1c8f77e423c7ccf52f0a3ab5ddd74e22c99529879547f8a",
+  "test_pairs": 240,
+  "images": 480,
+  "unit": "One canonical query and one RGB image per forward pass. Query and document modalities are text and image. Both images in each pair have opaque filenames, and no filename, role, label, detection or mask appears in the prompt.",
+  "instruction": "Given a search query, retrieve relevant candidates that answer the query.",
+  "scoring": "Fixed official chat prompt, bfloat16 native model and projected score (yes=9693, no=2152). Primary ranking uses the float32 linear projection of the last hidden state onto the yes-minus-no weights, avoiding saturation of sigmoid. Also retain the official native-dtype sigmoid score as a sensitivity check. No fitting, prompt engineering, generation, or querying jointly over both states.",
+  "preprocessing": "Official image patch/merge factor 32, default image token limits 4..1280. Composite PNGs are 640x480, requiring no resizing.",
+  "metrics": "Per-family and overall strict wins, ties, losses and both members of each opposing-query twin correct. Source-block percentile bootstrap, 2,000 draws, seed 2026. Paired strict-win differences vs frozen SigLIP2 and OWLv2 shared scores.",
+  "execution_order": "Apply SHA-256 to pair ID and opaque basename and process in ascending hash order. Every test case is included.",
+  "date": "2026-12-01"
+}

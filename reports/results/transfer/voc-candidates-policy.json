@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "selection_inputs": "Frozen VOC XML judgments and eligible ground-truth class counts only. No rankings, predictions or model scores.",
+  "queries": "Keep up to eight queries from the independent frozen VOC query set. Alternate horizontal, vertical; break ties by fewest selected queries in the sorted noun multiset, then by SHA-256 of the JSON query key. Skip exhausted axes.",
+  "candidates": "For each query choose up to four annotated positives, four disconnected foils and four other images containing at least the required counts of each noun but in neither judgment group. Order choices in each stratum by SHA-256 of a fixed seed, full query key and image ID. Candidates may reappear across queries. Use the available number in every stratum without replacement. No score-based enrichment or substitution.",
+  "evaluation": "All methods score exactly the same candidates for a query. Rank all candidates, retaining zero scores and resolving rank ties by ascending numeric image ID. Primary pairwise foil AUC uses half credit for ties; secondary nDCG@5 uses binary positives and treats other candidates as nonrelevant. Full-gallery metrics and this annotation-conditioned diagnostic are reported separately.",
+  "seed": "voc2007-candidate-panel-v1"
+}

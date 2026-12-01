@@ -1,0 +1,406 @@
+{
+  "images": 123287,
+  "index_sha256": "b13269cd494cd842e52f7f8810141fea1f19fe90ceae4874524f7dc1100971a0",
+  "protocol": "Warm in-process CPU calls including Python hit and JSON construction, excluding HTTP, JPEG delivery, parsing free text and disk I/O. Methods shuffled together within each repeat. Exact agreement with exhaustive enumeration checked on IDs, scores and witness boxes for every call.",
+  "seed": 2026,
+  "repeats": 12,
+  "load_ms": 332.880791,
+  "storage": {
+    "region_bytes": 11835552,
+    "posting_bytes": 1699900,
+    "id_and_label_utf8_bytes": 1973133,
+    "python_string_headers_and_payload_bytes": 8018116,
+    "archive_bytes": 19731416
+  },
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "numpy": "2.4.6",
+  "python": "3.11.16",
+  "queries": [
+    {
+      "query": {
+        "objects": {
+          "a": "dog",
+          "b": "person",
+          "c": "bicycle"
+        },
+        "relations": [
+          [
+            "a",
+            "left",
+            "b"
+          ],
+          [
+            "b",
+            "left",
+            "c"
+          ]
+        ]
+      },
+      "hits": 10,
+      "top_ids": [
+        "000000195463.jpg",
+        "000000424162.jpg",
+        "000000288451.jpg",
+        "000000027519.jpg",
+        "000000330922.jpg",
+        "000000218305.jpg",
+        "000000009446.jpg",
+        "000000139780.jpg",
+        "000000107226.jpg",
+        "000000299794.jpg"
+      ],
+      "response_sha256": "0452c05a8f69fa0c626b639ef0aaa3fe16fecd99002255271952ea34bfe5d15d",
+      "timings": {
+        "pruned": {
+          "n": 12,
+          "median_ms": 2.377791,
+          "p95_ms": 2.9459545
+        },
+        "exhaustive": {
+          "n": 12,
+          "median_ms": 2.411708,
+          "p95_ms": 2.75426265
+        }
+      }
+    },
+    {
+      "query": {
+        "objects": {
+          "m": "cup",
+          "a": "bottle",
+          "b": "bottle"
+        },
+        "relations": [
+          [
+            "m",
+            "between",
+            "a",
+            "b"
+          ]
+        ]
+      },
+      "hits": 10,
+      "top_ids": [
+        "000000434305.jpg",
+        "000000273716.jpg",
+        "000000468357.jpg",
+        "000000528358.jpg",
+        "000000275749.jpg",
+        "000000157639.jpg",
+        "000000391539.jpg",
+        "000000407482.jpg",
+        "000000267435.jpg",
+        "000000181223.jpg"
+      ],
+      "response_sha256": "040191413c4c3a17303a86f74fc7975fe55ac2f00abec12d222201598712eec0",
+      "timings": {
+        "pruned": {
+          "n": 12,
+          "median_ms": 6.347728999999999,
+          "p95_ms": 7.61063765
+        },
+        "exhaustive": {
+          "n": 12,
+          "median_ms": 35.059625,
+          "p95_ms": 43.52180015
+        }
+      }
+    },
+    {
+      "query": {
+        "objects": {
+          "m": "person",
+          "a": "car",
+          "b": "car"
+        },
+        "relations": [
+          [
+            "m",
+            "between",
+            "a",
+            "b"
+          ]
+        ]
+      },
+      "hits": 10,
+      "top_ids": [
+        "000000231863.jpg",
+        "000000290767.jpg",
+        "000000513729.jpg",
+        "000000260595.jpg",
+        "000000352194.jpg",
+        "000000051704.jpg",
+        "000000063934.jpg",
+        "000000300028.jpg",
+        "000000381828.jpg",
+        "000000418219.jpg"
+      ],
+      "response_sha256": "d711475cdd1b7729ae8d6dbbc7a36b075334a2d1637314fbda80652dd25bf831",
+      "timings": {
+        "pruned": {
+          "n": 12,
+          "median_ms": 29.922312499999997,
+          "p95_ms": 35.23736715
+        },
+        "exhaustive": {
+          "n": 12,
+          "median_ms": 278.3153125,
+          "p95_ms": 372.36233964999997
+        }
+      }
+    },
+    {
+      "query": {
+        "objects": {
+          "a": "chair",
+          "b": "person",
+          "c": "dining table"
+        },
+        "relations": [
+          [
+            "a",
+            "left",
+            "b"
+          ],
+          [
+            "b",
+            "above",
+            "c"
+          ]
+        ]
+      },
+      "hits": 10,
+      "top_ids": [
+        "000000000810.jpg",
+        "000000513806.jpg",
+        "000000001144.jpg",
+        "000000478689.jpg",
+        "000000014635.jpg",
+        "000000470647.jpg",
+        "000000356671.jpg",
+        "000000468917.jpg",
+        "000000004578.jpg",
+        "000000153824.jpg"
+      ],
+      "response_sha256": "8e44a989d9afb63053de978ec8b6d2d42b34c8309a064bd12f3bfd36de7cd718",
+      "timings": {
+        "pruned": {
+          "n": 12,
+          "median_ms": 5.12575,
+          "p95_ms": 6.981790099999998
+        },
+        "exhaustive": {
+          "n": 12,
+          "median_ms": 19.171729499999998,
+          "p95_ms": 23.0738984
+        }
+      }
+    },
+    {
+      "query": {
+        "objects": {
+          "a": "bottle",
+          "b": "cup",
+          "c": "bowl"
+        },
+        "relations": [
+          [
+            "a",
+            "right",
+            "b"
+          ],
+          [
+            "b",
+            "below",
+            "c"
+          ]
+        ]
+      },
+      "hits": 10,
+      "top_ids": [
+        "000000165610.jpg",
+        "000000285882.jpg",
+        "000000181223.jpg",
+        "000000070987.jpg",
+        "000000322634.jpg",
+        "000000025746.jpg",
+        "000000549003.jpg",
+        "000000170670.jpg",
+        "000000303431.jpg",
+        "000000350468.jpg"
+      ],
+      "response_sha256": "1e669f3b7ee9f79044175c02bd6d444499ff0ef7bf8cae0ffadbfe9168fed680",
+      "timings": {
+        "pruned": {
+          "n": 12,
+          "median_ms": 2.3518955000000004,
+          "p95_ms": 3.2815392499999994
+        },
+        "exhaustive": {
+          "n": 12,
+          "median_ms": 6.8964375,
+          "p95_ms": 8.43797895
+        }
+      }
+    },
+    {
+      "query": {
+        "objects": {
+          "a": "umbrella",
+          "b": "person",
+          "c": "handbag"
+        },
+        "relations": [
+          [
+            "a",
+            "above",
+            "b"
+          ],
+          [
+            "b",
+            "left",
+            "c"
+          ]
+        ]
+      },
+      "hits": 10,
+      "top_ids": [
+        "000000018075.jpg",
+        "000000021400.jpg",
+        "000000202617.jpg",
+        "000000158588.jpg",
+        "000000460780.jpg",
+        "000000191869.jpg",
+        "000000372357.jpg",
+        "000000480575.jpg",
+        "000000513482.jpg",
+        "000000330736.jpg"
+      ],
+      "response_sha256": "48fb47221c1a5ae7b790f4783b95a6292e08bbc4fb2500da2d6491ecb8efd287",
+      "timings": {
+        "pruned": {
+          "n": 12,
+          "median_ms": 3.394625,
+          "p95_ms": 5.206891999999999
+        },
+        "exhaustive": {
+          "n": 12,
+          "median_ms": 7.959583500000001,
+          "p95_ms": 11.793428799999997
+        }
+      }
+    },
+    {
+      "query": {
+        "objects": {
+          "a": "car",
+          "b": "person",
+          "c": "car"
+        },
+        "relations": [
+          [
+            "a",
+            "left",
+            "b"
+          ],
+          [
+            "b",
+            "above",
+            "c"
+          ]
+        ]
+      },
+      "hits": 10,
+      "top_ids": [
+        "000000254919.jpg",
+        "000000277094.jpg",
+        "000000369299.jpg",
+        "000000431113.jpg",
+        "000000562217.jpg",
+        "000000413951.jpg",
+        "000000024608.jpg",
+        "000000051829.jpg",
+        "000000016616.jpg",
+        "000000314420.jpg"
+      ],
+      "response_sha256": "8eae577f0b6107c13a60a8f81aa9f6589f201b377ea7b8ecf0604ca5c87d5d12",
+      "timings": {
+        "pruned": {
+          "n": 12,
+          "median_ms": 27.849375000000002,
+          "p95_ms": 44.50436059999999
+        },
+        "exhaustive": {
+          "n": 12,
+          "median_ms": 89.5396045,
+          "p95_ms": 150.00668339999993
+        }
+      }
+    },
+    {
+      "query": {
+        "objects": {
+          "a": "dog",
+          "b": "person",
+          "c": "chair",
+          "d": "dining table"
+        },
+        "relations": [
+          [
+            "a",
+            "right",
+            "b"
+          ],
+          [
+            "b",
+            "above",
+            "c"
+          ],
+          [
+            "c",
+            "left",
+            "d"
+          ]
+        ]
+      },
+      "hits": 10,
+      "top_ids": [
+        "000000000790.jpg",
+        "000000296385.jpg",
+        "000000206280.jpg",
+        "000000134506.jpg",
+        "000000353893.jpg",
+        "000000441523.jpg",
+        "000000040414.jpg",
+        "000000248142.jpg",
+        "000000531179.jpg",
+        "000000468162.jpg"
+      ],
+      "response_sha256": "4d8f8036d05de100a8b523717ef09128e11f5919aa3c80dc03aedd99639d2796",
+      "timings": {
+        "pruned": {
+          "n": 12,
+          "median_ms": 3.3917080000000004,
+          "p95_ms": 4.0690231
+        },
+        "exhaustive": {
+          "n": 12,
+          "median_ms": 3.123271,
+          "p95_ms": 4.242137199999999
+        }
+      }
+    }
+  ],
+  "timings": {
+    "pruned": {
+      "n": 96,
+      "median_ms": 4.8091875,
+      "p95_ms": 32.9599895
+    },
+    "exhaustive": {
+      "n": 96,
+      "median_ms": 15.444542,
+      "p95_ms": 285.60359374999996
+    }
+  }
+}

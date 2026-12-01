@@ -1,0 +1,31 @@
+{
+  "coco": {
+    "slots": 240,
+    "queries": 24,
+    "unique_photos": 137,
+    "recurring_photos": 46,
+    "max_queries_per_photo": 7,
+    "draws": 2000,
+    "seed": 2026,
+    "delta_interval": [
+      0.030819521329131398,
+      0.09865277390202037
+    ],
+    "source_sha256": "af48cce3baaf2c632e5f3ba01c315dabcbc6fa80330effecc1b1874711dfb78a"
+  },
+  "voc": {
+    "slots": 240,
+    "queries": 24,
+    "unique_photos": 193,
+    "recurring_photos": 37,
+    "max_queries_per_photo": 3,
+    "draws": 2000,
+    "seed": 2026,
+    "delta_interval": [
+      0.02455081832494121,
+      0.0785097156620967
+    ],
+    "source_sha256": "35fb2a5d30fe4008b284631991bfc440ecdd5b258a1ca2dfed471212c58f7c6c"
+  },
+  "design_sha256": "6b0f177f6b2ad82a51f2c54855875c0234495ff836f60de3f34122093af87fb4"
+}

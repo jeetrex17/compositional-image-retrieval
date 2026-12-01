@@ -1,0 +1,1248 @@
+{
+  "gallery_size": 123287,
+  "gallery_id_sha256": "6197d2e23626f4865f93b720f23173e7f415fe284092658a5c57a5007ec8a3a4",
+  "queries": [
+    {
+      "key": [
+        "chair",
+        "person",
+        "dining table",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.6429235234036083,
+        "recall@10": 0.0065298507462686565,
+        "foil_auc": 0.7186433901918977,
+        "positive_supported": 734,
+        "foil_supported": 141,
+        "top": [
+          327392,
+          500129,
+          10881,
+          140481,
+          10705,
+          125746,
+          398202,
+          376450,
+          321968,
+          206922
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 34.282125
+      },
+      "independent": {
+        "ndcg@10": 0.6320787427864674,
+        "recall@10": 0.0065298507462686565,
+        "foil_auc": 0.5539290156361052,
+        "positive_supported": 805,
+        "foil_supported": 306,
+        "top": [
+          433296,
+          173302,
+          468258,
+          193931,
+          478257,
+          576225,
+          370802,
+          327392,
+          546219,
+          567305
+        ],
+        "held_val_targets_at_10": 2,
+        "scoring_ms": 24.731125
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "chair",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.92663607790064,
+        "recall@10": 0.00831792975970425,
+        "foil_auc": 0.7257656657700519,
+        "positive_supported": 751,
+        "foil_supported": 141,
+        "top": [
+          22411,
+          215213,
+          179511,
+          561101,
+          240950,
+          533220,
+          25746,
+          280829,
+          484351,
+          131315
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 16.904625
+      },
+      "independent": {
+        "ndcg@10": 0.7877736340270854,
+        "recall@10": 0.0073937153419593345,
+        "foil_auc": 0.5394357592656411,
+        "positive_supported": 804,
+        "foil_supported": 297,
+        "top": [
+          147060,
+          559550,
+          434459,
+          232250,
+          495243,
+          22411,
+          341132,
+          142386,
+          215213,
+          125129
+        ],
+        "held_val_targets_at_10": 2,
+        "scoring_ms": 23.514875
+      }
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "dining table",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.6531466953037823,
+        "recall@10": 0.007509386733416771,
+        "foil_auc": 0.7009249241222987,
+        "positive_supported": 509,
+        "foil_supported": 154,
+        "top": [
+          580388,
+          10705,
+          371699,
+          456389,
+          40414,
+          350621,
+          321968,
+          447863,
+          548564,
+          546219
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 30.026917
+      },
+      "independent": {
+        "ndcg@10": 0.4099509148465345,
+        "recall@10": 0.0050062578222778474,
+        "foil_auc": 0.4925458671388517,
+        "positive_supported": 547,
+        "foil_supported": 349,
+        "top": [
+          83508,
+          4578,
+          232250,
+          173302,
+          351473,
+          369443,
+          542771,
+          456035,
+          345400,
+          327392
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 23.392166
+      }
+    },
+    {
+      "key": [
+        "cup",
+        "person",
+        "dining table",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.32730659600127,
+        "recall@10": 0.006036217303822937,
+        "foil_auc": 0.7857650102294439,
+        "positive_supported": 405,
+        "foil_supported": 173,
+        "top": [
+          447863,
+          117821,
+          56040,
+          568202,
+          117991,
+          157186,
+          579329,
+          483999,
+          90862,
+          572233
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 15.451375
+      },
+      "independent": {
+        "ndcg@10": 0.07839826897867534,
+        "recall@10": 0.002012072434607646,
+        "foil_auc": 0.41247062205163754,
+        "positive_supported": 441,
+        "foil_supported": 431,
+        "top": [
+          557355,
+          565941,
+          94388,
+          478257,
+          97913,
+          226442,
+          158223,
+          511179,
+          108238,
+          568369
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 18.032334
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "cup",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.4793821367833118,
+        "recall@10": 0.00980392156862745,
+        "foil_auc": 0.7968611145081734,
+        "positive_supported": 410,
+        "foil_supported": 158,
+        "top": [
+          280829,
+          413707,
+          246927,
+          421320,
+          450748,
+          300811,
+          442298,
+          12754,
+          470647,
+          564715
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 12.418125
+      },
+      "independent": {
+        "ndcg@10": 0.13886244387355456,
+        "recall@10": 0.00196078431372549,
+        "foil_auc": 0.4329623741388447,
+        "positive_supported": 441,
+        "foil_supported": 432,
+        "top": [
+          557355,
+          81845,
+          189148,
+          495243,
+          243482,
+          260906,
+          492179,
+          58815,
+          259228,
+          215582
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 18.683667
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "person",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.9148568823583791,
+        "recall@10": 0.011292346298619825,
+        "foil_auc": 0.7258994136377952,
+        "positive_supported": 519,
+        "foil_supported": 141,
+        "top": [
+          73639,
+          215213,
+          533220,
+          561101,
+          152815,
+          65948,
+          326947,
+          456286,
+          290185,
+          189148
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 14.291625
+      },
+      "independent": {
+        "ndcg@10": 0.6156886473955919,
+        "recall@10": 0.00878293601003764,
+        "foil_auc": 0.4866881282898519,
+        "positive_supported": 557,
+        "foil_supported": 364,
+        "top": [
+          560598,
+          4578,
+          232250,
+          250922,
+          326947,
+          88068,
+          22411,
+          61459,
+          72792,
+          224166
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 20.963417
+      }
+    },
+    {
+      "key": [
+        "chair",
+        "person",
+        "chair",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.005254860746190226,
+        "foil_auc": 0.6853265741399029,
+        "positive_supported": 1443,
+        "foil_supported": 160,
+        "top": [
+          4578,
+          332158,
+          31296,
+          129784,
+          10705,
+          128278,
+          292597,
+          360170,
+          491008,
+          256190
+        ],
+        "held_val_targets_at_10": 2,
+        "scoring_ms": 63.478542
+      },
+      "independent": {
+        "ndcg@10": 0.5333576782543338,
+        "recall@10": 0.0031529164477141357,
+        "foil_auc": 0.48370538595952123,
+        "positive_supported": 1601,
+        "foil_supported": 257,
+        "top": [
+          233319,
+          4578,
+          337814,
+          391488,
+          42757,
+          47686,
+          125672,
+          278742,
+          332158,
+          31296
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 73.928875
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "dining table",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.39356081945565907,
+        "recall@10": 0.009259259259259259,
+        "foil_auc": 0.6168593833067517,
+        "positive_supported": 196,
+        "foil_supported": 56,
+        "top": [
+          173434,
+          215213,
+          479666,
+          449484,
+          444399,
+          232670,
+          374628,
+          90801,
+          409066,
+          27859
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 17.114125
+      },
+      "independent": {
+        "ndcg@10": 0.6843830725976621,
+        "recall@10": 0.013888888888888888,
+        "foil_auc": 0.4918815346446926,
+        "positive_supported": 300,
+        "foil_supported": 157,
+        "top": [
+          414772,
+          4578,
+          232250,
+          478958,
+          374628,
+          542771,
+          419271,
+          173434,
+          389168,
+          215213
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 31.132333
+      }
+    },
+    {
+      "key": [
+        "pizza",
+        "person",
+        "dining table",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.7084409501232901,
+        "recall@10": 0.039473684210526314,
+        "foil_auc": 0.7518550474547023,
+        "positive_supported": 110,
+        "foil_supported": 91,
+        "top": [
+          113720,
+          564677,
+          355871,
+          88913,
+          75339,
+          22953,
+          125694,
+          380734,
+          113700,
+          90862
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 6.115375
+      },
+      "independent": {
+        "ndcg@10": 0.4105719800676482,
+        "recall@10": 0.03289473684210526,
+        "foil_auc": 0.4590918895599655,
+        "positive_supported": 132,
+        "foil_supported": 270,
+        "top": [
+          24554,
+          478257,
+          22953,
+          269736,
+          117821,
+          16359,
+          113720,
+          253577,
+          104368,
+          50806
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 8.23725
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "dining table",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.9363792118010483,
+        "recall@10": 0.015789473684210527,
+        "foil_auc": 0.6198603304377449,
+        "positive_supported": 217,
+        "foil_supported": 34,
+        "top": [
+          374598,
+          396172,
+          425758,
+          312785,
+          413164,
+          573786,
+          75213,
+          58364,
+          4134,
+          157105
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 17.497583
+      },
+      "independent": {
+        "ndcg@10": 0.22082856303278733,
+        "recall@10": 0.005263157894736842,
+        "foil_auc": 0.4198092318174076,
+        "positive_supported": 430,
+        "foil_supported": 191,
+        "top": [
+          557355,
+          341546,
+          546219,
+          193931,
+          567305,
+          157767,
+          89253,
+          232250,
+          374598,
+          388149
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 34.564958
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "cup",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 0.2024832320725063,
+        "recall@10": 0.00980392156862745,
+        "foil_auc": 0.7254276178556529,
+        "positive_supported": 132,
+        "foil_supported": 61,
+        "top": [
+          15485,
+          533220,
+          280829,
+          348580,
+          300811,
+          10881,
+          410105,
+          93894,
+          470647,
+          117089
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 7.490208
+      },
+      "independent": {
+        "ndcg@10": 0.31833954895937194,
+        "recall@10": 0.014705882352941176,
+        "foil_auc": 0.4446182728410513,
+        "positive_supported": 144,
+        "foil_supported": 177,
+        "top": [
+          15485,
+          88540,
+          402802,
+          280829,
+          10881,
+          568369,
+          312379,
+          470924,
+          370802,
+          374628
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 14.466042
+      }
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "horizontal"
+      ],
+      "bound": {
+        "ndcg@10": 1.0,
+        "recall@10": 0.004703668861712135,
+        "foil_auc": 0.7559347369115026,
+        "positive_supported": 1702,
+        "foil_supported": 188,
+        "top": [
+          233319,
+          337814,
+          391488,
+          42757,
+          47686,
+          125672,
+          278742,
+          165607,
+          574217,
+          579332
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 112.216167
+      },
+      "independent": {
+        "ndcg@10": 0.8611375561264456,
+        "recall@10": 0.0042333019755409216,
+        "foil_auc": 0.5252647873967031,
+        "positive_supported": 1738,
+        "foil_supported": 301,
+        "top": [
+          233319,
+          4578,
+          337814,
+          391488,
+          42757,
+          47686,
+          125672,
+          278742,
+          332158,
+          31296
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 57.707334
+      }
+    },
+    {
+      "key": [
+        "chair",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.542364015420035,
+        "recall@10": 0.004597701149425287,
+        "foil_auc": 0.6394519203812727,
+        "positive_supported": 584,
+        "foil_supported": 167,
+        "top": [
+          93916,
+          220372,
+          332158,
+          437117,
+          385238,
+          370637,
+          581310,
+          521204,
+          110473,
+          28719
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 40.553291
+      },
+      "independent": {
+        "ndcg@10": 0.3030616450015669,
+        "recall@10": 0.004597701149425287,
+        "foil_auc": 0.4287461452200729,
+        "positive_supported": 666,
+        "foil_supported": 272,
+        "top": [
+          546940,
+          46315,
+          354221,
+          93916,
+          99112,
+          147051,
+          194941,
+          134454,
+          332158,
+          581310
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 54.539792
+      }
+    },
+    {
+      "key": [
+        "chair",
+        "dining table",
+        "chair",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.7975167679274938,
+        "recall@10": 0.011347517730496455,
+        "foil_auc": 0.664911496513499,
+        "positive_supported": 476,
+        "foil_supported": 95,
+        "top": [
+          316882,
+          215213,
+          414772,
+          210187,
+          541712,
+          419271,
+          110473,
+          396838,
+          470691,
+          538580
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 26.826333
+      },
+      "independent": {
+        "ndcg@10": 0.92663607790064,
+        "recall@10": 0.01276595744680851,
+        "foil_auc": 0.5519399249061328,
+        "positive_supported": 495,
+        "foil_supported": 132,
+        "top": [
+          414772,
+          419271,
+          316882,
+          479666,
+          232670,
+          409184,
+          215213,
+          173434,
+          348580,
+          35599
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 27.12775
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "chair",
+        "person",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.7019727018777486,
+        "recall@10": 0.02643171806167401,
+        "foil_auc": 0.6138467856342866,
+        "positive_supported": 84,
+        "foil_supported": 40,
+        "top": [
+          194154,
+          312785,
+          329455,
+          502862,
+          65773,
+          171270,
+          165674,
+          74603,
+          183677,
+          157105
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 11.456417
+      },
+      "independent": {
+        "ndcg@10": 0.760559143197385,
+        "recall@10": 0.030837004405286344,
+        "foil_auc": 0.5027439707309789,
+        "positive_supported": 103,
+        "foil_supported": 119,
+        "top": [
+          215213,
+          13659,
+          396172,
+          69308,
+          210187,
+          110473,
+          80311,
+          72505,
+          214720,
+          194154
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 20.289291
+      }
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "person",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.5861163849908829,
+        "recall@10": 0.0039494470774091624,
+        "foil_auc": 0.694109339843937,
+        "positive_supported": 930,
+        "foil_supported": 112,
+        "top": [
+          546940,
+          46315,
+          354221,
+          99112,
+          147051,
+          194941,
+          134454,
+          187533,
+          263462,
+          434673
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 104.870417
+      },
+      "independent": {
+        "ndcg@10": 0.7353797772725618,
+        "recall@10": 0.005529225908372828,
+        "foil_auc": 0.5281148770485263,
+        "positive_supported": 945,
+        "foil_supported": 154,
+        "top": [
+          546940,
+          46315,
+          354221,
+          93916,
+          99112,
+          147051,
+          194941,
+          134454,
+          332158,
+          581310
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 56.4365
+      }
+    },
+    {
+      "key": [
+        "chair",
+        "person",
+        "dining table",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.5341769051617136,
+        "recall@10": 0.0079155672823219,
+        "foil_auc": 0.6994934688426333,
+        "positive_supported": 536,
+        "foil_supported": 67,
+        "top": [
+          409063,
+          382881,
+          69308,
+          257388,
+          127394,
+          210187,
+          38370,
+          83761,
+          121442,
+          369685
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 16.915292
+      },
+      "independent": {
+        "ndcg@10": 0.6816604510406282,
+        "recall@10": 0.009234828496042216,
+        "foil_auc": 0.5194631746962441,
+        "positive_supported": 554,
+        "foil_supported": 91,
+        "top": [
+          451032,
+          37719,
+          305685,
+          312785,
+          506555,
+          109117,
+          108238,
+          409063,
+          189148,
+          160940
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 24.188125
+      }
+    },
+    {
+      "key": [
+        "dining table",
+        "person",
+        "chair",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.6281460426238845,
+        "recall@10": 0.019390581717451522,
+        "foil_auc": 0.5922761449077238,
+        "positive_supported": 149,
+        "foil_supported": 38,
+        "top": [
+          157105,
+          8429,
+          171270,
+          363666,
+          579329,
+          152529,
+          210187,
+          94388,
+          28719,
+          40643
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 12.049417
+      },
+      "independent": {
+        "ndcg@10": 0.49827103097054376,
+        "recall@10": 0.013850415512465374,
+        "foil_auc": 0.4632963988919668,
+        "positive_supported": 170,
+        "foil_supported": 76,
+        "top": [
+          110,
+          579329,
+          8429,
+          267815,
+          531019,
+          456286,
+          210187,
+          180987,
+          152529,
+          415174
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 24.209917
+      }
+    },
+    {
+      "key": [
+        "chair",
+        "couch",
+        "chair",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.21501812929496178,
+        "recall@10": 0.012605042016806723,
+        "foil_auc": 0.6360902255639098,
+        "positive_supported": 188,
+        "foil_supported": 70,
+        "top": [
+          289392,
+          406004,
+          396266,
+          13923,
+          416878,
+          28011,
+          460937,
+          339228,
+          554154,
+          226805
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 13.269459
+      },
+      "independent": {
+        "ndcg@10": 0.22476126319537013,
+        "recall@10": 0.012605042016806723,
+        "foil_auc": 0.5098628925254312,
+        "positive_supported": 196,
+        "foil_supported": 80,
+        "top": [
+          94841,
+          320077,
+          403459,
+          563208,
+          470746,
+          289392,
+          236744,
+          314093,
+          70660,
+          225238
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 15.482917
+      }
+    },
+    {
+      "key": [
+        "chair",
+        "dining table",
+        "person",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.5736899196572437,
+        "recall@10": 0.021645021645021644,
+        "foil_auc": 0.6731159996466118,
+        "positive_supported": 114,
+        "foil_supported": 38,
+        "top": [
+          210187,
+          456286,
+          56416,
+          160938,
+          550702,
+          392426,
+          77332,
+          171270,
+          293070,
+          356071
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 15.306625
+      },
+      "independent": {
+        "ndcg@10": 0.6274092458891773,
+        "recall@10": 0.021645021645021644,
+        "foil_auc": 0.5952933121300469,
+        "positive_supported": 124,
+        "foil_supported": 77,
+        "top": [
+          312785,
+          90862,
+          194154,
+          210187,
+          112459,
+          456286,
+          293070,
+          348580,
+          543661,
+          56416
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 19.128833
+      }
+    },
+    {
+      "key": [
+        "couch",
+        "chair",
+        "couch",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.4899308685417079,
+        "recall@10": 0.05555555555555555,
+        "foil_auc": 0.7157177838996021,
+        "positive_supported": 82,
+        "foil_supported": 76,
+        "top": [
+          397997,
+          314093,
+          403459,
+          55695,
+          433101,
+          252212,
+          308156,
+          226805,
+          195754,
+          291677
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 8.793166
+      },
+      "independent": {
+        "ndcg@10": 0.43305492900570197,
+        "recall@10": 0.046296296296296294,
+        "foil_auc": 0.5787419651056014,
+        "positive_supported": 93,
+        "foil_supported": 105,
+        "top": [
+          94841,
+          320077,
+          403459,
+          563208,
+          470746,
+          289392,
+          236744,
+          314093,
+          70660,
+          225238
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 14.766167
+      }
+    },
+    {
+      "key": [
+        "couch",
+        "chair",
+        "dining table",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.38541299932114076,
+        "recall@10": 0.025974025974025976,
+        "foil_auc": 0.6406065525383707,
+        "positive_supported": 91,
+        "foil_supported": 41,
+        "top": [
+          489100,
+          554154,
+          403459,
+          349936,
+          502089,
+          104801,
+          17899,
+          187518,
+          296040,
+          94052
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 4.626791
+      },
+      "independent": {
+        "ndcg@10": 0.42520843362602384,
+        "recall@10": 0.01948051948051948,
+        "foil_auc": 0.5029884887839433,
+        "positive_supported": 95,
+        "foil_supported": 59,
+        "top": [
+          255500,
+          366931,
+          123753,
+          489100,
+          541712,
+          94487,
+          242427,
+          403459,
+          349936,
+          391725
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 7.068875
+      }
+    },
+    {
+      "key": [
+        "chair",
+        "dining table",
+        "pizza",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.8205228949141828,
+        "recall@10": 0.041025641025641026,
+        "foil_auc": 0.7223996129656507,
+        "positive_supported": 157,
+        "foil_supported": 30,
+        "top": [
+          22953,
+          108282,
+          246927,
+          290185,
+          550117,
+          197525,
+          409063,
+          88913,
+          464537,
+          450748
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 3.129542
+      },
+      "independent": {
+        "ndcg@10": 0.7280855459907166,
+        "recall@10": 0.035897435897435895,
+        "foil_auc": 0.5226898887276246,
+        "positive_supported": 159,
+        "foil_supported": 36,
+        "top": [
+          22953,
+          285891,
+          464537,
+          450748,
+          108282,
+          80826,
+          421320,
+          419644,
+          88540,
+          449904
+        ],
+        "held_val_targets_at_10": 0,
+        "scoring_ms": 4.588625
+      }
+    },
+    {
+      "key": [
+        "person",
+        "chair",
+        "dining table",
+        "vertical"
+      ],
+      "bound": {
+        "ndcg@10": 0.88995411685096,
+        "recall@10": 0.005579665220086794,
+        "foil_auc": 0.754427871582607,
+        "positive_supported": 1281,
+        "foil_supported": 62,
+        "top": [
+          1144,
+          67099,
+          441129,
+          360461,
+          434459,
+          399841,
+          79277,
+          253955,
+          61459,
+          165674
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 21.783042
+      },
+      "independent": {
+        "ndcg@10": 0.9216017310213247,
+        "recall@10": 0.005579665220086794,
+        "foil_auc": 0.5559698771014915,
+        "positive_supported": 1284,
+        "foil_supported": 81,
+        "top": [
+          1144,
+          345400,
+          360461,
+          67099,
+          150192,
+          441129,
+          434459,
+          424709,
+          78380,
+          399841
+        ],
+        "held_val_targets_at_10": 1,
+        "scoring_ms": 21.062875
+      }
+    }
+  ],
+  "held_val_recall@10": {
+    "bound": 0.023136908822562613,
+    "independent": 0.016147548174801376
+  },
+  "macro": {
+    "bound": {
+      "foil_auc": 0.6939821004535842,
+      "ndcg@10": 0.6395807446577271,
+      "recall@10": 0.015408000216537578
+    },
+    "independent": {
+      "foil_auc": 0.5000939076920139,
+      "ndcg@10": 0.539877513544075,
+      "recall@10": 0.013505983939390467
+    }
+  },
+  "bound_minus_independent": {
+    "foil_auc": {
+      "difference": 0.1938881927615704,
+      "ci95": [
+        0.16500788756252627,
+        0.24666288343667878
+      ]
+    },
+    "ndcg@10": {
+      "difference": 0.0997032311136522,
+      "ci95": [
+        0.011285564812581157,
+        0.22275170696597796
+      ]
+    },
+    "recall@10": {
+      "difference": 0.0019020162771471094,
+      "ci95": [
+        0.0004050872252102558,
+        0.004542419399148866
+      ]
+    }
+  },
+  "bootstrap_noun_groups": 13,
+  "protocol_sha256": "54f37abaef50b3ffac809a359daf126ae7c16999faf24e1b61d29dbc7f90cf12",
+  "oracle": false
+}

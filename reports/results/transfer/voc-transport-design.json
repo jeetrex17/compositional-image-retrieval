@@ -1,0 +1,7 @@
+{
+  "frozen_before": "VOC model results",
+  "query_source": "All 24 original COCO validation programs unchanged, in original order, including unsupported queries.",
+  "judgment_rule": "Use the primary VOC gallery and geometry rules without any modification.",
+  "diagnostics": "Report numbers of queries with at least 1 positive and 1 foil and with at least 5 positives and 3 foils. Score the first estimable subset separately with both frozen geometry rules. Neither subset replaces the VOC diversity-first primary panel.",
+  "underpowered_cases": "Queries with a missing class of judgment have undefined foil AUC. Keep their support counts and IDs; do not impute an AUC."
+}

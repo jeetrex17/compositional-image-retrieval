@@ -1,0 +1,136 @@
+{
+  "gallery_images": 5000,
+  "queries": 34,
+  "queries_by_relation": {
+    "left": 17,
+    "right": 17
+  },
+  "unique_relevant_images": 159,
+  "positive_assignments": 189,
+  "category_pairs": 17,
+  "macro": {
+    "pairs": {
+      "ndcg@10": 0.43392422998071906,
+      "recall@10": 0.43365164247517185,
+      "reversal_auc": 0.7844639939309056
+    },
+    "regions": {
+      "ndcg@10": 0.4414563681461884,
+      "recall@10": 0.44925621763857054,
+      "reversal_auc": 0.8727955765639589
+    },
+    "bag": {
+      "ndcg@10": 0.22905884589689063,
+      "recall@10": 0.24450969781852136,
+      "reversal_auc": 0.5
+    },
+    "tinyclip": {
+      "ndcg@10": 0.03833044607066804,
+      "recall@10": 0.05412581699346405,
+      "reversal_auc": 0.508985933388507
+    }
+  },
+  "differences_vs_regions": {
+    "pairs": {
+      "ndcg@10": {
+        "delta": -0.007532138165469333,
+        "ci95": [
+          -0.04354708542957174,
+          0.019020240395124642
+        ]
+      },
+      "recall@10": {
+        "delta": -0.015604575163398693,
+        "ci95": [
+          -0.07649509803921568,
+          0.034070669934640516
+        ]
+      },
+      "reversal_auc": {
+        "delta": -0.0883315826330532,
+        "ci95": [
+          -0.11633527369281046,
+          -0.05927097922502337
+        ]
+      }
+    },
+    "bag": {
+      "ndcg@10": {
+        "delta": -0.21239752224929778,
+        "ci95": [
+          -0.25717427495912026,
+          -0.1641895397104509
+        ]
+      },
+      "recall@10": {
+        "delta": -0.20474651982004918,
+        "ci95": [
+          -0.28572997570240216,
+          -0.13534756705712586
+        ]
+      },
+      "reversal_auc": {
+        "delta": -0.3727955765639589,
+        "ci95": [
+          -0.40853408029878624,
+          -0.33494270103874885
+        ]
+      }
+    },
+    "tinyclip": {
+      "ndcg@10": {
+        "delta": -0.4031259220755204,
+        "ci95": [
+          -0.4934313297773514,
+          -0.3029450459710366
+        ]
+      },
+      "recall@10": {
+        "delta": -0.3951304006451065,
+        "ci95": [
+          -0.4983191951022833,
+          -0.2869986100500807
+        ]
+      },
+      "reversal_auc": {
+        "delta": -0.363809643175452,
+        "ci95": [
+          -0.40001107782128004,
+          -0.32507424063375356
+        ]
+      }
+    }
+  },
+  "protocol": {
+    "source": "COCO 2017 validation instance categories, masks and boxes",
+    "selection": "Different singleton categories, noncrowd, mask >=1% area, full-frame box gap >=2% of axis; both polarities >=3 positive photos; alphabetical subject.",
+    "primary": "Macro binary nDCG@10 for pairs minus equal-byte regions",
+    "secondary": "Set recall@10 and reversal AUC over positives against reverse-order positives (ties = 0.5)",
+    "ties": "Sort score descending then numeric image ID ascending.",
+    "uncertainty": "Paired noun-pair cluster percentile bootstrap, 2000 draws, seed 2026, fixed gallery.",
+    "limitations": "Positive labels come from position in the image plane and supplied COCO annotations. Treating unjudged photos as nonrelevant can penalize correct matches, especially for cluttered images. Multiple queries may share images across clusters.",
+    "judgments_sha256": "ac6680f356a04311a4b87c54a4e23a20fdfe5c346e076d4e30d3293836b7afad"
+  },
+  "per_query_full_score_vector_timings": {
+    "pairs": {
+      "median_ms": 0.500625,
+      "p95_ms": 0.8366711499999991,
+      "payload_bytes": 480000
+    },
+    "regions": {
+      "median_ms": 0.400979,
+      "p95_ms": 9.287704149999952,
+      "payload_bytes": 480000
+    },
+    "bag": {
+      "median_ms": 0.4498335,
+      "p95_ms": 2.9631706,
+      "payload_bytes": 480000
+    }
+  },
+  "timing_scope": "One warm-up per method, timing scoring only on CPU in a fixed query sequence. Sorting and encoding excluded.",
+  "detection_sha256": "7fb1ad6bcc10674d2bbc8edddab7e7aabbce911d7c518f1a05d5b0901ed6bd6f",
+  "coco_annotations_sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+  "tinyclip_index_sha256": "3e86c1451ab4acf22dfb5e9aaf7aa536e5673787bc9f9cb8c6837450b8e4e8c2",
+  "tinyclip_weights_sha256": "9339ee3d736344d0ddcaa6c03edc9f89688f08caaea5401220885233da726fcc"
+}

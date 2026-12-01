@@ -1,0 +1,10 @@
+{
+  "source": "COCO 2017 validation instance categories, masks and boxes",
+  "selection": "Different singleton categories, noncrowd, mask >=1% area, full-frame box gap >=2% of axis; both polarities >=3 positive photos; alphabetical subject.",
+  "primary": "Macro binary nDCG@10 for pairs minus equal-byte regions",
+  "secondary": "Set recall@10 and reversal AUC over positives against reverse-order positives (ties = 0.5)",
+  "ties": "Sort score descending then numeric image ID ascending.",
+  "uncertainty": "Paired noun-pair cluster percentile bootstrap, 2000 draws, seed 2026, fixed gallery.",
+  "limitations": "Positive labels come from position in the image plane and supplied COCO annotations. Treating unjudged photos as nonrelevant can penalize correct matches, especially for cluttered images. Multiple queries may share images across clusters.",
+  "judgments_sha256": "ac6680f356a04311a4b87c54a4e23a20fdfe5c346e076d4e30d3293836b7afad"
+}

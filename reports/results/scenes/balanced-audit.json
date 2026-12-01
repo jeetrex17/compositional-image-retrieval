@@ -1,0 +1,10 @@
+{
+  "pairs_with_correct_labels_and_single_mask_edit": 300,
+  "distinct_source_photos": 583,
+  "distinct_source_blocks": 30,
+  "manifest_sha256": "5d485b9ed2518cf3d1c8f77e423c7ccf52f0a3ab5ddd74e22c99529879547f8a",
+  "verified_twins": 150,
+  "verified_pairs": 300,
+  "centroid_accuracy_ties_half": 0.5,
+  "area_weighted_centroid_accuracy_ties_half": 0.5
+}

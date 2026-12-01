@@ -1,0 +1,23 @@
+\textbf{Training data and objective.}
+The audit motivates a separate scoring function for the explanation. We fit one category-independent logistic model using boxes and detector confidences, then keep every retrieved photo, score and rank fixed. We hash-sampled 5,000 COCO training photos after excluding every Flickr source ID in either test gallery. In 3,624 photos, 813,864 ordered triples had positive predicted geometry; 31,198 matched the three annotated roles. Each contributing photo has equal total training weight. The 28 standardized features describe confidence, box shape, frame position, gaps, overlap and the original geometric score. We fix the L2 penalty at .01, exclude category identity, and choose the triple with the largest linear score. This exploratory intervention followed the aggregate audit. Its specification and regularization were fixed before fitting or scoring the selector.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=.94\linewidth]{witness.pdf}
+\caption{What the engine could show for the annotation-positive results in each top ten. Each segment counts query--photo appearances. A retained alternative must satisfy the same joint grounding test as the displayed boxes.}\label{fig:witness}
+\end{figure}
+
+
+\begin{table}[h!]\centering\small
+\caption{Confirmed displayed triples in the same 240 top-ten results per gallery. The ceiling is the number with at least one compatible retained assignment.}\label{tab:selector}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Gallery & Original & Confidence product & Learned selector & Ceiling\\\midrule
+COCO & 44 & 51 & 59 & 88\\
+VOC  & 59 & 53 & 71 & 81\\\bottomrule
+\end{tabular*}
+\end{table}
+
+On COCO the learned selector corrects 19 results and loses four previously confirmed answers. On VOC it corrects 13 and loses one. Confirmed explanations per top-ten position rise by 6.25 percentage points on COCO (paired noun-group interval 1.11--9.43) and 5.00 points on VOC (1.90--8.26). The confidence-product control picks the feasible triple with the largest joint detector confidence. It improves agreement on COCO and reduces it on VOC. The learned selector changes the boxes displayed with a hit; annotations still limit what this metric can confirm.
+
+A second, post hoc analysis kept the 24 queries fixed and drew one unit-exponential weight for each unique photo, reused across queries and normalized within each query. Forty-six of 137 COCO photos and 37 of 193 VOC photos occur more than once in the top-ten audit. Across 2,000 draws the intervals for the change in confirmed explanations were 3.08--9.87 and 2.46--7.85 percentage points, respectively. Both this analysis and the noun-group bootstrap describe sensitivity within the evaluated panels.
+
+Among the 113 relevant COCO appearances, the fraction displaying a confirmed answer increases from 38.9\% to 52.2\%. Among the 90 relevant VOC appearances, it increases from 65.6\% to 78.9\%. The remaining gap to the ceiling includes assignments the selector could recover from the current detections. The gap from the ceiling to image relevance would require revised detections, indexing, or judgments.

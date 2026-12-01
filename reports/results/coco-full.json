@@ -1,0 +1,8 @@
+{
+  "model": "data/local/tinyclip",
+  "images": 5000,
+  "queries": 25014,
+  "recall@1": 0.22499400335811945,
+  "recall@5": 0.4584632605740785,
+  "recall@10": 0.5821140161509555
+}

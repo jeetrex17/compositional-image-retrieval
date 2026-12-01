@@ -1,0 +1,92 @@
+{
+  "figure": "balanced-twin.png",
+  "pair_ids": [
+    "cb-0158",
+    "cb-0159"
+  ],
+  "license": "Creative Commons Attribution 2.0 Generic (COCO license ID 4 for every source photograph)",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "adaptation": "Source photographs were cropped or segmented using COCO polygons, resized, arranged into composite scenes and labeled.",
+  "source_photographs": [
+    {
+      "cutout": "cup",
+      "coco_annotation_id": 1513065,
+      "coco_image_id": 412362,
+      "original_photo": "https://www.flickr.com/photos/mdgovpics/6220306659/",
+      "coco_image": "https://images.cocodataset.org/val2017/000000412362.jpg",
+      "title": "djb_5964",
+      "author_name": "MDGovpics",
+      "author_url": "https://www.flickr.com/photos/mdgovpics/"
+    },
+    {
+      "cutout": "teddy bear",
+      "coco_annotation_id": 1161474,
+      "coco_image_id": 249129,
+      "original_photo": "https://www.flickr.com/photos/calliope/2113224886/",
+      "coco_image": "https://images.cocodataset.org/val2017/000000249129.jpg",
+      "title": "for Nancy D",
+      "author_name": "Muffet",
+      "author_url": "https://www.flickr.com/photos/calliope/"
+    },
+    {
+      "cutout": "teddy bear",
+      "coco_annotation_id": 1673353,
+      "coco_image_id": 20553,
+      "original_photo": "https://www.flickr.com/photos/mikecogh/2926009969/",
+      "coco_image": "https://images.cocodataset.org/val2017/000000020553.jpg",
+      "title": "T for Ted",
+      "author_name": "mikecogh",
+      "author_url": "https://www.flickr.com/photos/mikecogh/"
+    },
+    {
+      "cutout": "truck",
+      "coco_annotation_id": 2051513,
+      "coco_image_id": 401862,
+      "original_photo": "https://www.flickr.com/photos/stupid_systemus/8698627837/",
+      "coco_image": "https://images.cocodataset.org/val2017/000000401862.jpg",
+      "title": "Food Trucks at Work",
+      "author_name": "stupid_systemus",
+      "author_url": "https://www.flickr.com/photos/stupid_systemus/"
+    },
+    {
+      "cutout": "truck",
+      "coco_annotation_id": 2051469,
+      "coco_image_id": 495146,
+      "original_photo": "https://www.flickr.com/photos/ell-r-brown/9211776644/",
+      "coco_image": "https://images.cocodataset.org/val2017/000000495146.jpg",
+      "title": "South West Trains - Lymington Harbour - Class 450",
+      "author_name": "ell brown",
+      "author_url": "https://www.flickr.com/photos/ell-r-brown/"
+    },
+    {
+      "background_row": 1,
+      "crop_xyxy_pixels": [
+        0,
+        0,
+        421,
+        316
+      ],
+      "coco_image_id": 43435,
+      "original_photo": "https://www.flickr.com/photos/29548659@N05/9683286086/",
+      "coco_image": "https://images.cocodataset.org/val2017/000000043435.jpg",
+      "title": "hawaii",
+      "author_name": "konstantinmaximov",
+      "author_url": "https://www.flickr.com/photos/29548659@N05/"
+    },
+    {
+      "background_row": 2,
+      "crop_xyxy_pixels": [
+        0,
+        195,
+        240,
+        375
+      ],
+      "coco_image_id": 222299,
+      "original_photo": "https://www.flickr.com/photos/nirak/2569402304/",
+      "coco_image": "https://images.cocodataset.org/val2017/000000222299.jpg",
+      "title": "All my stuff",
+      "author_name": "karindalziel",
+      "author_url": "https://www.flickr.com/photos/nirak/"
+    }
+  ]
+}

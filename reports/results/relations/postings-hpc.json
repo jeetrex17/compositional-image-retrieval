@@ -1,0 +1,56 @@
+{
+  "images": 5000,
+  "queries": 34,
+  "repeats": 100,
+  "query_sha256": "526c1facf7ac6e293d02a9ae3c011ecfac8674e10db1027ac90e0d5717bef430",
+  "numpy": "2.3.5",
+  "platform": "Linux-5.14.0-427.13.1.el9_4.x86_64-x86_64-with-glibc2.34",
+  "python": "3.13.9",
+  "seed": 2026,
+  "timing": "Randomly interleaved warm calls; includes copied positive top-ten IDs and scores. Excludes image I/O, boxes and HTTP.",
+  "storage": "Numeric serving arrays; shared gallery identifiers, label dictionaries, runtime and build scratch excluded.",
+  "methods": {
+    "regions": {
+      "category": {
+        "build_ms": 8.805988,
+        "accelerator_bytes": 35444,
+        "rank_only_bytes": 515444,
+        "with_boxes_bytes": 515444,
+        "median_us": 83.17349999999999,
+        "p95_us": 458.2005,
+        "calls": 3400
+      },
+      "spatial": {
+        "build_ms": 177.20635,
+        "accelerator_bytes": 801550,
+        "rank_only_bytes": 801550,
+        "with_boxes_bytes": 1281550,
+        "median_us": 1.82,
+        "p95_us": 2.25,
+        "calls": 3400
+      },
+      "p95_speedup": 203.64466666666667
+    },
+    "pairs": {
+      "category": {
+        "build_ms": 7.712342,
+        "accelerator_bytes": 31234,
+        "rank_only_bytes": 511234,
+        "with_boxes_bytes": 511234,
+        "median_us": 37.684,
+        "p95_us": 65.50294999999997,
+        "calls": 3400
+      },
+      "spatial": {
+        "build_ms": 22.9506,
+        "accelerator_bytes": 464446,
+        "rank_only_bytes": 464446,
+        "with_boxes_bytes": 944446,
+        "median_us": 1.74,
+        "p95_us": 1.84,
+        "calls": 3400
+      },
+      "p95_speedup": 35.59942934782607
+    }
+  }
+}

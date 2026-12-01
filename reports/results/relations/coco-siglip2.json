@@ -1,0 +1,62 @@
+{
+  "model": "google/siglip2-base-patch16-224",
+  "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+  "weights_sha256": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+  "configuration_sha256": {
+    "config.json": "fe8b5fe6d5734360678fd71c11c21e1ea3364bd8598d34295d9206335973ffd7",
+    "preprocessor_config.json": "9b36b57ebaf20f09bf4c22100ccc21877ea6bfe5aead0c00c59f8af8ccefacfc",
+    "special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+    "tokenizer.json": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
+    "tokenizer.model": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+    "tokenizer_config.json": "14afe629fe4959b9e0d51e1852b8d9f7ad074f90a1a7125a4fcdd17f06e78fc8"
+  },
+  "gallery_images": 5000,
+  "queries": 34,
+  "protocol": {
+    "source": "COCO 2017 validation instance categories, masks and boxes",
+    "selection": "Different singleton categories, noncrowd, mask >=1% area, full-frame box gap >=2% of axis; both polarities >=3 positive photos; alphabetical subject.",
+    "primary": "Macro binary nDCG@10 for pairs minus equal-byte regions",
+    "secondary": "Set recall@10 and reversal AUC over positives against reverse-order positives (ties = 0.5)",
+    "ties": "Sort score descending then numeric image ID ascending.",
+    "uncertainty": "Paired noun-pair cluster percentile bootstrap, 2000 draws, seed 2026, fixed gallery.",
+    "limitations": "Positive labels come from position in the image plane and supplied COCO annotations. Treating unjudged photos as nonrelevant can penalize correct matches, especially for cluttered images. Multiple queries may share images across clusters.",
+    "judgments_sha256": "ac6680f356a04311a4b87c54a4e23a20fdfe5c346e076d4e30d3293836b7afad"
+  },
+  "macro": {
+    "ndcg@10": 0.0816745318397345,
+    "recall@10": 0.09986790170613699,
+    "reversal_auc": 0.5017423888747417
+  },
+  "siglip_minus_regions": {
+    "ndcg@10": {
+      "delta": -0.35978183630645394,
+      "ci95": [
+        -0.4634887992975546,
+        -0.24799404390803986
+      ]
+    },
+    "recall@10": {
+      "delta": -0.3493883159324336,
+      "ci95": [
+        -0.4662765788133435,
+        -0.2237567508063833
+      ]
+    },
+    "reversal_auc": {
+      "delta": -0.37105318768921713,
+      "ci95": [
+        -0.40958538907987446,
+        -0.33145083317417884
+      ]
+    }
+  },
+  "serving_policy": "Dense encoder returns ten results per query, including when all cosine scores are nonpositive.",
+  "device": "mps",
+  "batch_size": 8,
+  "wall_seconds": 214.20997904098476,
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "numpy": "2.4.6"
+  }
+}

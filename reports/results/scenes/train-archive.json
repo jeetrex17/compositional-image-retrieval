@@ -1,0 +1,31 @@
+{
+  "dataset": "COCO 2017 training photos",
+  "official_source": "https://s3.amazonaws.com/images.cocodataset.org/zips/train2017.zip",
+  "official_dataset_listing": "https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/download.htm",
+  "checksum_reference": "https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/url_checksums/coco_captions.txt",
+  "archive_name": "train2017.zip",
+  "location": "private HPC project directory",
+  "archive": {
+    "expected_bytes": 19336861798,
+    "actual_bytes": 19336861798,
+    "expected_sha256": "69a8bb58ea5f8f99d24875f21416de2e9ded3178e903f1f7603e283b9e06d929",
+    "actual_sha256": "69a8bb58ea5f8f99d24875f21416de2e9ded3178e903f1f7603e283b9e06d929",
+    "range_bytes": 8388608,
+    "completed_ranges": 2306,
+    "unique_ids": 118287,
+    "actual_sorted_jpeg_names_sha256": "8101bd831dffbc356f2165039e41428332ec2540f5ccf8631dea92a3a0d132ce",
+    "matches_official_annotation_ids": true,
+    "hard_link_verified": true,
+    "jpg_named_photo_members": 118287
+  },
+  "annotation_reference": {
+    "source": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip",
+    "member": "annotations/instances_train2017.json",
+    "images": 118287,
+    "sorted_jpeg_names_sha256": "8101bd831dffbc356f2165039e41428332ec2540f5ccf8631dea92a3a0d132ce",
+    "annotation_json_sha256": "610fce4944abdeb15354cc765333805529359d12d88f2f711393ca586901d01d",
+    "annotations_archive_sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268"
+  },
+  "id_check": "Compared SHA-256 of the newline-terminated, ASCII-sorted train2017/<12-digit image ID>.jpg names against all official image records.",
+  "container_note": "File suffixes match the official image records. At least one .jpg member, train2017/000000320612.jpg, contains valid PNG pixels. The preview generator decodes the image and writes a JPEG."
+}

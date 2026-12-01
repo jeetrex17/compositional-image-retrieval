@@ -1,0 +1,412 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,multirow}
+\usepackage{newtxtext,newtxmath}
+\usepackage{cite}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Compositional Text-to-Image Retrieval:\\
+Reranking, Spatial Relations and Instance Binding}
+
+\author{\IEEEauthorblockN{Jeetrajsinh Gohil}
+\IEEEauthorblockA{DA-IICT, Gandhinagar, India}
+\and
+\IEEEauthorblockN{Prashit Vora}
+\IEEEauthorblockA{DA-IICT, Gandhinagar, India}}
+
+\maketitle
+
+\begin{abstract}
+An image can satisfy each clause of a query with different objects. What does an image retriever gain by requiring the clauses to share one assignment, and how often do its displayed boxes support the result? We compare independent clause scoring with shared assignment using identical frozen detections and a 96-byte region index. On 24 COCO chain queries, sharing improves mean AUC against disconnected foils from .510 to .688, but improves nDCG@10 for only 11 queries. On 4,948 PASCAL VOC photographs, the effect depends on query selection. Across 24 chains selected for vocabulary diversity and annotation support, AUC rises from .435 to .794 and nDCG@10 from .374 to .499. Transferring the original COCO queries yields 17 with both positives and foils. Their mean AUC rises from .572 to .651 while nDCG@10 falls from .336 to .265. Only 44 of 113 COCO and 59 of 90 VOC annotation-positive top-ten hits show three boxes confirmed against the annotated instances. An exploratory selector trained on COCO increases these counts to 59 and 71 at fixed image ranks. Exact search takes 4.81\,ms median on 123,287 photographs. Complementary experiments evaluate caption reranking, directional retrieval and 240 controlled edits in which one object moves. These findings distinguish the effect of binding on hard negatives, gallery ranking and the evidence shown to users.
+\end{abstract}
+
+\begin{IEEEkeywords}
+image retrieval, compositional reasoning, vision-language models, reranking, spatial relations, scene graphs, inverted index
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+Consider the query \emph{a brown dog behind a red bicycle, with no people in view}. A photograph of the dog \emph{in front of} the bicycle contains every word of the query and is still wrong. Dual-encoder models such as CLIP~\cite{radford2021clip} compress an image and a caption into single vectors and compare them by cosine similarity. That design makes billion-scale search possible~\cite{johnson2021faiss}, but several benchmarks show that such models often behave like bags of words: they confuse attribute binding, word order and spatial relations~\cite{thrush2022winoground,yuksekgonul2023aro,kamath2023whatsup,miranda2024bivlc}.
+
+For an information retrieval system this is a ranking problem, not only a recognition problem. The correct photo must beat a gallery of distractors, many of which share the same objects. We therefore ask:
+
+\textbf{Research question.} \emph{Can an image search system improve ranking on queries with multiple visual constraints while preserving standard retrieval quality and practical search latency?}
+
+We approach the question in three steps, each building on the failure exposed by the previous one.
+\begin{enumerate}
+\item \textbf{Dense retrieval and reranking.} We measure where a compact dual encoder fails on COCO and BiVLC, and how much a cross-attention reranker recovers inside a fixed shortlist.
+\item \textbf{Two-object spatial search.} We replace the global embedding with a compact index of detected boxes and score directional predicates (left, right, above, below) explicitly, comparing storage policies at a fixed byte budget.
+\item \textbf{Instance binding.} We extend the query language to two to four objects and up to three clauses, and test whether requiring a single consistent object assignment across clauses removes \emph{disconnected} matches.
+\end{enumerate}
+
+Our contributions are: (a)~a reproducible evaluation of a two-stage TinyCLIP$\to$BLIP pipeline, including a training-data overlap audit; (b)~a 96-byte-per-image region index with relation postings that outperforms strong global embeddings on direction reversal; (c)~a shared-assignment scoring rule with an exact top-$k$ algorithm, evaluated on real photos, a 123,287-photo gallery and a new set of balanced photographic composites; and (d)~an audit of the boxes returned by an interactive search demo, including cases where a different retained assignment would support the same result.
+
+%=====================================================================
+\section{Related Work}
+\textbf{Vision-language retrieval.} CLIP~\cite{radford2021clip} trains image and text encoders contrastively; TinyCLIP~\cite{wu2023tinyclip} distills it into small models suitable for local indexing. BLIP~\cite{li2022blip} adds an image-text matching head with cross-attention, which is too costly for whole-gallery search but suitable for reranking. SigLIP~2~\cite{tschannen2025siglip2} is a recent, stronger dual encoder that we use as a global baseline. Exact and approximate vector search is provided by FAISS~\cite{johnson2021faiss}.
+
+\textbf{Compositional benchmarks.} Winoground~\cite{thrush2022winoground} pairs captions built from the same words; ARO~\cite{yuksekgonul2023aro} probes attribution, relations and order; What'sUp~\cite{kamath2023whatsup} isolates spatial prepositions with controlled photographs; BiVLC~\cite{miranda2024bivlc} adds synthetic hard-negative images so that both text-to-image and image-to-text directions can be tested. Spatial moments of dense features have been proposed to recover direction lost by pooling~\cite{mostajabdaveh2026spatial}.
+
+\textbf{Structured retrieval.} Johnson et al.~\cite{johnson2015scene} retrieve images by grounding scene graphs in image regions, and Schroeder and Tripathi~\cite{schroeder2020structured} learn scene-graph embeddings for structured queries. Our work is closer in spirit to these methods, but uses a frozen detector~\cite{ren2015faster,howard2019mobilenetv3} or OWLv2~\cite{minderer2023owlv2}, a fixed byte budget per image, and inverted-index style candidate generation, and it isolates the effect of a single design choice: whether repeated references in a query must bind to the same instance.
+
+%=====================================================================
+\section{System Overview}
+Fig.~\ref{fig:system} shows the three search modes served by one process. We perform inference with frozen checkpoints. Their earlier training corpora can overlap evaluation images, as the split audits below show.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.8cm, text width=2.05cm, fill=#1},
+  box/.default=white,
+  arr/.style={-{Stealth[length=4pt]}, thick}]
+\node[box=gray!12] (q) {Text query};
+\node[box=blue!8, below left=0.55cm and 0.15cm of q] (d1) {TinyCLIP + exact FAISS (top-10)};
+\node[box=blue!8, below=0.45cm of d1] (d2) {BLIP ITM (offline)};
+\node[box=green!10, below=0.55cm of q] (r1) {Relation postings (2 objects)};
+\node[box=orange!12, below right=0.55cm and 0.15cm of q] (s1) {Scene parser (2--4 objects)};
+\node[box=orange!12, below=0.45cm of s1] (s2) {Shared-assignment top-$k$ search};
+\node[box=gray!12, below=3.35cm of q, text width=4.2cm] (idx) {Offline index: Faster R-CNN boxes, 16 slots $\times$ 6 bytes / image + category postings};
+\draw[arr] (q) -- (d1); \draw[arr] (d1) -- (d2);
+\draw[arr] (q) -- (r1); \draw[arr] (q) -- (s1); \draw[arr] (s1) -- (s2);
+\draw[arr, dashed] (idx) -- (r1); \draw[arr, dashed] (idx.east) -| (s2.south);
+\end{tikzpicture}
+\caption{Three search modes. Blue: dense caption search and the offline reranking experiment (Study~1). Green: two-object relation search (Study~2). Orange: whole-scene search with instance binding (Study~3). Dashed arrows: offline detection index. Relation and scene results return the boxes that support the score.}
+\label{fig:system}
+\end{figure}
+
+\textbf{Dense mode.} Each gallery photo is embedded once with TinyCLIP ViT-8M/16 and stored in an exact inner-product FAISS index. A query caption is embedded with the text tower; cosine similarity ranks the gallery. In the offline reranking experiment, the top ten results are rescored by BLIP's image-text matching (ITM) head (\texttt{blip-itm-base-flickr}) and sorted by match probability.
+
+\textbf{Region index.} A frozen COCO-trained Faster R-CNN with a MobileNetV3-Large FPN backbone~\cite{ren2015faster,howard2019mobilenetv3} processes the original pixels. Detections with confidence $\ge 0.20$ (up to 24) are packed into at most 16 slots of six bytes each: category, confidence and four normalized box coordinates, each quantized to eight bits. This gives a fixed budget of 96 bytes per image. Category postings map each COCO category to the images containing it.
+
+\textbf{Implementation.} The system is written in Python with PyTorch, Transformers, FAISS, NumPy and FastAPI, has an automated test suite (configured to require at least 80\% line coverage), and serves a browser interface. Heavy detection jobs ran on a university HPC GPU slice; other experiments ran on an Apple Silicon laptop.
+
+%=====================================================================
+\section{Data and Evaluation Protocol}
+\textbf{Datasets.} MS-COCO 2017~\cite{lin2014coco} supplies the main gallery (5,000 validation photos, 25,014 captions) and, for the scaled scene gallery, all 118,287 training photos. BiVLC~\cite{miranda2024bivlc} supplies 2,933 official test trials, each with two images and two captions. What'sUp~\cite{kamath2023whatsup} subsets A and B supply 205 left/right groups (410 photos). V-COCO~\cite{gupta2015vcoco} supplies action labels for a human-object interaction panel.
+
+\textbf{Frozen protocols.} For each primary comparison we identify the selection inputs, scoring rules, and unit of analysis. The COCO scene panel was selected using annotation support before inspecting detector scores. We retain an exploratory composite design in the record and report its independently specified revision separately. COCO validation and BiVLC share source photos.
+
+\textbf{Metrics.} For single-source caption retrieval, Recall@$k$ counts queries whose source photo appears in the top $k$. For queries with multiple relevant photos, set recall divides retrieved positives by the number of annotated positives and averages over queries. nDCG@10~\cite{jarvelin2002ndcg} uses binary relevance from annotation-derived judgments. \emph{Reversal / foil AUC} is the probability that a judged positive outscores a hard negative of the same query, with half credit for ties. On paired benchmarks, a \emph{strict} decision counts a tie as wrong. Unless stated otherwise, 95\% intervals are percentile intervals from 2,000 paired bootstrap resamples, clustered by the natural unit (query, source photo, noun group or source block).
+
+%=====================================================================
+\section{Study 1: Dense Retrieval and Reranking}
+
+\subsection{Baseline caption retrieval}
+Over all 25,014 COCO validation captions and 5,000 photos, exact TinyCLIP search returns the annotated source photo at rank 1, 5 and 10 for \textbf{22.50\%, 45.85\% and 58.21\%} of captions. Gallery size strongly affects these numbers (Table~\ref{tab:gallery}): keeping 5,003 captions of 1,000 sampled photos fixed and adding 4,000 distractors lowers Recall@1 by 17.91 points.
+
+\begin{table}[t]
+\centering
+\caption{Effect of gallery size on TinyCLIP recall (same 5,003 captions).}
+\label{tab:gallery}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Metric & 1,000 photos & 5,000 photos & Change [95\% CI] \\
+\midrule
+Recall@1  & 41.26\% & 23.35\% & $-17.91$ [$-19.27$, $-16.49$] \\
+Recall@5  & 71.88\% & 46.11\% & $-25.76$ [$-27.39$, $-24.23$] \\
+Recall@10 & 84.15\% & 58.52\% & $-25.62$ [$-27.21$, $-24.03$] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Reranking a shortlist}
+We froze 128 queries (one caption each for 128 distinct sampled photos). TinyCLIP retrieves ten candidates from the full gallery; BLIP rescores them. Table~\ref{tab:shortlist} shows that reranking adds 22 first-place hits. At rank one BLIP corrected 25 misses and displaced three correct results. Recall@10 cannot change: the first stage missed 48 targets entirely, so 62.50\% is the ceiling for any reranker of this shortlist.
+
+\begin{table}[t]
+\centering
+\caption{Two-stage retrieval on 128 fixed COCO queries over 5,000 photos.}
+\label{tab:shortlist}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Source found in & TinyCLIP & +BLIP rerank & Change (pp) [95\% CI] \\
+\midrule
+Top 1  & 37 (28.9\%) & 59 (46.1\%) & $+17.19$ [$+9.38$, $+25.00$] \\
+Top 5  & 59 (46.1\%) & 76 (59.4\%) & $+13.28$ [$+7.81$, $+19.53$] \\
+Top 10 & 80 (62.5\%) & 80 (62.5\%) & fixed by shortlist \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Compositional matching on BiVLC}
+On all 2,933 BiVLC test trials, TinyCLIP gets both captions right (text-to-image) on \textbf{44.87\%} [42.72, 46.94] of trials, image-to-text on 69.62\%, and all four decisions on 41.29\%. Accuracy depends sharply on the edit type: 68.75\% for object replacements, but only 22.51\% for relation replacements, 8.63\% for attribute swaps and 9.88\% for object swaps. The model detects \emph{which} objects are present far more reliably than \emph{how} they are bound or arranged.
+
+We then sampled a balanced panel of 20 trials from each of the seven edit categories (140 trials) and scored it with both models (Table~\ref{tab:bivlc}). BLIP corrected 43 TinyCLIP failures and lost 10.
+
+\begin{table}[t]
+\centering
+\caption{Strict accuracy on a balanced 140-trial BiVLC panel.}
+\label{tab:bivlc}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Direction & TinyCLIP & BLIP & Diff.\ (pp) [95\% CI] \\
+\midrule
+Text$\to$image & 27.14\% & 50.71\% & $+23.57$ [$+15.00$, $+32.86$] \\
+Image$\to$text & 53.57\% & 63.57\% & $+10.00$ [$+1.41$, $+19.29$] \\
+Both           & 25.71\% & 43.57\% & $+17.86$ [$+9.29$, $+26.43$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training-data overlap}
+BLIP's published pretraining configuration includes the COCO Karpathy training split~\cite{karpathy2015deep}. Joining image IDs against its 113,287-photo manifest, we found \textbf{3,799 of 5,000} gallery photos and \textbf{903 of 1,161} BiVLC source photos in BLIP's training data, and 93 of the 128 shortlist targets. Reranking helped in both groups (in manifest: 21$\to$35 of 93 first-place hits; absent: 16$\to$24 of 35), but absence from this single manifest establishes neither absence from other training sources nor generalization to unseen photos.
+
+\subsection{A test-time flip for left and right}
+We also tried a training-free trick: average the score of a photo with the score of its horizontal mirror image paired with the caption whose nouns are swapped. On eight matched pairs of real COCO photos showing the same two categories in opposite orders, neither the original nor the adjusted score got both captions right on any pair (0/8). In every pair, both captions preferred the same photo: TinyCLIP's global embedding barely registers horizontal order. This motivated the explicit spatial representation of Study~2.
+
+%=====================================================================
+\section{Study 2: Two-Object Relation Search}
+
+\subsection{Scoring a directed relation}
+Given a query (\emph{dog}, left of, \emph{person}), the system scores every ordered pair of distinct detections $(i,j)$ with the requested categories. Let $m_i$ and $w_i$ be the center and full extent of box $i$ along the query axis and $c_i$ its confidence. With $s_r=+1$ for left/above and $-1$ for right/below,
+\begin{equation}
+e_r(i,j)=\sqrt{c_i c_j}\,\min\!\Big(1,\max\!\Big(0,\tfrac{2 s_r (m_j-m_i)}{w_i+w_j}\Big)\Big).
+\label{eq:edge}
+\end{equation}
+The image score is the best pair, and the winning boxes are returned as evidence. Left/right refer to the image plane; depth and actions are out of scope.
+
+\subsection{Real-photo benchmark}
+Judgments come only from COCO validation annotations. A noun pair qualifies when both objects occur once, are non-crowd, each cover $\ge$1\% of the frame and are separated by $\ge$2\% along the axis, with at least three positive photos in \emph{each} orientation. This yields 17 noun pairs, 34 directed queries and 189 positive query-photo matches; each query ranks all 5,000 photos. We compared five representations; the two region-based storage policies use the same 96 bytes per image (Table~\ref{tab:rel}).
+
+\begin{table}[t]
+\centering
+\caption{Two-object directional retrieval on 5,000 COCO validation photos (34 queries).}
+\label{tab:rel}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Representation & nDCG@10 & R@10 & Rev.\ AUC \\
+\midrule
+Global TinyCLIP              & 0.038 & 0.054 & 0.509 \\
+Global SigLIP2-B/16          & 0.082 & 0.100 & 0.502 \\
+Objects, ignoring position   & 0.229 & 0.245 & 0.500 \\
+Eight selected pairs         & 0.434 & 0.434 & 0.784 \\
+16 regions + spatial scoring & \textbf{0.441} & \textbf{0.449} & \textbf{0.873} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both global embeddings are at chance on reversal (AUC $\approx 0.5$). Region matching beats SigLIP2 by 0.360 nDCG@10 [0.248, 0.463] and 0.371 reversal AUC [0.331, 0.410]. Keeping independent boxes beats storing pre-selected pairs on reversal ($-0.088$ AUC for pairs, [$-0.116$, $-0.059$]), while nDCG is statistically indistinguishable.
+
+\subsection{Serving with relation postings}
+Because the predicate vocabulary is fixed, all positive directed matches can be computed at index time and stored as ranked posting lists; inverse expressions (\emph{dog left of chair}, \emph{chair right of dog}) share one list. Against a baseline that intersects two noun postings and evaluates geometry at query time, results were exactly identical on all 34 queries, including tie order. On one Linux CPU core, median ranking latency fell from 83.17 to \textbf{1.82\,$\mu$s} (45.7$\times$) and p95 from 458.20 to 2.25\,$\mu$s (203.6$\times$). Materializing the postings took 177\,ms. End-to-end local HTTP requests, including JSON and evidence boxes, took 7.02\,ms median.
+
+\subsection{Controlled photographs: What'sUp}
+On the 410-photo What'sUp left/right gallery we report two metrics: \emph{strict pair accuracy} (each caption prefers its own arrangement) and full-gallery Recall@1 (Table~\ref{tab:whatsup}). We first reproduced the published spatial-moment method for SigLIP2~\cite{mostajabdaveh2026spatial} (189/206 on subset A under the authors' protocol). We then ran OWLv2~\cite{minderer2023owlv2} with a fixed list of 65 nouns for every photo and packed its boxes into the same 96-byte format. Fusion uses reciprocal rank fusion~\cite{cormack2009rrf} with constant 60. A 384-bit random-hyperplane code~\cite{charikar2002simhash} gives a compressed dense variant.
+
+\begin{table}[t]
+\centering
+\caption{What'sUp left/right: 205 groups, 410-photo gallery.}
+\label{tab:whatsup}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & Strict pairs & R@1 (of 410) \\
+\midrule
+SigLIP2 native embedding          & 4   & 129 \\
+SigLIP2 horizontal moment         & 204 & 196 \\
+SigLIP2 native + moment           & 204 & 242 \\
+Binary code of native + moment    & 200 & 130 \\
+\midrule
+OWLv2 objects, no direction       & 0   & 177 \\
+OWLv2 regions, 96 B/photo         & 200 & 367 \\
+OWLv2 selected pairs, 96 B/photo  & 200 & \textbf{369} \\
+RRF: regions + native + moment    & \textbf{204} & 318 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Strict pair accuracy and gallery search reward different behaviour. Dense spatial moments solve almost every reversal, but compact detection indexes retrieve far more source photos at rank one. Fusion improved Recall@1 over dense native+moment by 18.54 points [14.39, 22.68] but stayed below geometry alone.
+
+\subsection{Actions need more than geometry}
+On 64 frozen V-COCO photo pairs that differ in the verb applied to the same object category (17 verbs, 23 objects), both captions selected the correct photo for 8/64 pairs with TinyCLIP, 22/64 with BLIP, and 23/64 when BLIP's whole-photo score was averaged with its score on the predicted person-object crop (+1.56 pp, CI [$-7.81$, $+10.94$]). Box positions alone give little evidence about actions, so the index exposes only geometric predicates.
+
+%=====================================================================
+\section{Study 3: Instance Binding in Whole-Scene Search}
+
+\subsection{Problem}
+Consider \emph{a dog left of a person, with a bicycle right of that same person}. Reading a photo left to right as \emph{person A, bicycle, dog, person B}, the dog is left of B and the bicycle is right of A. Each clause is satisfied, yet no single person satisfies both. A system that recognizes every object and every pairwise relation correctly can still retrieve this wrong photo. We call it a \emph{disconnected foil}.
+
+\subsection{Shared-assignment scoring}
+A query names two to four variables (each a COCO category) and up to three clauses using left, right, above, below or horizontal \emph{between}. An assignment $f$ maps each variable to a distinct detection slot with the requested label; repeating a variable forces reuse of its slot. For a fixed assignment, a conjunction takes the minimum of its edge scores (Eq.~\ref{eq:edge}); \emph{between} accepts either anchor order and takes the larger score. Writing $\Phi_Q$ for this composition of minima and maxima over the primitive edges $a=(u,r,v)$ of query $Q$,
+\begin{align}
+S_{\rm shared}(Q,I) &= \max_{f\ \text{injective}} \Phi_Q\big(\{e_r(f(u),f(v))\}_{a\in Q}\big), \label{eq:shared}\\
+S_{\rm indep}(Q,I)  &= \Phi_Q\big(\{\textstyle\max_{i\neq j} e_r(i,j)\}_{a\in Q}\big). \label{eq:ind}
+\end{align}
+The independent score lets each edge choose its own boxes, so a recurring variable can bind to different detections in different clauses. Since $\Phi_Q$ is monotone, $S_{\rm shared}\le S_{\rm indep}$: binding helps ranking only by lowering foils more than true matches. In the example above, unit confidences and disjoint horizontal extents give $S_{\rm indep}=1$ and $S_{\rm shared}=0$. Both rules use identical detections and predicates. Releasing the global constraint also allows endpoint reuse across primitive edges when categories repeat.
+
+\subsection{Exact top-$k$ search}
+Category postings supply candidate photos containing all required categories. Replacing each variable's confidence with the maximum for its category in that photo, and each geometry factor with one, gives an upper bound on $S_{\rm shared}$ that monotonicity preserves through $\Phi_Q$. Candidates are evaluated in descending bound order, and search stops once no unseen candidate can enter the top $k$. The result is exact with respect to the stored, quantized slots and returns the boxes of the winning assignment.
+
+\subsection{Real photographs}
+From non-crowd COCO annotations (objects $\ge$0.5\% of the frame, adjacent centers separated by $\ge$5\%), a \emph{positive} has three distinct instances in the requested order, and a disconnected foil supports each clause only through different middle objects. We froze 24 three-object chain queries (12 horizontal, 12 vertical) with at least five positives and three foils each, giving 791 positive and 304 foil judgments over 255 photos. The middle category differs from the outer categories, but the outer categories can repeat. The scaled experiment adds all 118,287 COCO training photos, re-judged with the same rules (16,079 extra positives, 6,061 extra foils). Table~\ref{tab:scene} reports the results.
+
+\begin{table}[t]
+\centering
+\caption{Whole-scene retrieval. The first two blocks use the same 24 COCO queries. The final block uses 24 chains selected from VOC annotations for coverage and noun diversity.}
+\label{tab:scene}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Gallery & Scoring rule & Foil AUC & nDCG@10 & R@10 \\
+\midrule
+\multirow{3}{*}{5,000}   & SigLIP2, whole image & 0.475 & 0.069 & 0.027 \\
+                         & Independent clauses  & 0.510 & 0.457 & 0.167 \\
+                         & Shared assignment    & \textbf{0.688} & \textbf{0.492} & \textbf{0.199} \\
+\midrule
+\multirow{2}{*}{123,287} & Independent clauses  & 0.500 & 0.540 & 0.0135 \\
+                         & Shared assignment    & \textbf{0.694} & \textbf{0.640} & \textbf{0.0154} \\
+\midrule
+\multirow{3}{*}{4,948 VOC} & SigLIP2, whole image & 0.463 & 0.071 & 0.076 \\
+                         & Independent clauses  & 0.435 & 0.374 & 0.273 \\
+                         & Shared assignment    & \textbf{0.794} & \textbf{0.499} & \textbf{0.385} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+On validation, shared binding removed support from 110 of 216 previously supported foils, at the cost of 56 of 569 supported positives. Foil AUC rose by \textbf{0.177} [0.129, 0.243]; the nDCG@10 difference of 0.035 [$-0.032$, 0.159] leaves the sign uncertain. All 24 queries improved in foil AUC, while nDCG@10 increased for 11 of 24 (median change $-0.041$). These paired intervals resample 13 noun multisets on a fixed gallery. Of the 255 judged images, 150 appear in multiple multisets. In the pooled 123,287-photo gallery, AUC rose by 0.194 [0.165, 0.247] and nDCG@10 by 0.100 [0.011, 0.223]; shared assignment placed a judged positive in 151 of 240 top-ten positions versus 131 for independent scoring. Because the detector was trained on COCO train images, the validation gallery gives the cleaner estimate.
+
+\subsection{Transfer to a separately annotated collection}
+We repeated the full-gallery test on the PASCAL VOC 2007 detection test split~\cite{everingham2010voc}. We excluded four of 4,952 images whose reported Flickr photo IDs also occurred in COCO train or validation. This check addresses source-ID overlap with those two COCO splits. Other pretraining exposure and near-duplicate images remain possible. We mapped all 20 VOC categories to their corresponding COCO names, removed difficult instances, and used box area for the 0.5\% area threshold because the detection XML supplies boxes. The 5\% adjacent-center threshold and detector settings carried over unchanged.
+
+We selected a new panel using annotations alone. Eligibility required at least two positives and two disconnected foils. For each axis, the selection preferred novel nouns and noun multisets before ordering by support. This yielded 24 queries from 54 eligible chains, covering 13 categories. Sixteen queries contain neither \emph{chair} nor \emph{dining table}. The 287 positive and 118 foil query--image assignments span 253 photos. A separate literal transport test retains all 24 original COCO programs and reports where VOC provides both positives and foils. These are annotation-derived geometry judgments. Natural-language coverage is examined separately below.
+
+On this coverage-selected VOC panel, shared assignment gains .358 in foil AUC [0.262, 0.463] and .125 in nDCG@10 [0.026, 0.224] over independent clauses (Table~\ref{tab:scene}). The intervals resample 19 noun multisets. Of 253 photographs, 94 occur in multiple multisets. A second analysis reweights the photographs and holds the queries fixed, giving an interval of [0.287, 0.426] for the AUC difference. Binding removes support from 37 of 112 supported foils and six of 269 supported positives.
+
+Query composition changes this conclusion. Of the original 24 COCO chains, 17 had both positives and foils on VOC. On these 17, AUC rose from .572 to .651 (difference .078 [$-.137$, .159]), but nDCG@10 fell from .336 to .265 (difference $-.070$ [$-.142$, .078]). Only seven programs retained the original support of five positives and three foils. The VOC-selected panel shows what the rule can do when the collection contains suitable scenes. The literal transfer test estimates performance for the original requests with measurable positive--foil comparisons.
+
+\subsection{Do the displayed boxes support the result?}
+For each top-ten result we verified the three boxes that maximized the shared score. Confirmation requires matching them to three distinct annotated instances of the named classes, each at intersection over union (IoU) of at least .50, with the matched boxes satisfying both original 5\% order constraints. A positive image can pass the gallery test through a different triple. Of 240 COCO top-ten positions, 113 were annotation-positive and 44 had a confirmed displayed triple. On VOC the corresponding counts were 90 and 59 of 240.
+
+We then examined every other positively scoring assignment among the same 16 retained slots. On COCO, an alternative assignment could confirm 44 of the 69 positive hits whose displayed boxes missed the criterion. On VOC it could confirm 22 of 31. The alternative-assignment check was exploratory on COCO and fixed before inspecting the corresponding VOC results. These counts separate a poor choice among indexed boxes from absence of a compatible retained assignment. They are conditional on the official annotations and IoU threshold.
+
+Motivated by these audits, we trained a logistic selector on 28 geometric and confidence features to choose which assignment to display with an already-ranked image. Training used 813,864 assignments from 3,624 of 5,000 sampled COCO train photographs, with no reported Flickr ID shared with either evaluation split. The selector receives no category names, captions or pixels. Holding all top-ten ranks fixed, it raises confirmed boxes from 44 to 59 of 240 COCO hits (change in witness precision +6.25 percentage points [1.11, 9.43]) and from 59 to 71 of 240 VOC hits (+5.00 points [1.90, 8.26]). Ranking triples by the product of detector confidences confirms 51 and 53, respectively. Both selector evaluations are exploratory because the original audits motivated the method. A selected triple can differ from the one that produced the image score.
+
+\subsection{Controlled composite edits}
+Real foils differ from positives in many ways. To control what changes, we built 300 pairs of photographic composites from 583 source photos: both images of a pair contain the same five foreground cutouts on the same background, and exactly one cutout moves. A pixel audit verifies that every changed pixel lies inside the moved object's old or new mask. Source photos are split into 30 disjoint blocks (6 development, 24 held-out).
+
+A first design contained a shortcut: preferring the more centered layout solved all 120 held-out \emph{between} pairs without reading any labels. We therefore paired each example with a \emph{twin} question whose correct answer is reversed while assets and positions stay fixed (Fig.~\ref{fig:twin}). In the revised design, centroid-based shortcut scorers score exactly 50\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth,height=2.9in,keepaspectratio]{balanced-twin.png}
+\caption{One held-out twin. Only the outlined cup moves. The top question (cup between teddy bears) and the bottom question (cup between trucks) have opposite correct columns. Foregrounds are identical across rows and the backgrounds differ. Photo attribution and adaptations are listed at the end of the paper.}
+\label{fig:twin}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{240 held-out composite pairs. A strict win requires a higher score for the matching image; ``Twins'' counts the 120 opposing-question twins with both questions right.}
+\label{tab:composite}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Input / rule & Wins & Ties & Losses & Twins \\
+\midrule
+Renderer boxes, shared        & 240 & 0   & 0   & 120 \\
+Renderer boxes, independent   & 120 & 120 & 0   & 60  \\
+Faster R-CNN, shared          & 16  & 223 & 1   & 1   \\
+Faster R-CNN, independent     & 14  & 221 & 5   & 1   \\
+OWLv2, shared                 & 64  & 175 & 1   & 14  \\
+OWLv2, independent            & 51  & 173 & 16  & 6   \\
+SigLIP2-B/16, whole image     & 123 & 0   & 117 & 29  \\
+Qwen3-VL-Reranker-2B          & 114 & 0   & 126 & 27  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{results.pdf}
+\caption{Strict wins, ties and losses for the renderer, detectors and dual encoder on the 240 held-out composite pairs. Table~\ref{tab:composite} also reports the multimodal reranker. For the shared-assignment detectors, every tie has zero score on both images.}
+\label{fig:results}
+\end{figure}
+
+Table~\ref{tab:composite} and Fig.~\ref{fig:results} separate scoring from detection. With the renderer's exact boxes, shared assignment solves all 240 pairs, while independent clauses tie on all 120 same-witness pairs, confirming that the rule itself works. With Faster R-CNN the picture changes: the detector found enough instances of the queried categories in both images of only 18 pairs (shared scoring won 14 of those), so most comparisons end in a zero-zero tie. OWLv2 prompted with all 80 COCO names covers 68 pairs, and shared scoring then gains 13 strict wins over independent clauses (+5.42 pp [2.50, 8.33]). SigLIP2 never abstains but is close to chance (51.25\%). The low coverage makes missing evidence a plausible bottleneck for these composites. Incorrect localization and truncation to 16 indexed boxes can also eliminate a witness. The oracle uses the same type of geometric rule that constructed the labels.
+
+\subsection{Using a second model when geometry ties}
+For a complete ranking we order photos first by geometric score, then by a secondary model's score, then by ascending image ID for deterministic gallery ordering. A tie on both model scores earns no strict win on a composite pair. This rule has no fitted weight or decision threshold. A secondary model can decide a geometry tie, but it cannot overturn any strict geometric preference. We fixed the rule after seeing the separate component results on COCO and the composites, and before calculating their combined rankings or observing the transfer results.
+
+On all 240 held-out edits, shared OWLv2 geometry followed by SigLIP2 wins 152 pairs (63.33\%) and resolves both questions for 48/120 twins. Independent OWLv2 edges with the same fallback win 139 pairs (37 twins), and SigLIP2 alone wins 123 (29 twins). The gain of the shared rule over SigLIP2 is 12.08 percentage points [7.08, 17.50] by paired source-block bootstrap. Shared Faster R-CNN with the same fallback wins 129 pairs. Geometry alone resolves 65 of the 240 comparisons with OWLv2. The other 175 are exact ties and require a secondary score for each image. Those counts describe this two-image workload; we did not time an online cascade.
+
+The benefit depends on the task. On the COCO validation gallery, shared Faster R-CNN followed by SigLIP2 retains the same nDCG@10 (.492) and recall@10 (.199) as geometry alone. Its foil AUC falls from .688 to .674. A tie initially earns half credit, so breaking it with an embedding can reduce AUC. On the VOC-selected panel, the same fallback leaves shared nDCG@10 and recall@10 unchanged and shifts foil AUC from .7936 to .7943.
+
+\subsection{Matched comparison with a multimodal reranker}
+Qwen3-VL-Reranker-2B~\cite{li2026qwen3vlreranker} jointly processes a query and one RGB image. We fixed the authors' default retrieval prompt, supplied no detections or category annotations, and ranked images by the float32 projection of the final hidden state on the difference between the \emph{yes} and \emph{no} output weights. This preserves ranking resolution when the bfloat16 sigmoid saturates. On the composite pairs, each image was scored in isolation. Qwen wins 114/240 pairs (47.50\% [40.83, 54.17]) and resolves 27/120 twins. It wins 67 of 120 \emph{between} pairs and 47 of 120 same-witness pairs. With the official native-precision probability there are 111 wins, nine ties and 120 losses. Using Qwen to break ties in the shared OWLv2 scores yields 143/240 strict wins and 48/120 correct twins, versus 152/240 and 48/120 for the SigLIP2 fallback.
+
+For a matched comparison on photographs, we selected eight VOC queries and 87 query--image pairs in advance (84 unique photographs). The pairs include 31 annotation positives, 24 disconnected foils and 32 other photos sharing the named categories. Every method scores the same candidates. Mean foil AUC and nDCG@5 give each query equal weight. This annotation-conditioned panel isolates differences between scorers and provides no estimate of a first-stage retriever's recall. We also remove relation terms from each prompt while preserving all noun categories and multiplicities.
+
+\begin{table}[t]
+\centering
+\caption{Scores on the same 87 VOC query--image pairs across eight fixed queries. Candidates were selected using annotations.}
+\label{tab:matched}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Foil AUC & nDCG@5 \\
+\midrule
+SigLIP2, whole image & .404 & .298 \\
+Faster R-CNN, independent & .323 & .520 \\
+Faster R-CNN, shared & \textbf{.792} & \textbf{.796} \\
+Qwen3-VL-Reranker-2B & .557 & .440 \\
+Qwen3-VL, nouns only & .435 & .351 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Shared geometry ranks positives above disconnected foils more often than the multimodal reranker on six of eight queries, for a mean AUC difference of .234 (Table~\ref{tab:matched}). The official bfloat16 match probabilities for Qwen yield similar mean AUC (.552) and nDCG@5 (.432). Adding relations to the nouns-only prompt raises Qwen's mean foil AUC by .122 and nDCG@5 by .089. An exact group sign-flip reference gives .125 for the AUC change across eight noun multisets. These values describe eight deliberately selected queries with overlapping photographs.
+
+\subsection{Latency and storage}
+Table~\ref{tab:latency} reports warm top-ten search on CPU for eight fixed queries (including repeated categories and one four-variable query), 12 interleaved repetitions each. Both algorithms returned identical IDs, scores and boxes for every request. The 123,287-photo index stores 11.84\,MB of packed regions (96 bytes per photo) plus 1.70\,MB of postings. Through the browser's HTTP API, the two example queries took 5.21\,ms median.
+
+\begin{table}[t]
+\centering
+\caption{Warm CPU top-10 whole-scene search latency (ms).}
+\label{tab:latency}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Upper-bound pruning} & \multicolumn{2}{c}{Exhaustive} \\
+Gallery & Median & p95 & Median & p95 \\
+\midrule
+5,000   & 0.91 & 4.11  & 0.99  & 10.43  \\
+123,287 & \textbf{4.81} & \textbf{32.96} & 15.44 & 285.60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\subsection{Does the interface accept natural descriptions?}
+Flickr30k Entities supplies human-written captions with phrase-to-box links~\cite{plummer2015flickr}. We applied the live parser to the complete text of all 158,915 captions from 31,783 photos after removing entity markup. It accepted zero complete captions. A lexical screen found 548 captions containing the word \emph{between}. A surface pattern for a marked target and two anchors matched 156 captions. Unique triples of boxes were available in 85. In 73 of those 85, the selected target center passed the horizontal 5\% gap test. A separate model-assisted, text-only audit judged the spatial attachment clear in only 17 of the 85 (41 ambiguous, 27 rejected). Fourteen of those 17 also passed the gap test. These are annotation and parser diagnostics, without new human relevance judgments. The official test split contributed two lexical hits and no resolved triples. These counts measure the gap between a restricted query language and naturally occurring descriptions. Search-user demand and retrieval quality on naturally expressed requests remain open.
+
+\section{Discussion}
+\textbf{Answer to the research question.} Yes, within a defined query language. On our COCO panels the global baselines are near chance on direction reversal (AUC 0.50--0.51), and SigLIP2 obtains .475 on the disconnected-foil comparison. A 96-byte region representation improves directional AUC to .873 on 5,000 photos. Shared-instance scoring reaches .688 on the validation chain panel and takes 4.81 ms median on the larger timing gallery. On VOC, selecting supported and diverse queries gives a larger AUC gain than transporting the original COCO queries. Under literal transport, AUC and early precision can move in opposite directions. Caption reranking raises first-place hits within the dense shortlist, subject to first-stage recall and known COCO training exposure.
+
+\textbf{Complementary strengths.} Dense models answer open-vocabulary questions and never abstain; detection indexes give exact scores over stored geometry but only for categories the detector knows and finds. The What'sUp and composite results show that neither dominates: dense spatial moments win strict reversals, detection indexes win gallery Recall@1, and simple rank fusion lands between them.
+
+\textbf{Limitations.} (1)~Real-photo chain judgments derive from annotated boxes and projected centers. Omitted or duplicated instances can change relevance. The COCO panel concentrates on furniture. VOC adds categories but many of its selected queries have few disconnected foils. (2)~The detection vocabulary is closed (80 COCO categories). The scene parser rejects \emph{a man between two women}. A user can request \emph{a person between two people}, which expresses a broader constraint. (3)~Geometry covers only image-plane directions, not depth, occlusion or actions. (4)~Composites differ in appearance from natural scenes. (5)~Latency was measured for warm single queries on one machine; concurrent throughput was not tested. (6)~Most sampled COCO photos appear in the published BLIP training manifest.
+
+\textbf{Future work.} The most direct next step is to hold queries, judgments and index budget fixed while varying detector recall, to measure when consistent binding turns into more answered queries. Other directions are open-vocabulary detectors in the live index, attribute and count predicates, and evaluation on TREC AToMiC-style large-scale image suggestion.
+
+%=====================================================================
+\section{Conclusion}
+We studied compositional text-to-image retrieval from the viewpoint of a search engine that must rank a full gallery. Two-stage dense retrieval with BLIP reranking substantially improves first-place accuracy on COCO and BiVLC but cannot recover what the first stage misses. A compact region index with explicit spatial scoring outperforms strong global encoders on left/right reversal and can be served in microseconds with precomputed postings. Requiring a consistent assignment improves foil discrimination on COCO and on a separately selected VOC panel. The nDCG point estimate declines when the original COCO queries are transported to VOC. Correct retrieval also leaves substantial room for improvement in the boxes displayed with a hit. On both collections, the exploratory logistic selector improves agreement between displayed boxes and annotated instances using the same detections and image ranks. The companion project contains the protocols, per-query results and reproduction commands.
+
+\section*{Image credits}
+The photos adapted for Fig.~\ref{fig:twin} were cropped, segmented, resized and composited under \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}. Original photographs:
+\href{https://www.flickr.com/photos/mdgovpics/6220306659/}{\emph{djb\_5964}} by MDGovpics,
+\href{https://www.flickr.com/photos/calliope/2113224886/}{\emph{for Nancy D}} by Muffet,
+\href{https://www.flickr.com/photos/mikecogh/2926009969/}{\emph{T for Ted}} by mikecogh,
+\href{https://www.flickr.com/photos/stupid_systemus/8698627837/}{\emph{Food Trucks at Work}} by stupid\_systemus,
+\href{https://www.flickr.com/photos/ell-r-brown/9211776644/}{\emph{South West Trains -- Lymington Harbour -- Class 450}} by ell brown,
+\href{https://www.flickr.com/photos/29548659@N05/9683286086/}{\emph{hawaii}} by konstantinmaximov, and
+\href{https://www.flickr.com/photos/nirak/2569402304/}{\emph{All my stuff}} by karindalziel.
+
+\section*{Acknowledgment}
+We thank the instructor and teaching assistants of IT550 Information Retrieval at DA-IICT, and the institute HPC facility for GPU time.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
