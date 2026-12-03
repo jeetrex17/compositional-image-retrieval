@@ -1,0 +1,13 @@
+\section{Which pixel regions influence the retrieval score?}
+High overlap with an annotated box says where the system points. To measure the sensitivity of a whole-image retrieval score, we intervene on the image supplied to the encoder. On the disjoint paired panel, let $I_{-A}$ denote the image after occluding the annotated rectangle of object A. Produce $I_{-B}$ by the same rule for object B. Score each edited image against both human expressions. For a normalized dual encoder with text vector $t_q$ and image vector $v_I$, the interaction is
+\[
+ D_{\rm hide}=(t_A-t_B)^\top(v_{I_{-B}}-v_{I_{-A}}).
+\]
+A positive value means the difference between edits moves scores in the expected relative direction. A stricter endpoint requires hiding A to hurt A's expression more than hiding B, and vice versa for B's expression. A strong effect for only one request can make the interaction positive. Mask placement and size are identical across the two language conditions. Rectangles can also cover background or another object. Repeating with blur tests sensitivity to the edit.
+
+\input{human-mask-results}
+
+\begin{figure}[h!]\centering
+\includegraphics[width=.91\linewidth]{human-grounding.pdf}
+\caption{Each point is one photograph with two expressions. Both axes measure the score with the other target hidden minus the score with the named target hidden. Points above the dotted diagonal have a positive joint interaction. Only points in the upper-right quadrant respond in the expected direction for both expressions. Gray-rectangle intervention, 128 photos per panel.}
+\end{figure}

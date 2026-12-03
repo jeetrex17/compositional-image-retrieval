@@ -1,0 +1,5 @@
+{
+  "status": "Exploratory question specified after learning the TinyCLIP aggregate crop result but before computing or observing any complete occlusion outcome.",
+  "question": "In the same photos, how often do both whole-image occlusion preferences have the expected signs when both prompts are grounded by a model's highest-scoring proposal crops, versus when at least one crop misses its target?",
+  "comparison": "For each encoder and each mask type, cross-tabulate both crop localizations correct by both directional occlusion signs correct in all 128 photos. Report the rates and their difference. Repeat among photos where a candidate crop matches each gold target. Sparse strata and dependence on image difficulty limit interpretation; this comparison is descriptive."
+}

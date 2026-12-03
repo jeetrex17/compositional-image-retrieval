@@ -1,0 +1,8 @@
+{
+  "status": "Specified before scoring the held-out expressions.",
+  "models": ["pinned SigLIP2-B/16-224", "pinned TinyCLIP-ViT-8M-16-Text-3M-YFCC15M"],
+  "input": "Use the same original RGB JPEG for both frozen models; one author-supplied expression per gallery image. Use its original wording, without category hints, boxes, prefixes or other annotations. SigLIP2 lowercases per the existing retrieval implementation.",
+  "gallery": "In ascending image ID and original detector slot order, include the full image once and every retained Faster R-CNN proposal with nonzero confidence and category. Use the six-byte expanded index records. Decode xyxy by division by 255. Crop to floor(left/top) and ceil(right/bottom) in original pixels without padding, preserving RGB values by lossless PNG encoding. The detector's confidence does not weight the primary cosine scores.",
+  "scoring": "Compute all query-to-whole-image and query-to-crop cosine similarities. Use max crop similarity for region-based retrieval. Keep negative scores. Empty-image crop scores are negative infinity; full-image scores remain available. Ties prefer smaller image ID and then smaller detector slot ID.",
+  "inference": "Frozen official local weights, Apple MPS. SigLIP2 FP16 and TinyCLIP FP32; L2 normalization and cosine scoring use float32 outputs. Batch size 8 for both models. No scoring or fitting on the findings of the test."
+}

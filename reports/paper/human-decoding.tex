@@ -1,0 +1,25 @@
+\section{Why subtracting the rival score can select the wrong object}
+Consider assigning region $i$ to expression $q_A$ and a different region $j$ to $q_B$. Let $a_i=s(q_A,i)$ and $b_i=s(q_B,i)$. The paired-sum rule scores this assignment by $S_{ij}=a_i+b_j$. Subtracting the rival expression's score on each chosen region gives
+\[
+ C_{ij}=(a_i-b_i)+(b_j-a_j)
+       =2S_{ij}-\underbrace{(a_i+b_i+a_j+b_j)}_{\text{total score of both expressions on both regions}}.
+\]
+For two fixed regions, the underbraced term stays constant when $i$ and $j$ swap. In fact, $C_{ij}-C_{ji}=2(S_{ij}-S_{ji})$, so the two rules order both assignments identically, including ties. With more candidate regions, the subtracted term changes when either region changes.
+
+\begin{table}[h!]\centering\small
+\caption{A worked example with four regions. Regions $A$ and $B$ are the intended targets. The other two regions score poorly in absolute terms but separate the two expressions more strongly.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+& Region $A$ & Region $B$ & Region $C$ & Region $D$\\\midrule
+Expression $q_A$ & .90 & .80 & .20 & $-.30$\\
+Expression $q_B$ & .80 & .90 & $-.30$ & .20\\\midrule
+& \multicolumn{2}{c}{Pair $(A,B)$} & \multicolumn{2}{c}{Pair $(C,D)$}\\
+Paired sum & \multicolumn{2}{c}{$.90+.90=\mathbf{1.80}$} & \multicolumn{2}{c}{$.20+.20=.40$}\\
+Contrast & \multicolumn{2}{c}{$.10+.10=.20$} & \multicolumn{2}{c}{$.50+.50=\mathbf{1.00}$}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{What did the decoder select?} On OWLv2 patch proposals the paired sum raised the number of photos with two correct boxes from 11 to 18. At the same time, the count of correct individual expressions fell from 83/256 to 81/256. Contrast recovered zero complete pairs. In a post hoc check, its selected patch had median rank 780 among 3,600 patches under its own expression's score. Only 45 of its 256 choices were in that expression's top ten, compared with all 256 choices for each raw-score rule. All 128 photos contained a pair of patches that met the gold overlap and mutual distinctness requirements.
+
+The rendering also mattered. Replacing a crop with a red ellipse around the candidate on the full image reduced independent both-correct counts from 44 to 14 for SigLIP2 and from 28 to one for TinyCLIP. These counts apply to the tested ellipse rendering.
+
+\input{human-qwen-results}

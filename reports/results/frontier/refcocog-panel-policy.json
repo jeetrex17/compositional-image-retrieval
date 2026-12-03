@@ -1,0 +1,7 @@
+{
+  "dataset": "RefCOCOg UMD official test referring expressions, human-written descriptions and human-marked COCO target boxes. This extends evaluation to human language but uses the same COCO visual domain and photos may have been used to train pretrained models. Expressions were elicited to refer to an object within one photo, not as open-gallery queries.",
+  "image_selection": "Restrict the official test to COCO train2017 IDs with a known Flickr source and an eligible positive-area target. Exclude every source in COCO val2017, PASCAL VOC 2007 detection test and the 5000-image witness-selector training sample. Choose the smallest 128 SHA256 ASCII digests of refcocog-frontier-1:image:<decimal image id>, deduplicating source photos in that order. No use of detector outputs, words, target category, difficulty or ranks for selection.",
+  "expression_selection": "Within each selected image choose the smallest SHA256 ASCII digest of refcocog-frontier-1:sentence:<decimal sentence id> among nonempty original test expressions with a noncrowd positive-area annotated instance. Preserve original wording. Sort frozen rows by numeric image ID. Use original COCO pixels.",
+  "relevance": "Single annotated source photograph per expression. Unjudged photos may also be relevant; report source retrieval as such. A one-box explanation uses IoU at least 0.50 against the annotated target.",
+  "timing": "Written before selecting panel IDs or examining model results. Local protocol, not an externally timestamped preregistration."
+}

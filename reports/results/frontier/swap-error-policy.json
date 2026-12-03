@@ -1,0 +1,4 @@
+{
+ "scope": "Post hoc diagnosis motivated by the distinct-to-contrastive decline in both tight-crop models. Compare all four fixed encoder/view arms without changing decoding. Upper bound from retained proposals is separate.",
+ "measure": "For each image and each method split predictions into (i) both correct in the requested order, (ii) they cover the two annotation targets only with opposite assignment, (iii) they fail to cover both targets in either order (includes repeated/absent boxes). Favor correct if both orderings pass. The counts add to all 128 photos. This separates wrong referent assignment from choosing proposals which cannot jointly cover the two human targets."
+}

@@ -1,0 +1,12 @@
+\begin{table}[h!]\centering\small
+\caption{Human references on the same 128-photo gallery. First retrieve with the whole frame, then change only the returned box. Entries are counts out of 128. The oracle selects a compatible retained box whenever one exists.}\label{tab:human-rank}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+ & Source in top five & Confidence box & Text-selected box & Proposal oracle\\\midrule
+TinyCLIP & 92 & 37 & 50 & 89\\
+SigLIP2 & 105 & 43 & 71 & 101\\\bottomrule
+\end{tabular*}
+\end{table}
+
+With SigLIP2, 34 of the 105 top-five source hits lack a confirmed text-selected box. In 30 of these, another retained box could confirm the target. Replacing detector confidence with text--crop similarity corrects 39 decisions and loses 11, gaining 21.88 percentage points of joint recall (image bootstrap interval 10.94--32.03). For TinyCLIP the gain is 10.16 points (1.54--18.75). Of the 111 expressions with a same-category counterpart on a different photo, replacing the correct expression with another expression of the same category reduces SigLIP2 source-box hits from 76 to 27. The corresponding TinyCLIP counts are 64 and 35. Other photos' descriptions can still be visually plausible.
+
+Prompt-conditioned OWLv2 retrieves 103 source photos in the top five but localizes the target in only 31 of those results. Thirteen expressions exceed its 16-token limit. At the same SigLIP2 ranks, substituting OWLv2 boxes gives 36 joint hits versus 71 with text-selected crops. This comparison holds the returned images fixed. Models can have similar image recall and very different grounding behavior.

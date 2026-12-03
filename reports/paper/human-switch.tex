@@ -1,0 +1,24 @@
+\section{Change the words while keeping the photograph fixed}
+Can a model identify which of two objects each description refers to in the same photograph? We sampled 128 further RefCOCOg photos from the same split, disjoint from the first panel. Each comes with two human-written expressions that refer to different instances of one category. In 49 photos, both targets are people. Selection used only identifiers and annotations.
+
+\textbf{Two ways to choose.} Suppose expression $q_A$ refers to region $A$ and $q_B$ to region $B$. Write $s(q,r)$ for the score of expression $q$ on region $r$. Independent search returns the higher-scoring region for each expression. A paired search is told that the two targets differ. If the two annotated regions are supplied, it need only decide how to pair them with the expressions.
+
+\begin{figure}[h!]\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Region $A$ & Region $B$\\\midrule
+Expression $q_A$ & \textbf{.90} & .70\\
+Expression $q_B$ & \textbf{.80} & .70\\\bottomrule
+\end{tabular}
+\hspace{1em}
+\begin{tabular}{@{}ll@{}}\toprule
+Possible pairing & Total score\\\midrule
+$q_A\!\to\! A,\ q_B\!\to\! B$ & $.90+.70=\mathbf{1.60}$\\
+$q_A\!\to\! B,\ q_B\!\to\! A$ & $.70+.80=1.50$\\\bottomrule
+\end{tabular}
+\caption{Illustrative scores for two regions in one photo. Both expressions favor $A$ individually (bold, left). With one target per expression, the larger total assigns $q_B$ to $B$ by elimination.}
+\label{fig:switch-assignment}
+\end{figure}
+
+Write $\Delta_A=s(q_A,A)-s(q_A,B)$ and $\Delta_B=s(q_B,B)-s(q_B,A)$ for the two preferences. Independent choices both succeed when $\Delta_A>0$ and $\Delta_B>0$. Paired assignment succeeds when $\Delta_A+\Delta_B>0$, so one strong preference can outweigh one weak error (Figure~\ref{fig:switch-assignment}). Swapping the candidate identities reverses the sign of the sum. The archive records ties separately.
+
+\input{human-switch-results}

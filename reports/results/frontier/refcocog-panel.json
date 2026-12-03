@@ -1,0 +1,1041 @@
+{
+  "dataset": "RefCOCOg UMD test",
+  "source": "https://huggingface.co/datasets/jxu124/refcocog/resolve/55319436ad54b9480cefda6b9d64397de92456dd/data/test-00000-of-00001-2316f36b19cd7f72.parquet",
+  "source_sha256": "215148d42089524ac6225f6ce3aa1d18dca16c3e2abb845ca6e070675bc90c5e",
+  "source_references": 5023,
+  "source_images": 2600,
+  "source_expressions": 9602,
+  "eligible_images": 2483,
+  "eligible_expressions": 9200,
+  "known_selector_train_images": 5000,
+  "panel_size": 128,
+  "prior_gallery_exposure": "These COCO train images may have been ranked as candidates in the previous 123,287-image gallery and used to pretrain models; only selector fit-source overlap and COCO val/VOC sources were screened.",
+  "manifest_sha256": "e3c673bea1bcbaa25d61096fd3a5321fc82363d2d0d0a2cbd05e145cabebc593",
+  "policy_sha256": "7d369a59549fa45c2cd9aecd4fe81171c79f8080ffd7aece5513787af027901a",
+  "rows": [
+    {
+      "image_id": 11324,
+      "source_id": 10159910454,
+      "ref_id": 3553,
+      "sent_id": 81209,
+      "ann_id": 597611,
+      "category_id": 25
+    },
+    {
+      "image_id": 16166,
+      "source_id": 9580897769,
+      "ref_id": 1550,
+      "sent_id": 34142,
+      "ann_id": 1710223,
+      "category_id": 1
+    },
+    {
+      "image_id": 16735,
+      "source_id": 2304575559,
+      "ref_id": 2616,
+      "sent_id": 59503,
+      "ann_id": 595979,
+      "category_id": 25
+    },
+    {
+      "image_id": 21268,
+      "source_id": 3137486106,
+      "ref_id": 2249,
+      "sent_id": 51282,
+      "ann_id": 1618185,
+      "category_id": 67
+    },
+    {
+      "image_id": 27826,
+      "source_id": 235414298,
+      "ref_id": 4728,
+      "sent_id": 40028,
+      "ann_id": 427956,
+      "category_id": 1
+    },
+    {
+      "image_id": 31411,
+      "source_id": 7612964312,
+      "ref_id": 1401,
+      "sent_id": 31074,
+      "ann_id": 595642,
+      "category_id": 25
+    },
+    {
+      "image_id": 32289,
+      "source_id": 7976878530,
+      "ref_id": 877,
+      "sent_id": 19776,
+      "ann_id": 576415,
+      "category_id": 15
+    },
+    {
+      "image_id": 44298,
+      "source_id": 331264411,
+      "ref_id": 1250,
+      "sent_id": 27880,
+      "ann_id": 533828,
+      "category_id": 1
+    },
+    {
+      "image_id": 50736,
+      "source_id": 8245432419,
+      "ref_id": 3420,
+      "sent_id": 77904,
+      "ann_id": 589319,
+      "category_id": 24
+    },
+    {
+      "image_id": 51706,
+      "source_id": 8074596314,
+      "ref_id": 3508,
+      "sent_id": 80112,
+      "ann_id": 522792,
+      "category_id": 1
+    },
+    {
+      "image_id": 53928,
+      "source_id": 4999080151,
+      "ref_id": 3256,
+      "sent_id": 74236,
+      "ann_id": 1186405,
+      "category_id": 33
+    },
+    {
+      "image_id": 62690,
+      "source_id": 99851719,
+      "ref_id": 2377,
+      "sent_id": 54418,
+      "ann_id": 475758,
+      "category_id": 1
+    },
+    {
+      "image_id": 72565,
+      "source_id": 6809858015,
+      "ref_id": 1876,
+      "sent_id": 42906,
+      "ann_id": 151763,
+      "category_id": 4
+    },
+    {
+      "image_id": 75982,
+      "source_id": 5444971148,
+      "ref_id": 2612,
+      "sent_id": 59457,
+      "ann_id": 527174,
+      "category_id": 1
+    },
+    {
+      "image_id": 83815,
+      "source_id": 8621550671,
+      "ref_id": 3094,
+      "sent_id": 70806,
+      "ann_id": 170460,
+      "category_id": 7
+    },
+    {
+      "image_id": 83866,
+      "source_id": 3761601655,
+      "ref_id": 3503,
+      "sent_id": 79886,
+      "ann_id": 511638,
+      "category_id": 1
+    },
+    {
+      "image_id": 84803,
+      "source_id": 4279640702,
+      "ref_id": 847,
+      "sent_id": 19152,
+      "ann_id": 199565,
+      "category_id": 1
+    },
+    {
+      "image_id": 105374,
+      "source_id": 8450213028,
+      "ref_id": 2428,
+      "sent_id": 55470,
+      "ann_id": 350643,
+      "category_id": 3
+    },
+    {
+      "image_id": 110841,
+      "source_id": 5876347353,
+      "ref_id": 3863,
+      "sent_id": 88150,
+      "ann_id": 1269241,
+      "category_id": 1
+    },
+    {
+      "image_id": 113721,
+      "source_id": 190867331,
+      "ref_id": 4712,
+      "sent_id": 36201,
+      "ann_id": 482043,
+      "category_id": 1
+    },
+    {
+      "image_id": 115519,
+      "source_id": 9866903644,
+      "ref_id": 2280,
+      "sent_id": 52018,
+      "ann_id": 447191,
+      "category_id": 1
+    },
+    {
+      "image_id": 118827,
+      "source_id": 6337874206,
+      "ref_id": 674,
+      "sent_id": 15312,
+      "ann_id": 562682,
+      "category_id": 1
+    },
+    {
+      "image_id": 121994,
+      "source_id": 5438309561,
+      "ref_id": 3944,
+      "sent_id": 90366,
+      "ann_id": 1078169,
+      "category_id": 60
+    },
+    {
+      "image_id": 122099,
+      "source_id": 5565531936,
+      "ref_id": 3252,
+      "sent_id": 74199,
+      "ann_id": 314053,
+      "category_id": 64
+    },
+    {
+      "image_id": 122688,
+      "source_id": 2911640772,
+      "ref_id": 1742,
+      "sent_id": 39360,
+      "ann_id": 1140400,
+      "category_id": 84
+    },
+    {
+      "image_id": 124178,
+      "source_id": 6073819312,
+      "ref_id": 4232,
+      "sent_id": 97425,
+      "ann_id": 2076285,
+      "category_id": 31
+    },
+    {
+      "image_id": 126910,
+      "source_id": 8556432374,
+      "ref_id": 1781,
+      "sent_id": 40570,
+      "ann_id": 1958699,
+      "category_id": 67
+    },
+    {
+      "image_id": 132793,
+      "source_id": 225174463,
+      "ref_id": 1152,
+      "sent_id": 25645,
+      "ann_id": 1994483,
+      "category_id": 86
+    },
+    {
+      "image_id": 137715,
+      "source_id": 8097377641,
+      "ref_id": 1529,
+      "sent_id": 33878,
+      "ann_id": 491012,
+      "category_id": 1
+    },
+    {
+      "image_id": 140053,
+      "source_id": 5052380608,
+      "ref_id": 3106,
+      "sent_id": 71107,
+      "ann_id": 584473,
+      "category_id": 22
+    },
+    {
+      "image_id": 144272,
+      "source_id": 2208039896,
+      "ref_id": 90,
+      "sent_id": 2208,
+      "ann_id": 453249,
+      "category_id": 1
+    },
+    {
+      "image_id": 144906,
+      "source_id": 3412789596,
+      "ref_id": 3310,
+      "sent_id": 75377,
+      "ann_id": 2063959,
+      "category_id": 15
+    },
+    {
+      "image_id": 147930,
+      "source_id": 5528744669,
+      "ref_id": 2281,
+      "sent_id": 52067,
+      "ann_id": 185622,
+      "category_id": 1
+    },
+    {
+      "image_id": 152501,
+      "source_id": 2546598455,
+      "ref_id": 2241,
+      "sent_id": 50898,
+      "ann_id": 204136,
+      "category_id": 1
+    },
+    {
+      "image_id": 170439,
+      "source_id": 5361976108,
+      "ref_id": 2570,
+      "sent_id": 58435,
+      "ann_id": 1230428,
+      "category_id": 1
+    },
+    {
+      "image_id": 170636,
+      "source_id": 7350187744,
+      "ref_id": 3446,
+      "sent_id": 78499,
+      "ann_id": 149106,
+      "category_id": 4
+    },
+    {
+      "image_id": 173056,
+      "source_id": 6855479396,
+      "ref_id": 4588,
+      "sent_id": 10711,
+      "ann_id": 64564,
+      "category_id": 20
+    },
+    {
+      "image_id": 174896,
+      "source_id": 9165761570,
+      "ref_id": 1797,
+      "sent_id": 40982,
+      "ann_id": 1586864,
+      "category_id": 62
+    },
+    {
+      "image_id": 179011,
+      "source_id": 3874562370,
+      "ref_id": 1270,
+      "sent_id": 28144,
+      "ann_id": 1075376,
+      "category_id": 59
+    },
+    {
+      "image_id": 180578,
+      "source_id": 3830812075,
+      "ref_id": 2293,
+      "sent_id": 52445,
+      "ann_id": 1933052,
+      "category_id": 62
+    },
+    {
+      "image_id": 194050,
+      "source_id": 8409337626,
+      "ref_id": 1206,
+      "sent_id": 26801,
+      "ann_id": 619040,
+      "category_id": 36
+    },
+    {
+      "image_id": 203559,
+      "source_id": 7666361330,
+      "ref_id": 3292,
+      "sent_id": 75013,
+      "ann_id": 480961,
+      "category_id": 1
+    },
+    {
+      "image_id": 204735,
+      "source_id": 208779153,
+      "ref_id": 3879,
+      "sent_id": 88498,
+      "ann_id": 1837863,
+      "category_id": 31
+    },
+    {
+      "image_id": 223415,
+      "source_id": 2645968780,
+      "ref_id": 3765,
+      "sent_id": 85919,
+      "ann_id": 440187,
+      "category_id": 1
+    },
+    {
+      "image_id": 225124,
+      "source_id": 3892025316,
+      "ref_id": 1757,
+      "sent_id": 39807,
+      "ann_id": 457493,
+      "category_id": 1
+    },
+    {
+      "image_id": 232186,
+      "source_id": 6327347976,
+      "ref_id": 4960,
+      "sent_id": 91573,
+      "ann_id": 1058748,
+      "category_id": 56
+    },
+    {
+      "image_id": 232770,
+      "source_id": 9363110300,
+      "ref_id": 4127,
+      "sent_id": 94691,
+      "ann_id": 516780,
+      "category_id": 1
+    },
+    {
+      "image_id": 237515,
+      "source_id": 5934019966,
+      "ref_id": 4159,
+      "sent_id": 95486,
+      "ann_id": 1937131,
+      "category_id": 62
+    },
+    {
+      "image_id": 242145,
+      "source_id": 5373822735,
+      "ref_id": 4617,
+      "sent_id": 17319,
+      "ann_id": 1184174,
+      "category_id": 33
+    },
+    {
+      "image_id": 247114,
+      "source_id": 4297739444,
+      "ref_id": 2671,
+      "sent_id": 60840,
+      "ann_id": 468070,
+      "category_id": 1
+    },
+    {
+      "image_id": 252283,
+      "source_id": 6889601131,
+      "ref_id": 3253,
+      "sent_id": 74211,
+      "ann_id": 148567,
+      "category_id": 4
+    },
+    {
+      "image_id": 253513,
+      "source_id": 4239156492,
+      "ref_id": 1485,
+      "sent_id": 32752,
+      "ann_id": 29238,
+      "category_id": 72
+    },
+    {
+      "image_id": 255203,
+      "source_id": 8552093874,
+      "ref_id": 2965,
+      "sent_id": 67948,
+      "ann_id": 510900,
+      "category_id": 1
+    },
+    {
+      "image_id": 255576,
+      "source_id": 9561312380,
+      "ref_id": 1838,
+      "sent_id": 41879,
+      "ann_id": 171297,
+      "category_id": 7
+    },
+    {
+      "image_id": 256930,
+      "source_id": 260209932,
+      "ref_id": 2806,
+      "sent_id": 63934,
+      "ann_id": 1156622,
+      "category_id": 86
+    },
+    {
+      "image_id": 257255,
+      "source_id": 4165010475,
+      "ref_id": 2990,
+      "sent_id": 68586,
+      "ann_id": 598480,
+      "category_id": 25
+    },
+    {
+      "image_id": 266515,
+      "source_id": 4825492798,
+      "ref_id": 4991,
+      "sent_id": 97385,
+      "ann_id": 511517,
+      "category_id": 1
+    },
+    {
+      "image_id": 267463,
+      "source_id": 4228602179,
+      "ref_id": 3294,
+      "sent_id": 75066,
+      "ann_id": 131779,
+      "category_id": 3
+    },
+    {
+      "image_id": 269199,
+      "source_id": 6934343651,
+      "ref_id": 4625,
+      "sent_id": 18628,
+      "ann_id": 580703,
+      "category_id": 22
+    },
+    {
+      "image_id": 272670,
+      "source_id": 10299143083,
+      "ref_id": 194,
+      "sent_id": 4546,
+      "ann_id": 2099707,
+      "category_id": 47
+    },
+    {
+      "image_id": 282835,
+      "source_id": 4998684305,
+      "ref_id": 313,
+      "sent_id": 7171,
+      "ann_id": 443911,
+      "category_id": 1
+    },
+    {
+      "image_id": 284934,
+      "source_id": 7637484182,
+      "ref_id": 2551,
+      "sent_id": 58111,
+      "ann_id": 555475,
+      "category_id": 1
+    },
+    {
+      "image_id": 286174,
+      "source_id": 6062764967,
+      "ref_id": 1110,
+      "sent_id": 24798,
+      "ann_id": 121151,
+      "category_id": 67
+    },
+    {
+      "image_id": 293974,
+      "source_id": 6464122051,
+      "ref_id": 4380,
+      "sent_id": 101269,
+      "ann_id": 585443,
+      "category_id": 22
+    },
+    {
+      "image_id": 296385,
+      "source_id": 3439087390,
+      "ref_id": 3448,
+      "sent_id": 78552,
+      "ann_id": 289467,
+      "category_id": 62
+    },
+    {
+      "image_id": 296474,
+      "source_id": 9493808224,
+      "ref_id": 1496,
+      "sent_id": 33096,
+      "ann_id": 174853,
+      "category_id": 7
+    },
+    {
+      "image_id": 298306,
+      "source_id": 2737655359,
+      "ref_id": 4767,
+      "sent_id": 49401,
+      "ann_id": 550117,
+      "category_id": 1
+    },
+    {
+      "image_id": 300279,
+      "source_id": 491907048,
+      "ref_id": 4464,
+      "sent_id": 102998,
+      "ann_id": 140368,
+      "category_id": 3
+    },
+    {
+      "image_id": 305106,
+      "source_id": 6875004692,
+      "ref_id": 3805,
+      "sent_id": 86854,
+      "ann_id": 285407,
+      "category_id": 28
+    },
+    {
+      "image_id": 309400,
+      "source_id": 190962556,
+      "ref_id": 2748,
+      "sent_id": 62368,
+      "ann_id": 2133929,
+      "category_id": 72
+    },
+    {
+      "image_id": 321737,
+      "source_id": 5102002014,
+      "ref_id": 1096,
+      "sent_id": 24402,
+      "ann_id": 2175295,
+      "category_id": 24
+    },
+    {
+      "image_id": 322630,
+      "source_id": 4654912592,
+      "ref_id": 2627,
+      "sent_id": 59830,
+      "ann_id": 582640,
+      "category_id": 22
+    },
+    {
+      "image_id": 327421,
+      "source_id": 3661877600,
+      "ref_id": 2812,
+      "sent_id": 63995,
+      "ann_id": 452505,
+      "category_id": 1
+    },
+    {
+      "image_id": 328917,
+      "source_id": 6145719699,
+      "ref_id": 4138,
+      "sent_id": 94987,
+      "ann_id": 234301,
+      "category_id": 1
+    },
+    {
+      "image_id": 338218,
+      "source_id": 7431900412,
+      "ref_id": 1371,
+      "sent_id": 30365,
+      "ann_id": 571488,
+      "category_id": 15
+    },
+    {
+      "image_id": 340958,
+      "source_id": 3067660884,
+      "ref_id": 252,
+      "sent_id": 5840,
+      "ann_id": 1913094,
+      "category_id": 55
+    },
+    {
+      "image_id": 342532,
+      "source_id": 8552580532,
+      "ref_id": 4695,
+      "sent_id": 33173,
+      "ann_id": 496275,
+      "category_id": 1
+    },
+    {
+      "image_id": 345842,
+      "source_id": 78408878,
+      "ref_id": 3526,
+      "sent_id": 80627,
+      "ann_id": 103361,
+      "category_id": 62
+    },
+    {
+      "image_id": 347483,
+      "source_id": 4296121662,
+      "ref_id": 1347,
+      "sent_id": 30002,
+      "ann_id": 26743,
+      "category_id": 64
+    },
+    {
+      "image_id": 358580,
+      "source_id": 2943238481,
+      "ref_id": 4369,
+      "sent_id": 101029,
+      "ann_id": 355979,
+      "category_id": 3
+    },
+    {
+      "image_id": 358744,
+      "source_id": 653042769,
+      "ref_id": 4175,
+      "sent_id": 96016,
+      "ann_id": 596833,
+      "category_id": 25
+    },
+    {
+      "image_id": 358770,
+      "source_id": 8008248542,
+      "ref_id": 2501,
+      "sent_id": 56966,
+      "ann_id": 383731,
+      "category_id": 62
+    },
+    {
+      "image_id": 364683,
+      "source_id": 5877851882,
+      "ref_id": 37,
+      "sent_id": 863,
+      "ann_id": 581477,
+      "category_id": 22
+    },
+    {
+      "image_id": 368409,
+      "source_id": 1010196492,
+      "ref_id": 2088,
+      "sent_id": 47527,
+      "ann_id": 163820,
+      "category_id": 6
+    },
+    {
+      "image_id": 370831,
+      "source_id": 3844081671,
+      "ref_id": 187,
+      "sent_id": 4347,
+      "ann_id": 99094,
+      "category_id": 63
+    },
+    {
+      "image_id": 373731,
+      "source_id": 6560272057,
+      "ref_id": 1013,
+      "sent_id": 22611,
+      "ann_id": 1197199,
+      "category_id": 8
+    },
+    {
+      "image_id": 375054,
+      "source_id": 4310702898,
+      "ref_id": 2681,
+      "sent_id": 60981,
+      "ann_id": 1132919,
+      "category_id": 81
+    },
+    {
+      "image_id": 377709,
+      "source_id": 8397047817,
+      "ref_id": 3459,
+      "sent_id": 78763,
+      "ann_id": 163002,
+      "category_id": 6
+    },
+    {
+      "image_id": 391063,
+      "source_id": 2588980595,
+      "ref_id": 2422,
+      "sent_id": 55330,
+      "ann_id": 311978,
+      "category_id": 54
+    },
+    {
+      "image_id": 391237,
+      "source_id": 2359899856,
+      "ref_id": 829,
+      "sent_id": 18711,
+      "ann_id": 464564,
+      "category_id": 1
+    },
+    {
+      "image_id": 394527,
+      "source_id": 3259175972,
+      "ref_id": 2547,
+      "sent_id": 58082,
+      "ann_id": 164961,
+      "category_id": 6
+    },
+    {
+      "image_id": 405324,
+      "source_id": 2154535964,
+      "ref_id": 4491,
+      "sent_id": 103443,
+      "ann_id": 2182874,
+      "category_id": 46
+    },
+    {
+      "image_id": 408163,
+      "source_id": 2662716303,
+      "ref_id": 766,
+      "sent_id": 17529,
+      "ann_id": 2150959,
+      "category_id": 1
+    },
+    {
+      "image_id": 412868,
+      "source_id": 2353055331,
+      "ref_id": 3444,
+      "sent_id": 78455,
+      "ann_id": 594543,
+      "category_id": 25
+    },
+    {
+      "image_id": 419645,
+      "source_id": 8243101693,
+      "ref_id": 1,
+      "sent_id": 10,
+      "ann_id": 398406,
+      "category_id": 8
+    },
+    {
+      "image_id": 424408,
+      "source_id": 8217029669,
+      "ref_id": 2390,
+      "sent_id": 54602,
+      "ann_id": 511322,
+      "category_id": 1
+    },
+    {
+      "image_id": 429594,
+      "source_id": 8777721816,
+      "ref_id": 239,
+      "sent_id": 5544,
+      "ann_id": 53563,
+      "category_id": 19
+    },
+    {
+      "image_id": 430159,
+      "source_id": 2275128707,
+      "ref_id": 1322,
+      "sent_id": 29521,
+      "ann_id": 1094330,
+      "category_id": 70
+    },
+    {
+      "image_id": 430889,
+      "source_id": 5329057870,
+      "ref_id": 3816,
+      "sent_id": 87167,
+      "ann_id": 1101589,
+      "category_id": 73
+    },
+    {
+      "image_id": 432603,
+      "source_id": 5810232928,
+      "ref_id": 2061,
+      "sent_id": 47024,
+      "ann_id": 114790,
+      "category_id": 63
+    },
+    {
+      "image_id": 432673,
+      "source_id": 276139139,
+      "ref_id": 603,
+      "sent_id": 13795,
+      "ann_id": 49113,
+      "category_id": 17
+    },
+    {
+      "image_id": 435272,
+      "source_id": 5732959609,
+      "ref_id": 3501,
+      "sent_id": 79865,
+      "ann_id": 278637,
+      "category_id": 21
+    },
+    {
+      "image_id": 441544,
+      "source_id": 3272457707,
+      "ref_id": 4003,
+      "sent_id": 91609,
+      "ann_id": 208663,
+      "category_id": 1
+    },
+    {
+      "image_id": 446307,
+      "source_id": 10174788825,
+      "ref_id": 607,
+      "sent_id": 13854,
+      "ann_id": 173513,
+      "category_id": 7
+    },
+    {
+      "image_id": 446565,
+      "source_id": 10136463035,
+      "ref_id": 4981,
+      "sent_id": 95780,
+      "ann_id": 39004,
+      "category_id": 16
+    },
+    {
+      "image_id": 447297,
+      "source_id": 5336478222,
+      "ref_id": 106,
+      "sent_id": 2573,
+      "ann_id": 246450,
+      "category_id": 4
+    },
+    {
+      "image_id": 448131,
+      "source_id": 5403162599,
+      "ref_id": 2211,
+      "sent_id": 50123,
+      "ann_id": 466768,
+      "category_id": 1
+    },
+    {
+      "image_id": 464744,
+      "source_id": 4036894026,
+      "ref_id": 3573,
+      "sent_id": 81798,
+      "ann_id": 117066,
+      "category_id": 63
+    },
+    {
+      "image_id": 476269,
+      "source_id": 5261766343,
+      "ref_id": 1301,
+      "sent_id": 28980,
+      "ann_id": 188684,
+      "category_id": 1
+    },
+    {
+      "image_id": 479168,
+      "source_id": 5948912550,
+      "ref_id": 1834,
+      "sent_id": 41743,
+      "ann_id": 485875,
+      "category_id": 1
+    },
+    {
+      "image_id": 482706,
+      "source_id": 208846768,
+      "ref_id": 1191,
+      "sent_id": 26483,
+      "ann_id": 506954,
+      "category_id": 1
+    },
+    {
+      "image_id": 491733,
+      "source_id": 9508852179,
+      "ref_id": 549,
+      "sent_id": 12510,
+      "ann_id": 180297,
+      "category_id": 9
+    },
+    {
+      "image_id": 496374,
+      "source_id": 7349315504,
+      "ref_id": 4593,
+      "sent_id": 12629,
+      "ann_id": 1077491,
+      "category_id": 59
+    },
+    {
+      "image_id": 496457,
+      "source_id": 3129056500,
+      "ref_id": 3723,
+      "sent_id": 84996,
+      "ann_id": 114863,
+      "category_id": 63
+    },
+    {
+      "image_id": 499682,
+      "source_id": 3287401112,
+      "ref_id": 2251,
+      "sent_id": 51343,
+      "ann_id": 487868,
+      "category_id": 1
+    },
+    {
+      "image_id": 506231,
+      "source_id": 4379408221,
+      "ref_id": 2619,
+      "sent_id": 59606,
+      "ann_id": 414533,
+      "category_id": 67
+    },
+    {
+      "image_id": 514391,
+      "source_id": 8634340809,
+      "ref_id": 1321,
+      "sent_id": 29499,
+      "ann_id": 2226957,
+      "category_id": 67
+    },
+    {
+      "image_id": 519228,
+      "source_id": 4939975874,
+      "ref_id": 1063,
+      "sent_id": 23701,
+      "ann_id": 457268,
+      "category_id": 1
+    },
+    {
+      "image_id": 522687,
+      "source_id": 5690119325,
+      "ref_id": 4217,
+      "sent_id": 97141,
+      "ann_id": 177790,
+      "category_id": 9
+    },
+    {
+      "image_id": 525171,
+      "source_id": 1804261162,
+      "ref_id": 3907,
+      "sent_id": 89443,
+      "ann_id": 2166416,
+      "category_id": 1
+    },
+    {
+      "image_id": 528970,
+      "source_id": 7149413329,
+      "ref_id": 1676,
+      "sent_id": 37490,
+      "ann_id": 25620,
+      "category_id": 64
+    },
+    {
+      "image_id": 562330,
+      "source_id": 5545544546,
+      "ref_id": 1524,
+      "sent_id": 33711,
+      "ann_id": 394671,
+      "category_id": 8
+    },
+    {
+      "image_id": 568851,
+      "source_id": 4448168493,
+      "ref_id": 1958,
+      "sent_id": 44594,
+      "ann_id": 1076310,
+      "category_id": 59
+    },
+    {
+      "image_id": 570285,
+      "source_id": 6839373788,
+      "ref_id": 4050,
+      "sent_id": 92835,
+      "ann_id": 451810,
+      "category_id": 1
+    },
+    {
+      "image_id": 572732,
+      "source_id": 3333807993,
+      "ref_id": 2450,
+      "sent_id": 55859,
+      "ann_id": 380306,
+      "category_id": 62
+    },
+    {
+      "image_id": 576376,
+      "source_id": 4500916740,
+      "ref_id": 4486,
+      "sent_id": 103343,
+      "ann_id": 32375,
+      "category_id": 72
+    },
+    {
+      "image_id": 576543,
+      "source_id": 10081475036,
+      "ref_id": 2118,
+      "sent_id": 48034,
+      "ann_id": 173872,
+      "category_id": 7
+    },
+    {
+      "image_id": 577126,
+      "source_id": 2945081097,
+      "ref_id": 1435,
+      "sent_id": 31754,
+      "ann_id": 476070,
+      "category_id": 1
+    }
+  ]
+}

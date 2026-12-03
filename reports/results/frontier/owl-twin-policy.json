@@ -1,0 +1,11 @@
+{
+  "status": "Written before seeing held-out OWLv2 outputs on any paired test images.",
+  "input": "Use exactly swap-panel.json (two human expressions, different targets of same category in a single photo). One OWLv2 forward pass with that RGB photo and both unmodified expressions, no provided target boxes, categories or image IDs. Primary independent inference uses each column of patch logits separately. Both paired alternatives are told that the two expressions refer to distinct objects in the supplied image, an additional inference input.",
+  "methods": [
+    "independent: maximum raw patch logit separately for each expression",
+    "distinct: maximize logit_A(box_i)+logit_B(box_j), i != j, clipped boxes nonempty and mutual prediction IoU < 0.50",
+    "contrastive: identical constraints; maximize [logit_A(box_i)-logit_B(box_i)]+[logit_B(box_j)-logit_A(box_j)]. No fitting, thresholds calibrated from data, confidence mixture or category prompts."
+  ],
+  "ties": "Tie break exact objective values lexicographically by patch indices i then j. Empty constraint set abstains.",
+  "primary": "Count pairs with two distinct predicted boxes both matching their respective labeled targets at IoU>=0.5. Count reused or identical coordinate boxes as strict failure. Secondary: single-expression correctness and crossed-both grounding, plus all rows, patch IDs and coordinates. Paired difference percentile bootstrap resampling entire photos, fixed seed 2026, 2000 replicates. Improvement of contrastive over distinct isolates text competition at fixed assignment constraints. The distinct-vs-independent contrast also changes physical-box overlap constraints. Original unfiltered human pairs retained."
+}

@@ -1,0 +1,13 @@
+\section{Retrieving a photo and the object named in it}
+In RefCOCOg, a writer sees a marked object and describes it \citep{mao2016unambiguous}. At search time the system sees only the description. We test whether it returns the writer's photo and highlights the designated object (Fig.~\ref{fig:retrieval-pipeline}). The evaluation credits the writer's source. Other photos may also fit.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=.95\linewidth]{retrieval-pipeline.pdf}
+\caption{Whole-image retrieval followed by region selection. The illustrated query and ranking are schematic. Source recall checks the photo rank. Joint recall also checks the selected box.}\label{fig:retrieval-pipeline}
+\end{figure}
+
+\textbf{Gallery.} The RefCOCOg UMD test split contains 9,602 expressions on 2,600 photos \citep{nagaraja2016modeling}. Text, photo, object, category and box agree with the MDETR release \citep{kamath2021mdetr}. Screening known Flickr sources against the geometry selector's training sample, COCO validation and VOC test left 2,483 eligible photos. Seeded hashes selected 128 photos and one expression per photo before scoring. COCO-supervised detectors may have seen these train2017 photos.
+
+\textbf{Ranking and grounding.} TinyCLIP and SigLIP2 encode the text and each whole photo as vectors. Their cosine similarity is the dot product of the unit-length vectors. The same calculation compares the text with each of up to 16 detector crops per photo, across all predicted classes. We compare the most similar crop, the highest-confidence detection and an oracle that chooses the best available box. A joint hit requires the source in the top five and box intersection-over-union (intersection area divided by union area) of at least 0.50. OWLv2 uses the full expression to propose and score its own regions.
+
+\input{human-ranking-results}

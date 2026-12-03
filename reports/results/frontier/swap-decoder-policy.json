@@ -1,0 +1,7 @@
+{
+ "status": "Prespecified extension of the independently frozen owl-twin-policy. The marginal TinyCLIP tight-crop result was already known. No output of these paired decoders had been seen; the analysis evaluates all four fixed encoder/view combinations.",
+ "information": "Both human expressions and the knowledge that they refer to distinct same-class targets in one photograph are provided at inference for all paired decoders. The single-expression baseline does not get the partner. No correct category, annotation boxes or fitted parameters enter any paired decoder.",
+ "methods": "Use the same original Faster R-CNN boxes and image/text cosine scores used by standalone runs. Independent selects each row maximum. Distinct picks the ordered pair maximizing sAi+sBj. Contrastive picks the ordered pair maximizing (sAi-sBi)+(sBj-sAj). Both joint methods require different slots, clipped positive area and predicted-box pair IoU<0.50. Equal maxima take first pair in lexicographic live-slot order. Empty feasible sets abstain.",
+ "outputs": "Both selected boxes must match their respective annotated targets at IoU>=.50 and be distinct. Report correct, crossed-correct, changes from independent to distinct and from distinct to contrastive, and paired 2000-draw photo-bootstrap intervals with seed 2026. Report all four method/view arms as descriptive comparisons.",
+ "interpretation": "This improves or degrades simultaneous interpretation of two referring expressions. No claim about solitary natural-language queries or human user judgments over a ranked gallery."
+}

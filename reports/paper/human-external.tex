@@ -1,0 +1,23 @@
+\section{Does grounding transfer to Open Images?}
+Ref-Adv-s uses expressions designed to distinguish a target from same-category distractors \citep{dong2026refadv}. Its Open Images subset contains 883 expressions across 390 photos. Before scoring, we selected 128 distinct photos by fixed hash and one expression per photo. The release marks 45 of these expressions as human-authored. Original Open Images JPEGs match the released dimensions and have distinct decoded pixel hashes across our three 128-photo panels. Near-duplicate images and pretraining exposure remain possible.
+
+Each expression is searched against 128 photos, including its source. The original benchmark supplies the source and tests localization. Here the system also has to find that photo. We retain the RefCOCOg proposal budget, models and overlap threshold. The published target boxes are used only for evaluation.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=.97\linewidth]{gallery-failure-decomposition.pdf}
+\caption{SigLIP2 outcomes among all 128 queries in each gallery. For retrieved sources, a wrong selection means another retained box met the overlap threshold. Each query appears in exactly one row.}\label{fig:gallery-failures}
+\end{figure}
+
+\begin{table}[h!]\centering\small
+\caption{Open Images top-five counts out of 128. The last three columns require the correct source and box. OWLv2 uses its own phrase-conditioned regions.}\label{tab:open-images}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+& Source in top five & Confidence box & Text-selected box & Proposal oracle\\\midrule
+TinyCLIP & 78 & 13 & 13 & 43\\
+SigLIP2 & 107 & 14 & 18 & 61\\
+OWLv2 & 87 & --- & 12 & ---\\\bottomrule
+\end{tabular*}
+\end{table}
+
+SigLIP2 found two more source photos here than on RefCOCOg, yet returned 53 fewer correct highlights. Missing proposals rose from four cases to 46, while wrong selections rose from 30 to 43 (Fig.~\ref{fig:gallery-failures}). Image source, vocabulary and target difficulty changed together, so these counts cannot identify the cause of the shift.
+
+Holding SigLIP2 photo ranks fixed, selecting by text similarity instead of detector confidence corrected 14 boxes and lost ten (net gain 3.1 points, 95\% interval $-3.9$ to $10.9$). Substituting OWLv2 boxes gave 16 joint hits. OWLv2 localized 17/128 supplied targets, with 36 expressions exceeding its 16-token limit. For the 45 human-authored expressions, SigLIP2 retrieved 42 sources and grounded nine. For the remaining 83, it retrieved 65 and grounded nine. Ranking by the best crop instead of the whole frame gave SigLIP2 94 source hits and 15 joint hits, and TinyCLIP 69 and 14.

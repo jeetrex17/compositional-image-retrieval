@@ -4,11 +4,10 @@
 \usepackage{titlesec,fancyhdr}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[font=small,labelfont=bf]{caption}
-\usepackage[colorlinks=true,allcolors=teal]{hyperref}
-\hypersetup{pdfauthor={Jeetrajsinh Gohil and Prashit Vora},pdftitle={When Two Spatial Clues Refer to the Same Object},pdfsubject={Instance binding in text-to-image retrieval}}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Jeetrajsinh Gohil and Prashit Vora},pdftitle={The Right Photo, the Wrong Object},pdfsubject={Instance binding in text-to-image retrieval}}
 \graphicspath{{figures/}{../results/scenes/}}
-\definecolor{ink}{HTML}{192B2B}\definecolor{accent}{HTML}{176462}
-\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.55em}{}
+\titleformat{\section}{\Large\bfseries}{\thesection}{.55em}{}
 \titlespacing*{\section}{0pt}{11pt}{5pt}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Instance binding in image retrieval}
 \fancyhead[R]{\small Gohil and Vora}\fancyfoot[C]{\small\thepage}
@@ -19,27 +18,50 @@
 \linespread{1.09}\raggedbottom
 \begin{document}
 \thispagestyle{plain}
-{\small\sffamily\color{accent} INFORMATION RETRIEVAL \hfill 1 DECEMBER 2026}\par
+{\small\sffamily INFORMATION RETRIEVAL \hfill 3 DECEMBER 2026}\par
 \vspace{.12in}
-{\fontsize{29}{32}\selectfont\bfseries\color{ink} When Two Spatial Clues Refer\\to the Same Object\par}
+{\fontsize{29}{32}\selectfont\bfseries The Right Photo, the Wrong Object\par}
 \vspace{.05in}
-{\large Ranking photographs and grounding the evidence\par}
+{\large How image rankings, region choices, and responses to edits diverge\par}
 {\normalsize Jeetrajsinh Gohil \quad Prashit Vora \enspace $\cdot$ \enspace DA-IICT, Gandhinagar\par}
 \vspace{.12in}
-\textbf{Abstract.}
-Retrieving a photograph and highlighting the objects that justify it are distinct decisions. We study requests such as a dog and a bicycle on opposite sides of the same person. Holding detections fixed, requiring one person to satisfy both clues raises accuracy against disconnected matches (foil AUC) from .510 to .688 across 24 COCO queries. On 4,948 PASCAL VOC photographs, foil AUC rises from .435 to .794 on a new annotation-selected panel. For the 17 estimable queries transported unchanged from COCO, the gain is smaller (.572 to .651), its interval includes zero, and nDCG@10 falls from .336 to .265. Across both galleries, 203 top-ten results contain an annotated answer, but the original system displays three boxes matching an answer in only 103. In 66 further cases a valid assignment already exists in the index. An exploratory selector learned on COCO training photos improves confirmed explanations from 44 to 59 on COCO and from 59 to 71 on VOC while preserving every photo and rank. These findings identify an error that image-level retrieval metrics cannot measure and that a separate grounding objective can partly correct.
+\textbf{Abstract.} We study text-to-image search systems that return a photograph and highlight the object named in a request. On two separate 128-photo galleries, SigLIP2 retrieved the source among its first five results 105 times on RefCOCOg and 107 times on Ref-Adv-s/Open Images. The highlight matched the designated object in 71 and 18 of those results, respectively. Of the 89 incorrect highlights in the second gallery, 46 had no suitable detector proposal and 43 overlooked a suitable proposal. In another 128 photos, two descriptions referred to different objects of the same category. Requiring two distinct predictions improved the number of correctly localized pairs from 44 to 53, while subtracting the competing description's score reduced it to 17. These findings identify separate failures in proposing regions, selecting the right one, and assigning descriptions to objects.
 
-\section{The instance is part of the query}
-Consider \emph{a dog to the left of a person, with a bicycle to the right of that same person}. Imagine reading a photograph from left to right as \emph{person A, bicycle, dog, person B}. The dog is left of B. The bicycle is right of A. Neither person stands between the dog and bicycle. A system can recognize every object and get both pairwise relations right while retrieving the wrong photograph.
+\section{What does a correct search result establish?}
+Imagine a photo of two people at a table. One request describes the person pouring water, the other the person holding a glass. Returning the photo twice earns perfect source-image recall. Highlighting the same face twice still leaves one request unanswered. Our goal is to measure where this happens and determine which part of the search system could correct it.
 
-The distinction gives us an experimental control. Both scoring rules see identical boxes, confidence values and pairwise relations. We vary only whether a repeated variable must keep its identity. We test this choice on two photo collections, change one object's position in pairs of controlled edits, and compare the boxes displayed to the annotations. These measurements distinguish three outcomes that a single retrieval score can hide: retrieving a relevant photograph, retaining a valid set of detections, and selecting that set as the explanation.
+\textbf{Why use controlled comparisons?} Changing the ranking, the detector and the descriptions together would obscure the source of an error. We therefore hold one decision fixed at a time. The report follows two lines of inquiry:
 
-\textbf{Prior work.}
-Scene-graph retrieval already represents queries using objects and relations. Johnson et al.\ grounded query graphs in image regions \citep{johnson2015scene}, and learned scene-graph embeddings have been used for structured retrieval \citep{schroeder2020structured}. Winoground tests joint image--caption matching using captions made from the same words \citep{thrush2022winoground}. ARO probes attribution, relations and word order \citep{yuksekgonul2023aro}, and What’sUp evaluates spatial language using controlled placements and natural images \citep{kamath2023whatsup}. Spatial readouts can also recover directional information from dense vision features \citep{mostajabdaveh2026spatial}. Referring Relationships localizes entities that a relational phrase disambiguates \citep{krishna2018referring}. Instance consistency is built into prior graph-grounding work. We isolate that constraint across two photo collections, audit the boxes returned for each hit, and train a separate selector for those boxes while holding the image ranking fixed.
+\begin{center}\small
+\begin{tabular}{@{}p{.27\linewidth}@{\hspace{.035\linewidth}}p{.66\linewidth}@{}}\toprule
+Study & What the comparison isolates\\\midrule
+\textbf{Object descriptions} & Fix the photo ranks and vary the highlighted box. Keep a photo fixed and change the words, then keep the words fixed and obscure one target.\\[3pt]
+\textbf{Spatial relationships} & Fix the detections and compare two ways of scoring a scene. Move one object in a controlled image pair to test whether the answer changes with the arrangement.\\\bottomrule
+\end{tabular}
+\end{center}
 
+\textbf{Related work.} Scene-graph retrieval already matches shared object variables to image regions \citep{johnson2015scene,schroeder2020structured}. Prior work evaluates retrieval alongside grounding \citep{datta2019align}, detects phrases across image collections \citep{plummer2020phrase}, uses CLIP for region selection \citep{subramanian2022reclip}, and constructs same-category distractors for referring expressions \citep{dong2026refadv,krishna2018referring}. Winoground and spatial benchmarks use controlled changes to test compositionality \citep{thrush2022winoground,kamath2023whatsup}. We use these ideas to measure where a retrieved photo, its highlighted region and its response to an edit give different answers.
 \newpage
-\section{A score with an inspectable assignment}
-Each image contains up to 16 detection slots. Each slot stores six bytes: category, confidence and four normalized box coordinates, quantized to eight bits. For gallery indexing, a frozen Faster R-CNN MobileNet V3 Large FPN detector \citep{ren2015faster} processes the original pixels. We retain up to 24 detections with confidence at least 0.20 before packing up to 16. A query names two to four variables and specifies up to three clauses. Each variable has one COCO category. An assignment $f$ maps each variable to a distinct slot with the requested label. Reuse of a variable forces reuse of its slot.
+\input{search-modes}
+\newpage
+\input{human-grounding}
+\newpage
+\input{human-switch}
+\newpage
+\input{human-decoding}
+\newpage
+\input{human-intervention}
+\newpage
+\input{human-transfer}
+\newpage
+\input{human-external}
+\newpage
+\section{How the engine scores a spatial arrangement}
+A request such as \emph{dog left of a person, bicycle right of that same person} requires both clues to refer to one individual. We compare two scoring rules over identical detections to isolate the effect of that requirement.
+
+\textbf{Indexing the photos.} A frozen Faster R-CNN MobileNet V3 Large FPN detector \citep{ren2015faster} processes each original photo. We retain up to 24 detections with confidence at least .20 and pack up to 16. A slot takes six bytes: one for category, one for confidence and four for the normalized box coordinates.
+
+\textbf{Representing the request.} A query names two to four objects and specifies up to three clauses. Each object variable has one COCO category. An assignment $f$ maps distinct variables to different slots of the required categories. Reusing a variable in a second clause requires using the same slot.
 
 \textbf{Edge score.}
 Let $m_i,w_i$ denote the center and full extent of box $i$ along the relevant image axis, and let $c_i\in[0,1]$ be its decoded confidence. For direction $r$, set $s_r=+1$ for left or above and $s_r=-1$ for right or below. Image $y$ increases downwards. The score of the directed relation is
@@ -69,7 +91,7 @@ In this worked example, all boxes have unit confidence and disjoint horizontal e
 Category postings identify photos containing the required categories. For an upper bound, replace each variable's confidence by the maximum for its category in that photo and each geometry factor by one. Equation~\eqref{eq:edge} then bounds every feasible edge, and monotonicity preserves the bound through $\Phi_Q$. The engine evaluates candidates in descending bound order and stops once neither an unseen score nor its image-ID tie break can enter the top $k$. The guarantee concerns the quantized retained regions. Objects missed during detection or dropped during packing cannot be recovered at search time.
 
 \newpage
-\section{Real-image retrieval}
+\section{Does sharing an object improve retrieval on COCO?}
 \textbf{Which photos test the distinction?}
 We derive judgments from noncrowd COCO instance annotations \citep{lin2014coco}. An eligible object occupies at least 0.5\% of the image. We order projected box centers on one axis and require adjacent centers to differ by at least 5\% of that image dimension. A positive has three distinct instances in the requested order. The middle category differs from both outer categories, which may repeat. A \emph{disconnected foil} has distinct outer objects and supports each edge, yet no middle instance supports both. Additional objects are allowed. Annotation-derived geometric truth can differ from how a person describes a crowded photo.
 
@@ -106,7 +128,7 @@ Real foils can differ in background, object count and activity. To control what 
 \textbf{A shortcut found during development.}
 In an initial design, preferring the more centered foreground layout solved all 120 held-out \emph{between} pairs when given foreground boxes. We preserved that exploratory result and changed the design before evaluating models on the revised set. Each pair now has a twin with identical foreground assets, positions and scale, a different question, and the opposite correct movement state (Fig.~\ref{fig:twin}). The unweighted and area-weighted centroid controls both reach exactly 50\% with half credit for ties. This balances those two shortcuts. Texture, cutout boundaries and background cues can still influence learned systems.
 
-The 240 held-out pairs comprise 120 same-witness and 120 between queries, forming 120 opposing-question twins in total. A strict win requires a higher score for the matching image. We keep all ties and report how often a method gets both questions of a twin right. Paired 95\% intervals use 2,000 resamples of entire source blocks, preserving dependence between twins.
+\textbf{Test set and scoring.} The 240 held-out pairs comprise 120 same-witness and 120 between queries, forming 120 opposing-question twins in total. A strict win requires a higher score for the matching image. We keep all ties and report how often a method gets both questions of a twin right. Paired 95\% intervals use 2,000 resamples of entire source blocks, preserving dependence between twins.
 
 \newpage
 \section{Detection coverage changes the conclusion}
@@ -121,7 +143,7 @@ Giving the system the renderer's boxes, categories and unit confidences isolates
 \textbf{What survives detection?}
 With Faster R-CNN, shared assignment wins 16 pairs, ties 223 and loses one (Fig.~\ref{fig:results}). It adds two net wins over independent scoring, a difference of 0.83 percentage points [$-0.83$, 2.50]. The detector supplies enough instances of the requested categories on both sides of only 18 pairs. Shared scoring wins 14 of those 18. Matching all five pasted objects on both sides using distinct same-class boxes at intersection-over-union $\ge .5$ succeeds for just two pairs. These diagnostics use up to 24 pre-packing detections, including distractors for the localization test.
 
-For an alternative detector we applied frozen OWLv2 \citep{minderer2023owlv2} with all 80 COCO category prompts on every image. It received no image-specific target nouns. A .10 confidence threshold, per-category suppression at IoU .50, and a cap of 24 detections precede packing. Required class counts are present on both sides of 68 pairs. Shared scoring wins 64 pairs overall and gains 13 strict wins over independent scoring, all in the same-witness family (37 vs.\ 24 of 120). The overall paired gain is 5.42 points [2.50, 8.33]. Full five-object localization succeeds on both sides of 25 pairs.
+\textbf{Changing the region proposals.} We applied frozen OWLv2 \citep{minderer2023owlv2} with all 80 COCO category prompts on every image. It received no image-specific target nouns. A .10 confidence threshold, per-category suppression at IoU .50, and a cap of 24 detections precede packing. Required class counts are present on both sides of 68 pairs. Shared scoring wins 64 pairs overall and gains 13 strict wins over independent scoring, all in the same-witness family (37 vs.\ 24 of 120). The overall paired gain is 5.42 points [2.50, 8.33]. Full five-object localization succeeds on both sides of 25 pairs.
 
 \textbf{What does a tie mean?}
 SigLIP2 makes 123 correct and 117 incorrect strict decisions. It solves both questions on 29/120 twins, compared with 14 for shared OWLv2 and one for shared Faster R-CNN. Awarding half credit for ties changes the ordering on single pairs: OWLv2 reaches 63.13\%, Faster R-CNN 53.13\%, and SigLIP2 51.25\%. A user who requires a ranked answer experiences a zero-score abstention differently from a false positive. Strict wins and the distribution of abstentions make that tradeoff visible.
@@ -143,16 +165,20 @@ Gallery & Median & p95 & Median & p95\\\midrule
 123,287 & 4.81 & 32.96 & 15.44 & 285.60\\\bottomrule
 \end{tabular*}
 \end{table}
-The timing panel contains eight fixed queries, including repeated categories, mixed directions and one four-variable query. We interleaved 12 repetitions of each per method on an arm64 Mac (Python 3.11.16, NumPy 2.4.6). Timings include result and JSON construction. Parsing, HTTP, photo delivery and rendering occur outside the timed region. Concurrent machine load was uncontrolled. The full index uses 11.84\,MB of packed regions (96 bytes per photo), with 1.70\,MB of in-memory postings, additional IDs and runtime overhead. The serialized region index is 19.73\,MB. The study measures warm single-machine queries. Concurrent throughput remains an open question.
+The timing panel contains eight fixed queries, including repeated categories, mixed directions and one four-variable query. We interleaved 12 repetitions of each per method on an arm64 Mac (Python 3.11.16, NumPy 2.4.6). Timings include result and JSON construction. Parsing, HTTP, photo delivery and rendering occur outside the timed region. Concurrent machine load was uncontrolled.
 
-\textbf{Scope of the language.}
+\textbf{Index size.} The full index uses 11.84\,MB of packed regions (96 bytes per photo), with 1.70\,MB of in-memory postings, additional IDs and runtime overhead. The serialized region index is 19.73\,MB. The study measures warm single-machine queries. Concurrent throughput remains an open question.
+
+\textbf{Which requests can the engine express?}
 The live engine supports fixed category names and image-plane left, right, above, below and horizontal between. Its free-text grammar covers a subset of the structured queries. For example, \emph{a man between two women} expresses a valid spatial relation, but the gallery labels human detections as \emph{person}. Searching for a person between two people asks a less specific question. The index has no evidence for a gender-specific match. It also cannot infer depth or actions from box coordinates. Two detector slots can refer to the same physical object after duplicate detections.
 
-\textbf{Scope of the comparison.}
+\textbf{Which conclusions transfer?}
 COCO and VOC annotations can omit relevant objects, the original COCO panel is concentrated on furniture, and composited photos differ in appearance from real scenes. The query groups share photos, and the composite uncertainty estimates describe one renderer and source population. A whole-image SigLIP2 baseline tests a different representation as well as a different scoring function. The matched independent-edge comparison gives the clearest estimate of assignment consistency. The external cross-encoder comparison applies to an annotation-constructed candidate panel. Human relevance judgments on naturally submitted multi-object queries and an open-domain end-to-end comparison remain open.
 
 \section{Conclusion}
-Requiring a shared instance improves discrimination on disconnected foils in two photo collections. On unchanged queries transported to a new collection, the gain is smaller and uncertain, and the average top-ten ranking moves in the opposite direction. A search interface that returns bounding boxes makes a second, testable claim. Even among relevant results, the highest-scoring boxes frequently fail to match an annotated answer. In 66 top-ten results the index already contained a compatible answer. A single category-independent selector trained on COCO increased confirmed explanations on both COCO and VOC, with the identical images at every rank. Independent human judgments of both the result and the highlighted objects on user-authored queries would test whether those distinctions persist in actual search.
+Image retrieval and object localization can move independently. Among the 107 source photos retrieved on Open Images, 46 had no suitable retained box and 43 contained a suitable box that the selector overlooked. Those cases call for different changes to the system.
+
+Across three systems, requiring two distinct regions improved the number of photos in which both expressions located their intended objects. Controlled occlusion then tested whether each named object influenced the whole-image score. Measuring all three outcomes gives a more complete account of what a result demonstrates. An evaluation of ordinary search would also need independent judgments of every plausible returned photo and its highlighted objects.
 
 \newpage
 \appendix
@@ -161,7 +187,9 @@ The companion project stores the frozen protocols, per-query and per-pair scores
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}\toprule
 Artifact & Location within the project\\\midrule
-Full reproduction commands & \texttt{reports/whole-scene-search.md}\\
+Human-expression experiments & \texttt{reports/grounding-evaluation.md}\\
+Human panels, policies and scores & \texttt{reports/results/frontier/}\\
+Spatial experiments & \texttt{reports/whole-scene-search.md}\\
 Frozen panel and photo IDs & \texttt{reports/results/scenes/real-protocol.json}\\
 Per-query evaluation & \texttt{real-validation.json}, \texttt{real-expanded.json}$^{*}$\\
 Held-out pair predictions & \texttt{balanced-*-pairs.jsonl}$^{*}$\\

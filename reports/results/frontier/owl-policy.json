@@ -1,0 +1,9 @@
+{
+  "model": "google/owlv2-base-patch16-ensemble",
+  "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+  "status": "Specified before observing panel predictions.",
+  "inputs": "Every verbatim human expression, no prompt prefix or alias substitution, against every RGB image in the frozen panel, once per image with all query embeddings. Inputs exclude target boxes, target class, image identity tokens and pairing labels. Independently encode expressions with standard OWLv2 context limit of 16 BPE tokens inclusive of special tokens; report truncation count.",
+  "ranking": "For every image and query, take the highest raw query-conditioned patch logit. Select the earliest patch index on a tie. Use its predicted center/size box, undo the processor's square padding, clip to the frame. Keep zero-area boxes as incorrect. No confidence cutoff, post-hoc filter, objectness fusion or parameter tuning. Rank images by decreasing logit, ties by ascending image ID.",
+  "metrics": "Source-image rank and joint source-retrieval/box-IoU>=0.50 at k=1,5,10, plus grounding accuracy given the annotated source. A hit requires an exact designated image ID; other images lack judgments. Independent image-level paired bootstrap, seed 2026, 2000 replicates; conditional on this gallery. Evaluate the localized source box at the other independently frozen rankings as a fixed-rank intervention. Report numerators and denominators.",
+  "scope": "Single-target regional retrieval on RefCOCOg UMD test expressions. OWLv2 is open-vocabulary detection and is not a dedicated supervised referring-expression model. Model pretraining exposure unknown."
+}

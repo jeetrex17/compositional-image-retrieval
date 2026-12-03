@@ -1,0 +1,18 @@
+\section{Choosing a box and deciding whether to display it}
+\textbf{Can a three-object selector choose one box?} We kept four standardized features from the COCO-trained model: confidence, log area, log aspect ratio and distance to the frame boundary. We averaged their fitted contributions across the three roles. On each RefCOCOg photo this frozen prior reranks the three highest-scoring text crops. The model saw no RefCOCOg labels during training.
+
+\begin{table}[h!]\centering\small
+\caption{Joint top-five source-and-box hits after selecting among the same three text-ranked crops. Counts out of 128. Image ranking stays fixed within each row.}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Encoder & Text first & Confidence & Transferred prior & Top-three oracle\\\midrule
+TinyCLIP & 50 & 50 & 54 & 84\\
+SigLIP2 & 71 & 58 & 65 & 94\\\bottomrule
+\end{tabular*}
+\end{table}
+Relative to the leading text crop the prior changes joint recall by $+3.1$ points for TinyCLIP (interval $-5.5$ to $11.7$) and $-4.7$ points for SigLIP2 ($-13.3$ to $3.9$). The earlier gain on annotation-generated triples therefore provides little guidance about which single region to return for these expressions.
+
+\textbf{Can model agreement identify reliable boxes?} Each of three models predicts one region. We choose the box with the largest mean IoU with the other two. Ties follow a fixed order: OWLv2, SigLIP2, TinyCLIP.
+
+\textbf{Decision rule.} Sort the photos by agreement and consider five prespecified prefixes. Reveal a random 64 of the 128 labels. Within each prefix the revealed error count follows a hypergeometric distribution, conditional on the number revealed. We invert its lower tail at .01 per prefix, giving simultaneous 95\% upper bounds across the five choices. Display the largest prefix whose unrevealed error rate is bounded at 20\% or less. This guarantee applies to the sampled panel.
+
+\input{human-consensus-results}

@@ -1,0 +1,11 @@
+\begin{table}[h!]\centering\small
+\caption{Response to target occlusion on the same 128 photos. Positive interactions reward the correct two-way pairing of text and edits. Both directions requires each expression to prefer its own expected edit independently.}\label{tab:mask}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Encoder & Edit & Positive interactions & Both directions & Mean interaction\\\midrule
+TinyCLIP & Gray rectangle & 95 & 52 & .0350\\
+& Gaussian blur & 92 & 46 & .0318\\
+SigLIP2 & Gray rectangle & 104 & 70 & .0350\\
+& Gaussian blur & 104 & 68 & .0336\\\bottomrule
+\end{tabular*}
+\end{table}
+The SigLIP2 mean interaction for the gray mask is .0350 (paired photo bootstrap interval .0275--.0428). The blur replication is .0336 (.0259--.0416). Correct independent crop localization on both targets is associated with sensitivity to both gray masks: SigLIP2 gives the expected two directions in 33/44 photos where both crops were correct and 37/84 where at least one crop missed. TinyCLIP gives 17/28 and 35/100. This comparison is exploratory. The intervention supplies evidence about responses to changed pixels. Neither a score change nor an overlapping box identifies the cause of a decision on the unedited image.

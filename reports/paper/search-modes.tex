@@ -1,0 +1,30 @@
+\section{From caption search to object relationships}
+A user types a request and gets ranked photographs. What the engine must store depends on the request. A whole-image representation can answer a broad description. To explain where an object is, the engine also needs a way to identify a region in the pixels.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.22\linewidth}p{.30\linewidth}p{.39\linewidth}@{}}\toprule
+Gallery mode & Example request & Evidence used to rank photos\\\midrule
+By description & A person holding a pen & Similarity of the input text to the entire image.\\[3pt]
+By relationship & A dog left of a person & Two detected categories and the positions of their boxes.\\[3pt]
+Whole scenes & A cup between two bottles & Three distinct detections. The cup must satisfy both spatial comparisons using the same box.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What enters cosine similarity?}
+For a request $q$ and image $I$, the text encoder produces $t(q)$ and the vision encoder reads the pixels to produce $v(I)$. The baseline ranks photos by
+\[
+s(q,I)=\frac{t(q)^\top v(I)}{\|t(q)\|_2\,\|v(I)\|_2}.
+\]
+The image vectors are computed once. A new search encodes only the user's words. COCO supplies human captions paired with source photos; they can serve as test queries. Stored captions do not supply the image-side vector. The region-selection experiment applies the same operation to the pixels in a candidate crop.
+
+\textbf{Why add a spatial index?}
+The detector records object classes, confidence scores and bounding boxes. A query such as \emph{cup between two bottles} tests the horizontal positions of those boxes at search time. This keeps object identity available for inspection and allows a new arrangement to be queried without rewriting image captions. These geometric rules support image-plane directions. An action such as \emph{holding} goes through description search.
+
+\textbf{What motivated the experiments?}
+Three earlier measurements show how the choice of task changes what a score means.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Finding a source.} On all 25,014 validation captions against 5,000 COCO photos, TinyCLIP ranked the paired source first for 22.50\% and in the first five for 45.85\%.
+\item \textbf{Rescoring a shortlist.} For 128 sampled captions, rescoring TinyCLIP's top ten with BLIP raised first-place source hits from 37 to 59. The shortlist excluded 48 sources, and 93 of the 128 target photos appear in BLIP's published COCO training split.
+\item \textbf{Changing a relation.} On the BiVLC trials that replace a relation, both captions chose the correct image in 104 of 462 trials (22.51\%) with TinyCLIP. On trials that replace an object, the corresponding count was 825 of 1,200 (68.75\%). The two subsets contain different examples.
+\end{itemize}
+The first two tests reward finding a photo. The third asks whether two photos can be distinguished. The next experiment asks a more specific question: once the source is retrieved, can the system point to the object a person described?

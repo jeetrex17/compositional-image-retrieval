@@ -1,0 +1,8 @@
+Agreement selected a correct region for 78 of 128 photos. Individual counts were 44 for OWLv2, 68 for TinyCLIP and 84 for SigLIP2. At least one model succeeded in 106 photos. Agreement corrected 42 OWLv2 errors and lost eight previously correct regions.
+
+Even in the top 16, one of eight revealed boxes missed. The upper bound permits six misses among the remaining eight. None of the five prefixes met the error budget, so the rule withheld all highlights on the held-out half.
+
+\begin{figure}[!h]\centering
+\includegraphics[width=.84\linewidth]{agreement.pdf}
+\caption{How many highlights can we safely return? For each group of photos, the upper bound uses only the revealed labels. Every bound exceeds the 20\% target. The crosses show errors on the remaining photos, measured after the decision.}
+\end{figure}

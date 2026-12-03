@@ -1,0 +1,6 @@
+{
+  "status": "Specified before scoring held-out human twin expressions with Qwen.",
+  "model": "Qwen/Qwen3-VL-Reranker-2B, revision 4bd860ac4f15ad1897a214615cccc700f8f71818. Frozen generic prompt and preprocessing from cir.scene_vlm_rerank. No reranker tuning.",
+  "inputs": "Exactly the same previously frozen swap-panel.json, each original human expression scored against each of two tight target RGB crops from its single source image, pixel bounds following cir.ref_swap. Each input is one text and one standalone crop; no filenames, box coordinates, other phrase or other photo enters the model. Gold target crops are supplied to every compared method and remove the detection burden; this is conditional assignment.",
+  "metrics": "Rank both target alternatives for each query. A two-query independent win requires both diagonal scores strictly beat their row off-diagonal. A joint assignment win requires diagonal sum strictly larger than off-diagonal sum. Report all strict wins, ties and losses for joint assignment, row wins and both rows correct. Primary uses float32 yes-minus-no margin; native BF16 probabilities are a sensitivity. Paired difference vs SigLIP2 on the identical 128-or-fewer photo pairs; resample entire photographs 2000 times with seed 2026. This does not measure full-gallery retrieval."
+}

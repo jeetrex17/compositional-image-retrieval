@@ -1,0 +1,15 @@
+\textbf{Choosing from predicted boxes.} When the model must also locate both targets, we compare independent choices with two paired rules. One maximizes the sum of the two raw scores. The other maximizes the sum of each expression's advantage over its rival on its assigned box. Both paired rules require the returned boxes to have mutual IoU below .50. To earn credit, each box must overlap its own annotated target at IoU $\ge .50$, and the two returned boxes must be distinct.
+
+\begin{table}[h!]\centering\small
+\caption{Photos with both descriptions grounded correctly, out of 128. The two rightmost columns give the model the annotated regions.}\label{tab:switch}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+& \multicolumn{3}{c}{Predicted boxes} & \multicolumn{2}{c}{Two annotated crops}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Model & Independent & Sum & Contrast & Independent & Paired sum\\\midrule
+TinyCLIP & 28 & 44 & 14 & 67 & 100\\
+SigLIP2 & 44 & 53 & 17 & 80 & 113\\
+OWLv2 patches & 11 & 18 & 0 & --- & ---\\\bottomrule
+\end{tabular*}
+\end{table}
+
+With SigLIP2 crop scores held fixed, the paired sum corrected nine photos and lost none (gain 7.0 percentage points, 95\% interval 3.1--11.7). TinyCLIP corrected 16 and lost none (12.5 points, 7.0--18.8). SigLIP2 contrast lost 39 previously correct pairs and gained three. Both paired rules were specified after the initial TinyCLIP baseline and before their own outputs were inspected. These comparisons are exploratory.

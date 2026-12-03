@@ -1,0 +1,2234 @@
+{
+  "queries": 128,
+  "whole_joint_at_5": {
+    "counts": {
+      "text": 50,
+      "confidence": 50,
+      "prior": 54,
+      "oracle": 84
+    },
+    "prior_minus_text": {
+      "n": 128,
+      "corrected": 17,
+      "lost": 13,
+      "gained_fraction": 0.03125,
+      "ci95": [
+        -0.0546875,
+        0.1171875
+      ]
+    },
+    "prior_minus_confidence": {
+      "n": 128,
+      "corrected": 13,
+      "lost": 9,
+      "gained_fraction": 0.03125,
+      "ci95": [
+        -0.0390625,
+        0.1015625
+      ]
+    }
+  },
+  "source_grounding": {
+    "counts": {
+      "text": 68,
+      "confidence": 70,
+      "prior": 75,
+      "oracle": 111
+    },
+    "prior_minus_text": {
+      "n": 128,
+      "corrected": 22,
+      "lost": 15,
+      "gained_fraction": 0.0546875,
+      "ci95": [
+        -0.046875,
+        0.1484375
+      ]
+    },
+    "prior_minus_confidence": {
+      "n": 128,
+      "corrected": 14,
+      "lost": 9,
+      "gained_fraction": 0.0390625,
+      "ci95": [
+        -0.03125,
+        0.109375
+      ]
+    }
+  },
+  "rows": [
+    {
+      "image_id": 11324,
+      "sent_id": 81209,
+      "rank_whole": 4,
+      "pool": [
+        1,
+        0
+      ],
+      "text_slot": 1,
+      "text_iou": 0.9357062068648074,
+      "confidence_slot": 0,
+      "confidence_iou": 0.16908079359745293,
+      "prior_slot": 1,
+      "prior_iou": 0.9357062068648074,
+      "oracle_iou": 0.9357062068648074
+    },
+    {
+      "image_id": 16166,
+      "sent_id": 34142,
+      "rank_whole": 9,
+      "pool": [
+        1,
+        3,
+        6
+      ],
+      "text_slot": 1,
+      "text_iou": 0.8787862831764349,
+      "confidence_slot": 1,
+      "confidence_iou": 0.8787862831764349,
+      "prior_slot": 1,
+      "prior_iou": 0.8787862831764349,
+      "oracle_iou": 0.8787862831764349
+    },
+    {
+      "image_id": 16735,
+      "sent_id": 59503,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.2736090812734428,
+      "confidence_slot": 0,
+      "confidence_iou": 0.2736090812734428,
+      "prior_slot": 0,
+      "prior_iou": 0.2736090812734428,
+      "oracle_iou": 0.8707940592653248
+    },
+    {
+      "image_id": 21268,
+      "sent_id": 51282,
+      "rank_whole": 28,
+      "pool": [
+        6,
+        8,
+        0
+      ],
+      "text_slot": 6,
+      "text_iou": 0.0,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 0,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.012032848030005974
+    },
+    {
+      "image_id": 27826,
+      "sent_id": 40028,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        5,
+        2
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9544863031999584,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9544863031999584,
+      "prior_slot": 0,
+      "prior_iou": 0.9544863031999584,
+      "oracle_iou": 0.9544863031999584
+    },
+    {
+      "image_id": 31411,
+      "sent_id": 31074,
+      "rank_whole": 5,
+      "pool": [
+        1,
+        0
+      ],
+      "text_slot": 1,
+      "text_iou": 0.2518923818436435,
+      "confidence_slot": 1,
+      "confidence_iou": 0.2518923818436435,
+      "prior_slot": 0,
+      "prior_iou": 0.9634151903943917,
+      "oracle_iou": 0.9634151903943917
+    },
+    {
+      "image_id": 32289,
+      "sent_id": 19776,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        5,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.7920050857870458,
+      "confidence_slot": 0,
+      "confidence_iou": 0.7920050857870458,
+      "prior_slot": 1,
+      "prior_iou": 0.3089657489292283,
+      "oracle_iou": 0.7920050857870458
+    },
+    {
+      "image_id": 44298,
+      "sent_id": 27880,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        1,
+        4
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9620218329797202,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9620218329797202,
+      "prior_slot": 0,
+      "prior_iou": 0.9620218329797202,
+      "oracle_iou": 0.9620218329797202
+    },
+    {
+      "image_id": 50736,
+      "sent_id": 77904,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        0
+      ],
+      "text_slot": 1,
+      "text_iou": 0.9787887767875403,
+      "confidence_slot": 1,
+      "confidence_iou": 0.9787887767875403,
+      "prior_slot": 1,
+      "prior_iou": 0.9787887767875403,
+      "oracle_iou": 0.9787887767875403
+    },
+    {
+      "image_id": 51706,
+      "sent_id": 80112,
+      "rank_whole": 33,
+      "pool": [
+        2,
+        0,
+        3
+      ],
+      "text_slot": 2,
+      "text_iou": 0.9399745945203365,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 2,
+      "prior_iou": 0.9399745945203365,
+      "oracle_iou": 0.9399745945203365
+    },
+    {
+      "image_id": 53928,
+      "sent_id": 74236,
+      "rank_whole": 11,
+      "pool": [
+        0,
+        14,
+        2
+      ],
+      "text_slot": 0,
+      "text_iou": 0.8542209910444714,
+      "confidence_slot": 0,
+      "confidence_iou": 0.8542209910444714,
+      "prior_slot": 0,
+      "prior_iou": 0.8542209910444714,
+      "oracle_iou": 0.8542209910444714
+    },
+    {
+      "image_id": 62690,
+      "sent_id": 54418,
+      "rank_whole": 1,
+      "pool": [
+        4,
+        2,
+        3
+      ],
+      "text_slot": 4,
+      "text_iou": 0.40526159272969725,
+      "confidence_slot": 2,
+      "confidence_iou": 0.910269165994633,
+      "prior_slot": 3,
+      "prior_iou": 0.08601098121262644,
+      "oracle_iou": 0.910269165994633
+    },
+    {
+      "image_id": 72565,
+      "sent_id": 42906,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        3,
+        2
+      ],
+      "text_slot": 1,
+      "text_iou": 0.3749187247805271,
+      "confidence_slot": 1,
+      "confidence_iou": 0.3749187247805271,
+      "prior_slot": 1,
+      "prior_iou": 0.3749187247805271,
+      "oracle_iou": 0.8120477182296352
+    },
+    {
+      "image_id": 75982,
+      "sent_id": 59457,
+      "rank_whole": 3,
+      "pool": [
+        0,
+        1,
+        6
+      ],
+      "text_slot": 0,
+      "text_iou": 0.8157081646684494,
+      "confidence_slot": 0,
+      "confidence_iou": 0.8157081646684494,
+      "prior_slot": 0,
+      "prior_iou": 0.8157081646684494,
+      "oracle_iou": 0.8157081646684494
+    },
+    {
+      "image_id": 83815,
+      "sent_id": 70806,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        1,
+        2
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9445307402506727,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9445307402506727,
+      "prior_slot": 0,
+      "prior_iou": 0.9445307402506727,
+      "oracle_iou": 0.9445307402506727
+    },
+    {
+      "image_id": 83866,
+      "sent_id": 79886,
+      "rank_whole": 6,
+      "pool": [
+        4,
+        6,
+        0
+      ],
+      "text_slot": 4,
+      "text_iou": 0.9261718362361556,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0723467831484617,
+      "prior_slot": 0,
+      "prior_iou": 0.0723467831484617,
+      "oracle_iou": 0.9261718362361556
+    },
+    {
+      "image_id": 84803,
+      "sent_id": 19152,
+      "rank_whole": 3,
+      "pool": [
+        3,
+        2,
+        5
+      ],
+      "text_slot": 3,
+      "text_iou": 0.33646689879596675,
+      "confidence_slot": 2,
+      "confidence_iou": 0.7414100168217319,
+      "prior_slot": 2,
+      "prior_iou": 0.7414100168217319,
+      "oracle_iou": 0.7414100168217319
+    },
+    {
+      "image_id": 105374,
+      "sent_id": 55470,
+      "rank_whole": 86,
+      "pool": [
+        6,
+        2,
+        9
+      ],
+      "text_slot": 6,
+      "text_iou": 0.015024275662295175,
+      "confidence_slot": 2,
+      "confidence_iou": 0.9369789395918414,
+      "prior_slot": 2,
+      "prior_iou": 0.9369789395918414,
+      "oracle_iou": 0.9369789395918414
+    },
+    {
+      "image_id": 110841,
+      "sent_id": 88150,
+      "rank_whole": 5,
+      "pool": [
+        0,
+        1,
+        2
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9598076858555936,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9598076858555936,
+      "prior_slot": 0,
+      "prior_iou": 0.9598076858555936,
+      "oracle_iou": 0.9598076858555936
+    },
+    {
+      "image_id": 113721,
+      "sent_id": 36201,
+      "rank_whole": 22,
+      "pool": [
+        1,
+        4,
+        3
+      ],
+      "text_slot": 1,
+      "text_iou": 0.7570917551474979,
+      "confidence_slot": 1,
+      "confidence_iou": 0.7570917551474979,
+      "prior_slot": 1,
+      "prior_iou": 0.7570917551474979,
+      "oracle_iou": 0.7570917551474979
+    },
+    {
+      "image_id": 115519,
+      "sent_id": 52018,
+      "rank_whole": 3,
+      "pool": [
+        7,
+        15,
+        9
+      ],
+      "text_slot": 7,
+      "text_iou": 0.11783646571735196,
+      "confidence_slot": 7,
+      "confidence_iou": 0.11783646571735196,
+      "prior_slot": 7,
+      "prior_iou": 0.11783646571735196,
+      "oracle_iou": 0.5638771755920534
+    },
+    {
+      "image_id": 118827,
+      "sent_id": 15312,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        3,
+        0
+      ],
+      "text_slot": 1,
+      "text_iou": 0.0,
+      "confidence_slot": 1,
+      "confidence_iou": 0.0,
+      "prior_slot": 3,
+      "prior_iou": 0.8966533336449334,
+      "oracle_iou": 0.8966533336449334
+    },
+    {
+      "image_id": 121994,
+      "sent_id": 90366,
+      "rank_whole": 1,
+      "pool": [
+        3,
+        2,
+        7
+      ],
+      "text_slot": 3,
+      "text_iou": 0.9242837197676584,
+      "confidence_slot": 2,
+      "confidence_iou": 0.8976660921870778,
+      "prior_slot": 2,
+      "prior_iou": 0.8976660921870778,
+      "oracle_iou": 0.9242837197676584
+    },
+    {
+      "image_id": 122099,
+      "sent_id": 74199,
+      "rank_whole": 1,
+      "pool": [
+        4,
+        7,
+        15
+      ],
+      "text_slot": 4,
+      "text_iou": 0.0,
+      "confidence_slot": 4,
+      "confidence_iou": 0.0,
+      "prior_slot": 4,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.0
+    },
+    {
+      "image_id": 122688,
+      "sent_id": 39360,
+      "rank_whole": 5,
+      "pool": [
+        3,
+        14,
+        5
+      ],
+      "text_slot": 3,
+      "text_iou": 0.19125257638045023,
+      "confidence_slot": 3,
+      "confidence_iou": 0.19125257638045023,
+      "prior_slot": 3,
+      "prior_iou": 0.19125257638045023,
+      "oracle_iou": 0.19125257638045023
+    },
+    {
+      "image_id": 124178,
+      "sent_id": 97425,
+      "rank_whole": 5,
+      "pool": [
+        1,
+        2,
+        4
+      ],
+      "text_slot": 1,
+      "text_iou": 0.1610469403269875,
+      "confidence_slot": 1,
+      "confidence_iou": 0.1610469403269875,
+      "prior_slot": 1,
+      "prior_iou": 0.1610469403269875,
+      "oracle_iou": 0.5161251429900328
+    },
+    {
+      "image_id": 126910,
+      "sent_id": 40570,
+      "rank_whole": 18,
+      "pool": [
+        4,
+        7,
+        11
+      ],
+      "text_slot": 4,
+      "text_iou": 0.8104275949115977,
+      "confidence_slot": 4,
+      "confidence_iou": 0.8104275949115977,
+      "prior_slot": 4,
+      "prior_iou": 0.8104275949115977,
+      "oracle_iou": 0.8104275949115977
+    },
+    {
+      "image_id": 132793,
+      "sent_id": 25645,
+      "rank_whole": 3,
+      "pool": [
+        2,
+        0,
+        13
+      ],
+      "text_slot": 2,
+      "text_iou": 0.9256642164502618,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 2,
+      "prior_iou": 0.9256642164502618,
+      "oracle_iou": 0.9256642164502618
+    },
+    {
+      "image_id": 137715,
+      "sent_id": 33878,
+      "rank_whole": 9,
+      "pool": [
+        1,
+        3,
+        0
+      ],
+      "text_slot": 1,
+      "text_iou": 0.4079949687460101,
+      "confidence_slot": 1,
+      "confidence_iou": 0.4079949687460101,
+      "prior_slot": 1,
+      "prior_iou": 0.4079949687460101,
+      "oracle_iou": 0.4079949687460101
+    },
+    {
+      "image_id": 140053,
+      "sent_id": 71107,
+      "rank_whole": 6,
+      "pool": [
+        0,
+        2,
+        3
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9590750776570083,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9590750776570083,
+      "prior_slot": 0,
+      "prior_iou": 0.9590750776570083,
+      "oracle_iou": 0.9590750776570083
+    },
+    {
+      "image_id": 144272,
+      "sent_id": 2208,
+      "rank_whole": 6,
+      "pool": [
+        0,
+        5,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9459495968258192,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9459495968258192,
+      "prior_slot": 0,
+      "prior_iou": 0.9459495968258192,
+      "oracle_iou": 0.9459495968258192
+    },
+    {
+      "image_id": 144906,
+      "sent_id": 75377,
+      "rank_whole": 48,
+      "pool": [
+        8,
+        14,
+        3
+      ],
+      "text_slot": 8,
+      "text_iou": 0.0,
+      "confidence_slot": 3,
+      "confidence_iou": 0.04489292453982733,
+      "prior_slot": 3,
+      "prior_iou": 0.04489292453982733,
+      "oracle_iou": 0.5032059651387174
+    },
+    {
+      "image_id": 147930,
+      "sent_id": 52067,
+      "rank_whole": 1,
+      "pool": [
+        4,
+        0,
+        7
+      ],
+      "text_slot": 4,
+      "text_iou": 0.0,
+      "confidence_slot": 0,
+      "confidence_iou": 0.847142156445521,
+      "prior_slot": 0,
+      "prior_iou": 0.847142156445521,
+      "oracle_iou": 0.847142156445521
+    },
+    {
+      "image_id": 152501,
+      "sent_id": 50898,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        7,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.8664444990871263,
+      "confidence_slot": 0,
+      "confidence_iou": 0.8664444990871263,
+      "prior_slot": 0,
+      "prior_iou": 0.8664444990871263,
+      "oracle_iou": 0.8664444990871263
+    },
+    {
+      "image_id": 170439,
+      "sent_id": 58435,
+      "rank_whole": 7,
+      "pool": [
+        0,
+        7,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9134094338459392,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9134094338459392,
+      "prior_slot": 0,
+      "prior_iou": 0.9134094338459392,
+      "oracle_iou": 0.9134094338459392
+    },
+    {
+      "image_id": 170636,
+      "sent_id": 78499,
+      "rank_whole": 5,
+      "pool": [
+        0,
+        12,
+        3
+      ],
+      "text_slot": 0,
+      "text_iou": 0.0,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 3,
+      "prior_iou": 0.8913433106142014,
+      "oracle_iou": 0.8913433106142014
+    },
+    {
+      "image_id": 173056,
+      "sent_id": 10711,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        1,
+        2
+      ],
+      "text_slot": 0,
+      "text_iou": 0.0,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 1,
+      "prior_iou": 0.9745663227861133,
+      "oracle_iou": 0.9745663227861133
+    },
+    {
+      "image_id": 174896,
+      "sent_id": 40982,
+      "rank_whole": 23,
+      "pool": [
+        0,
+        9,
+        14
+      ],
+      "text_slot": 0,
+      "text_iou": 0.0,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 0,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.6678372164685153
+    },
+    {
+      "image_id": 179011,
+      "sent_id": 28144,
+      "rank_whole": 3,
+      "pool": [
+        0,
+        3,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.871896244795427,
+      "confidence_slot": 0,
+      "confidence_iou": 0.871896244795427,
+      "prior_slot": 1,
+      "prior_iou": 0.20345548873751162,
+      "oracle_iou": 0.871896244795427
+    },
+    {
+      "image_id": 180578,
+      "sent_id": 52445,
+      "rank_whole": 22,
+      "pool": [
+        2,
+        8,
+        9
+      ],
+      "text_slot": 2,
+      "text_iou": 0.9210837794912399,
+      "confidence_slot": 2,
+      "confidence_iou": 0.9210837794912399,
+      "prior_slot": 2,
+      "prior_iou": 0.9210837794912399,
+      "oracle_iou": 0.9210837794912399
+    },
+    {
+      "image_id": 194050,
+      "sent_id": 26801,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        1,
+        2
+      ],
+      "text_slot": 0,
+      "text_iou": 0.3157795858139867,
+      "confidence_slot": 0,
+      "confidence_iou": 0.3157795858139867,
+      "prior_slot": 0,
+      "prior_iou": 0.3157795858139867,
+      "oracle_iou": 0.8975904767350033
+    },
+    {
+      "image_id": 203559,
+      "sent_id": 75013,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        4,
+        0
+      ],
+      "text_slot": 1,
+      "text_iou": 0.7928469608132559,
+      "confidence_slot": 0,
+      "confidence_iou": 0.34932528470668617,
+      "prior_slot": 0,
+      "prior_iou": 0.34932528470668617,
+      "oracle_iou": 0.7928469608132559
+    },
+    {
+      "image_id": 204735,
+      "sent_id": 88498,
+      "rank_whole": 42,
+      "pool": [
+        4,
+        2,
+        3
+      ],
+      "text_slot": 4,
+      "text_iou": 0.85240152063709,
+      "confidence_slot": 2,
+      "confidence_iou": 0.8406572542228379,
+      "prior_slot": 2,
+      "prior_iou": 0.8406572542228379,
+      "oracle_iou": 0.85240152063709
+    },
+    {
+      "image_id": 223415,
+      "sent_id": 85919,
+      "rank_whole": 3,
+      "pool": [
+        0,
+        2,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.7625955969992686,
+      "confidence_slot": 0,
+      "confidence_iou": 0.7625955969992686,
+      "prior_slot": 0,
+      "prior_iou": 0.7625955969992686,
+      "oracle_iou": 0.7625955969992686
+    },
+    {
+      "image_id": 225124,
+      "sent_id": 39807,
+      "rank_whole": 4,
+      "pool": [
+        1,
+        0,
+        2
+      ],
+      "text_slot": 1,
+      "text_iou": 0.8444416290361697,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 0,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.8444416290361697
+    },
+    {
+      "image_id": 232186,
+      "sent_id": 91573,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        0,
+        5
+      ],
+      "text_slot": 1,
+      "text_iou": 0.021339526856914738,
+      "confidence_slot": 0,
+      "confidence_iou": 0.8807888449904216,
+      "prior_slot": 0,
+      "prior_iou": 0.8807888449904216,
+      "oracle_iou": 0.8807888449904216
+    },
+    {
+      "image_id": 232770,
+      "sent_id": 94691,
+      "rank_whole": 3,
+      "pool": [
+        1,
+        0,
+        2
+      ],
+      "text_slot": 1,
+      "text_iou": 0.9768252686701938,
+      "confidence_slot": 1,
+      "confidence_iou": 0.9768252686701938,
+      "prior_slot": 1,
+      "prior_iou": 0.9768252686701938,
+      "oracle_iou": 0.9768252686701938
+    },
+    {
+      "image_id": 237515,
+      "sent_id": 95486,
+      "rank_whole": 1,
+      "pool": [
+        4,
+        0,
+        8
+      ],
+      "text_slot": 4,
+      "text_iou": 0.48596860570822636,
+      "confidence_slot": 0,
+      "confidence_iou": 0.2076926449145178,
+      "prior_slot": 0,
+      "prior_iou": 0.2076926449145178,
+      "oracle_iou": 0.48596860570822636
+    },
+    {
+      "image_id": 242145,
+      "sent_id": 17319,
+      "rank_whole": 1,
+      "pool": [
+        4,
+        13,
+        8
+      ],
+      "text_slot": 4,
+      "text_iou": 0.9334604390326188,
+      "confidence_slot": 4,
+      "confidence_iou": 0.9334604390326188,
+      "prior_slot": 8,
+      "prior_iou": 0.05842461242435862,
+      "oracle_iou": 0.9334604390326188
+    },
+    {
+      "image_id": 247114,
+      "sent_id": 60840,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        13,
+        7
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9341112663026815,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9341112663026815,
+      "prior_slot": 0,
+      "prior_iou": 0.9341112663026815,
+      "oracle_iou": 0.9341112663026815
+    },
+    {
+      "image_id": 252283,
+      "sent_id": 74211,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        5,
+        12
+      ],
+      "text_slot": 1,
+      "text_iou": 0.8063802368161236,
+      "confidence_slot": 1,
+      "confidence_iou": 0.8063802368161236,
+      "prior_slot": 1,
+      "prior_iou": 0.8063802368161236,
+      "oracle_iou": 0.8063802368161236
+    },
+    {
+      "image_id": 253513,
+      "sent_id": 32752,
+      "rank_whole": 7,
+      "pool": [
+        0,
+        14,
+        9
+      ],
+      "text_slot": 0,
+      "text_iou": 0.007062974739782612,
+      "confidence_slot": 0,
+      "confidence_iou": 0.007062974739782612,
+      "prior_slot": 0,
+      "prior_iou": 0.007062974739782612,
+      "oracle_iou": 0.9143077260340834
+    },
+    {
+      "image_id": 255203,
+      "sent_id": 67948,
+      "rank_whole": 128,
+      "pool": [
+        3,
+        13,
+        0
+      ],
+      "text_slot": 3,
+      "text_iou": 0.8529367505806432,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 0,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.8529367505806432
+    },
+    {
+      "image_id": 255576,
+      "sent_id": 41879,
+      "rank_whole": 3,
+      "pool": [
+        0,
+        2,
+        5
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9184424914687185,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9184424914687185,
+      "prior_slot": 0,
+      "prior_iou": 0.9184424914687185,
+      "oracle_iou": 0.9184424914687185
+    },
+    {
+      "image_id": 256930,
+      "sent_id": 63934,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        4,
+        2
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9451490363858539,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9451490363858539,
+      "prior_slot": 2,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.9451490363858539
+    },
+    {
+      "image_id": 257255,
+      "sent_id": 68586,
+      "rank_whole": 7,
+      "pool": [
+        0,
+        1,
+        2
+      ],
+      "text_slot": 0,
+      "text_iou": 0.6708038286692865,
+      "confidence_slot": 0,
+      "confidence_iou": 0.6708038286692865,
+      "prior_slot": 0,
+      "prior_iou": 0.6708038286692865,
+      "oracle_iou": 0.6708038286692865
+    },
+    {
+      "image_id": 266515,
+      "sent_id": 97385,
+      "rank_whole": 31,
+      "pool": [
+        0,
+        4,
+        5
+      ],
+      "text_slot": 0,
+      "text_iou": 0.952373751476067,
+      "confidence_slot": 0,
+      "confidence_iou": 0.952373751476067,
+      "prior_slot": 0,
+      "prior_iou": 0.952373751476067,
+      "oracle_iou": 0.952373751476067
+    },
+    {
+      "image_id": 267463,
+      "sent_id": 75066,
+      "rank_whole": 4,
+      "pool": [
+        1,
+        2,
+        0
+      ],
+      "text_slot": 1,
+      "text_iou": 0.954498022538923,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 1,
+      "prior_iou": 0.954498022538923,
+      "oracle_iou": 0.954498022538923
+    },
+    {
+      "image_id": 269199,
+      "sent_id": 18628,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        0
+      ],
+      "text_slot": 1,
+      "text_iou": 0.8855315088132713,
+      "confidence_slot": 1,
+      "confidence_iou": 0.8855315088132713,
+      "prior_slot": 0,
+      "prior_iou": 0.24319647633274427,
+      "oracle_iou": 0.8855315088132713
+    },
+    {
+      "image_id": 272670,
+      "sent_id": 4546,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        2,
+        7
+      ],
+      "text_slot": 1,
+      "text_iou": 0.16892191915863347,
+      "confidence_slot": 1,
+      "confidence_iou": 0.16892191915863347,
+      "prior_slot": 1,
+      "prior_iou": 0.16892191915863347,
+      "oracle_iou": 0.7474861275912043
+    },
+    {
+      "image_id": 282835,
+      "sent_id": 7171,
+      "rank_whole": 1,
+      "pool": [
+        4,
+        6,
+        2
+      ],
+      "text_slot": 4,
+      "text_iou": 0.32130223426142035,
+      "confidence_slot": 2,
+      "confidence_iou": 0.796614436959106,
+      "prior_slot": 2,
+      "prior_iou": 0.796614436959106,
+      "oracle_iou": 0.796614436959106
+    },
+    {
+      "image_id": 284934,
+      "sent_id": 58111,
+      "rank_whole": 2,
+      "pool": [
+        0,
+        1,
+        4
+      ],
+      "text_slot": 0,
+      "text_iou": 0.8829740614084846,
+      "confidence_slot": 0,
+      "confidence_iou": 0.8829740614084846,
+      "prior_slot": 0,
+      "prior_iou": 0.8829740614084846,
+      "oracle_iou": 0.8829740614084846
+    },
+    {
+      "image_id": 286174,
+      "sent_id": 24798,
+      "rank_whole": 5,
+      "pool": [
+        9,
+        7,
+        4
+      ],
+      "text_slot": 9,
+      "text_iou": 0.9457068096517139,
+      "confidence_slot": 4,
+      "confidence_iou": 0.059561279900262915,
+      "prior_slot": 9,
+      "prior_iou": 0.9457068096517139,
+      "oracle_iou": 0.9457068096517139
+    },
+    {
+      "image_id": 293974,
+      "sent_id": 101269,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        0,
+        8
+      ],
+      "text_slot": 1,
+      "text_iou": 0.9095839077613261,
+      "confidence_slot": 1,
+      "confidence_iou": 0.9095839077613261,
+      "prior_slot": 0,
+      "prior_iou": 0.0003568519925554044,
+      "oracle_iou": 0.9095839077613261
+    },
+    {
+      "image_id": 296385,
+      "sent_id": 78552,
+      "rank_whole": 28,
+      "pool": [
+        2,
+        6,
+        10
+      ],
+      "text_slot": 2,
+      "text_iou": 0.3511779511591858,
+      "confidence_slot": 2,
+      "confidence_iou": 0.3511779511591858,
+      "prior_slot": 2,
+      "prior_iou": 0.3511779511591858,
+      "oracle_iou": 0.3511779511591858
+    },
+    {
+      "image_id": 296474,
+      "sent_id": 33096,
+      "rank_whole": 4,
+      "pool": [
+        8,
+        5,
+        15
+      ],
+      "text_slot": 8,
+      "text_iou": 0.024537993898159815,
+      "confidence_slot": 5,
+      "confidence_iou": 0.0,
+      "prior_slot": 5,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.024537993898159815
+    },
+    {
+      "image_id": 298306,
+      "sent_id": 49401,
+      "rank_whole": 26,
+      "pool": [
+        4,
+        8,
+        1
+      ],
+      "text_slot": 4,
+      "text_iou": 0.1148014748063558,
+      "confidence_slot": 1,
+      "confidence_iou": 0.8999165483476381,
+      "prior_slot": 1,
+      "prior_iou": 0.8999165483476381,
+      "oracle_iou": 0.8999165483476381
+    },
+    {
+      "image_id": 300279,
+      "sent_id": 102998,
+      "rank_whole": 1,
+      "pool": [
+        5,
+        2,
+        7
+      ],
+      "text_slot": 5,
+      "text_iou": 0.8380485265009586,
+      "confidence_slot": 2,
+      "confidence_iou": 0.0,
+      "prior_slot": 5,
+      "prior_iou": 0.8380485265009586,
+      "oracle_iou": 0.8380485265009586
+    },
+    {
+      "image_id": 305106,
+      "sent_id": 86854,
+      "rank_whole": 2,
+      "pool": [
+        3,
+        2,
+        0
+      ],
+      "text_slot": 3,
+      "text_iou": 0.88122957117376,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 0,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.88122957117376
+    },
+    {
+      "image_id": 309400,
+      "sent_id": 62368,
+      "rank_whole": 2,
+      "pool": [
+        0,
+        3,
+        4
+      ],
+      "text_slot": 0,
+      "text_iou": 0.0538187609662222,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0538187609662222,
+      "prior_slot": 0,
+      "prior_iou": 0.0538187609662222,
+      "oracle_iou": 0.9335608642428003
+    },
+    {
+      "image_id": 321737,
+      "sent_id": 24402,
+      "rank_whole": 2,
+      "pool": [
+        1,
+        3,
+        0
+      ],
+      "text_slot": 1,
+      "text_iou": 0.0,
+      "confidence_slot": 1,
+      "confidence_iou": 0.0,
+      "prior_slot": 0,
+      "prior_iou": 0.04566640959398703,
+      "oracle_iou": 0.9448940685357691
+    },
+    {
+      "image_id": 322630,
+      "sent_id": 59830,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        0,
+        2
+      ],
+      "text_slot": 1,
+      "text_iou": 0.6751784080186293,
+      "confidence_slot": 0,
+      "confidence_iou": 0.12316060475389619,
+      "prior_slot": 0,
+      "prior_iou": 0.12316060475389619,
+      "oracle_iou": 0.6751784080186293
+    },
+    {
+      "image_id": 327421,
+      "sent_id": 63995,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        8,
+        6
+      ],
+      "text_slot": 0,
+      "text_iou": 0.8596597119576387,
+      "confidence_slot": 0,
+      "confidence_iou": 0.8596597119576387,
+      "prior_slot": 0,
+      "prior_iou": 0.8596597119576387,
+      "oracle_iou": 0.8596597119576387
+    },
+    {
+      "image_id": 328917,
+      "sent_id": 94987,
+      "rank_whole": 67,
+      "pool": [
+        5,
+        3,
+        2
+      ],
+      "text_slot": 5,
+      "text_iou": 0.0,
+      "confidence_slot": 2,
+      "confidence_iou": 0.0,
+      "prior_slot": 2,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.0
+    },
+    {
+      "image_id": 338218,
+      "sent_id": 30365,
+      "rank_whole": 5,
+      "pool": [
+        11,
+        3,
+        12
+      ],
+      "text_slot": 11,
+      "text_iou": 0.0,
+      "confidence_slot": 3,
+      "confidence_iou": 0.0,
+      "prior_slot": 3,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.32568215472076373
+    },
+    {
+      "image_id": 340958,
+      "sent_id": 5840,
+      "rank_whole": 1,
+      "pool": [
+        8,
+        2,
+        9
+      ],
+      "text_slot": 8,
+      "text_iou": 0.22208348925595917,
+      "confidence_slot": 2,
+      "confidence_iou": 0.24670955078668452,
+      "prior_slot": 2,
+      "prior_iou": 0.24670955078668452,
+      "oracle_iou": 0.8698320875302016
+    },
+    {
+      "image_id": 342532,
+      "sent_id": 33173,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        0,
+        5
+      ],
+      "text_slot": 1,
+      "text_iou": 0.8935415700711252,
+      "confidence_slot": 1,
+      "confidence_iou": 0.8935415700711252,
+      "prior_slot": 1,
+      "prior_iou": 0.8935415700711252,
+      "oracle_iou": 0.8935415700711252
+    },
+    {
+      "image_id": 345842,
+      "sent_id": 80627,
+      "rank_whole": 37,
+      "pool": [
+        8,
+        0,
+        5
+      ],
+      "text_slot": 8,
+      "text_iou": 0.0,
+      "confidence_slot": 0,
+      "confidence_iou": 0.87396464343987,
+      "prior_slot": 0,
+      "prior_iou": 0.87396464343987,
+      "oracle_iou": 0.87396464343987
+    },
+    {
+      "image_id": 347483,
+      "sent_id": 30002,
+      "rank_whole": 20,
+      "pool": [
+        2,
+        12,
+        5
+      ],
+      "text_slot": 2,
+      "text_iou": 0.0,
+      "confidence_slot": 2,
+      "confidence_iou": 0.0,
+      "prior_slot": 2,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.0
+    },
+    {
+      "image_id": 358580,
+      "sent_id": 101029,
+      "rank_whole": 9,
+      "pool": [
+        14,
+        3,
+        4
+      ],
+      "text_slot": 14,
+      "text_iou": 0.19415267327523114,
+      "confidence_slot": 3,
+      "confidence_iou": 0.7680719950253538,
+      "prior_slot": 3,
+      "prior_iou": 0.7680719950253538,
+      "oracle_iou": 0.7680719950253538
+    },
+    {
+      "image_id": 358744,
+      "sent_id": 96016,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        4,
+        8
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9933512573356317,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9933512573356317,
+      "prior_slot": 0,
+      "prior_iou": 0.9933512573356317,
+      "oracle_iou": 0.9933512573356317
+    },
+    {
+      "image_id": 358770,
+      "sent_id": 56966,
+      "rank_whole": 14,
+      "pool": [
+        10,
+        9,
+        5
+      ],
+      "text_slot": 10,
+      "text_iou": 0.5595491434870915,
+      "confidence_slot": 5,
+      "confidence_iou": 0.877314139317388,
+      "prior_slot": 5,
+      "prior_iou": 0.877314139317388,
+      "oracle_iou": 0.877314139317388
+    },
+    {
+      "image_id": 364683,
+      "sent_id": 863,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.12405919743008988,
+      "confidence_slot": 0,
+      "confidence_iou": 0.12405919743008988,
+      "prior_slot": 0,
+      "prior_iou": 0.12405919743008988,
+      "oracle_iou": 0.9300707517312528
+    },
+    {
+      "image_id": 368409,
+      "sent_id": 47527,
+      "rank_whole": 5,
+      "pool": [
+        2,
+        12,
+        7
+      ],
+      "text_slot": 2,
+      "text_iou": 0.957080424423648,
+      "confidence_slot": 2,
+      "confidence_iou": 0.957080424423648,
+      "prior_slot": 2,
+      "prior_iou": 0.957080424423648,
+      "oracle_iou": 0.957080424423648
+    },
+    {
+      "image_id": 370831,
+      "sent_id": 4347,
+      "rank_whole": 1,
+      "pool": [
+        2,
+        1,
+        9
+      ],
+      "text_slot": 2,
+      "text_iou": 0.9595714730592417,
+      "confidence_slot": 1,
+      "confidence_iou": 0.0,
+      "prior_slot": 2,
+      "prior_iou": 0.9595714730592417,
+      "oracle_iou": 0.9595714730592417
+    },
+    {
+      "image_id": 373731,
+      "sent_id": 22611,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        14,
+        15
+      ],
+      "text_slot": 1,
+      "text_iou": 0.0,
+      "confidence_slot": 1,
+      "confidence_iou": 0.0,
+      "prior_slot": 1,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.7727938031680335
+    },
+    {
+      "image_id": 375054,
+      "sent_id": 60981,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        0,
+        5
+      ],
+      "text_slot": 1,
+      "text_iou": 0.060294217211823126,
+      "confidence_slot": 0,
+      "confidence_iou": 0.7194373761321539,
+      "prior_slot": 0,
+      "prior_iou": 0.7194373761321539,
+      "oracle_iou": 0.7194373761321539
+    },
+    {
+      "image_id": 377709,
+      "sent_id": 78763,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.855791710473743,
+      "confidence_slot": 0,
+      "confidence_iou": 0.855791710473743,
+      "prior_slot": 0,
+      "prior_iou": 0.855791710473743,
+      "oracle_iou": 0.855791710473743
+    },
+    {
+      "image_id": 391063,
+      "sent_id": 55330,
+      "rank_whole": 1,
+      "pool": [
+        5,
+        1,
+        2
+      ],
+      "text_slot": 5,
+      "text_iou": 0.33197572032597783,
+      "confidence_slot": 1,
+      "confidence_iou": 0.716539637958069,
+      "prior_slot": 1,
+      "prior_iou": 0.716539637958069,
+      "oracle_iou": 0.716539637958069
+    },
+    {
+      "image_id": 391237,
+      "sent_id": 18711,
+      "rank_whole": 29,
+      "pool": [
+        0,
+        8,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.8913523022491713,
+      "confidence_slot": 0,
+      "confidence_iou": 0.8913523022491713,
+      "prior_slot": 0,
+      "prior_iou": 0.8913523022491713,
+      "oracle_iou": 0.8913523022491713
+    },
+    {
+      "image_id": 394527,
+      "sent_id": 58082,
+      "rank_whole": 8,
+      "pool": [
+        0,
+        5,
+        7
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9653489544825482,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9653489544825482,
+      "prior_slot": 0,
+      "prior_iou": 0.9653489544825482,
+      "oracle_iou": 0.9653489544825482
+    },
+    {
+      "image_id": 405324,
+      "sent_id": 103443,
+      "rank_whole": 6,
+      "pool": [
+        1,
+        6,
+        11
+      ],
+      "text_slot": 1,
+      "text_iou": 0.0,
+      "confidence_slot": 1,
+      "confidence_iou": 0.0,
+      "prior_slot": 1,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.0342874046129211
+    },
+    {
+      "image_id": 408163,
+      "sent_id": 17529,
+      "rank_whole": 36,
+      "pool": [
+        0,
+        2,
+        3
+      ],
+      "text_slot": 0,
+      "text_iou": 0.0,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 2,
+      "prior_iou": 0.2234029094916241,
+      "oracle_iou": 0.9150478413574928
+    },
+    {
+      "image_id": 412868,
+      "sent_id": 78455,
+      "rank_whole": 2,
+      "pool": [
+        5,
+        0,
+        4
+      ],
+      "text_slot": 5,
+      "text_iou": 0.3509630646409518,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9290452279562824,
+      "prior_slot": 0,
+      "prior_iou": 0.9290452279562824,
+      "oracle_iou": 0.9290452279562824
+    },
+    {
+      "image_id": 419645,
+      "sent_id": 10,
+      "rank_whole": 1,
+      "pool": [
+        8,
+        0,
+        4
+      ],
+      "text_slot": 8,
+      "text_iou": 0.31423840213714255,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9476385613247817,
+      "prior_slot": 0,
+      "prior_iou": 0.9476385613247817,
+      "oracle_iou": 0.9476385613247817
+    },
+    {
+      "image_id": 424408,
+      "sent_id": 54602,
+      "rank_whole": 68,
+      "pool": [
+        15,
+        11,
+        0
+      ],
+      "text_slot": 15,
+      "text_iou": 0.12270842218307128,
+      "confidence_slot": 0,
+      "confidence_iou": 0.10937932655499666,
+      "prior_slot": 0,
+      "prior_iou": 0.10937932655499666,
+      "oracle_iou": 0.12270842218307128
+    },
+    {
+      "image_id": 429594,
+      "sent_id": 5544,
+      "rank_whole": 1,
+      "pool": [
+        3,
+        0,
+        2
+      ],
+      "text_slot": 3,
+      "text_iou": 0.48011904676593714,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 2,
+      "prior_iou": 0.2793012017608878,
+      "oracle_iou": 0.48011904676593714
+    },
+    {
+      "image_id": 430159,
+      "sent_id": 29521,
+      "rank_whole": 3,
+      "pool": [
+        3,
+        0,
+        2
+      ],
+      "text_slot": 3,
+      "text_iou": 0.7543700155510951,
+      "confidence_slot": 0,
+      "confidence_iou": 0.8664432096942589,
+      "prior_slot": 0,
+      "prior_iou": 0.8664432096942589,
+      "oracle_iou": 0.8664432096942589
+    },
+    {
+      "image_id": 430889,
+      "sent_id": 87167,
+      "rank_whole": 19,
+      "pool": [
+        10,
+        14,
+        3
+      ],
+      "text_slot": 10,
+      "text_iou": 0.0,
+      "confidence_slot": 3,
+      "confidence_iou": 0.0,
+      "prior_slot": 3,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.0
+    },
+    {
+      "image_id": 432603,
+      "sent_id": 47024,
+      "rank_whole": 6,
+      "pool": [
+        6,
+        12,
+        2
+      ],
+      "text_slot": 6,
+      "text_iou": 0.3290890635324646,
+      "confidence_slot": 2,
+      "confidence_iou": 0.8365142947651317,
+      "prior_slot": 2,
+      "prior_iou": 0.8365142947651317,
+      "oracle_iou": 0.8365142947651317
+    },
+    {
+      "image_id": 432673,
+      "sent_id": 13795,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        6,
+        2
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9490151163777408,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9490151163777408,
+      "prior_slot": 0,
+      "prior_iou": 0.9490151163777408,
+      "oracle_iou": 0.9490151163777408
+    },
+    {
+      "image_id": 435272,
+      "sent_id": 79865,
+      "rank_whole": 3,
+      "pool": [
+        4,
+        0,
+        3
+      ],
+      "text_slot": 4,
+      "text_iou": 0.0,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 0,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.04050590998540916
+    },
+    {
+      "image_id": 441544,
+      "sent_id": 91609,
+      "rank_whole": 3,
+      "pool": [
+        4,
+        1,
+        15
+      ],
+      "text_slot": 4,
+      "text_iou": 0.4504353259508714,
+      "confidence_slot": 1,
+      "confidence_iou": 0.867047663864413,
+      "prior_slot": 4,
+      "prior_iou": 0.4504353259508714,
+      "oracle_iou": 0.867047663864413
+    },
+    {
+      "image_id": 446307,
+      "sent_id": 13854,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        5,
+        3
+      ],
+      "text_slot": 1,
+      "text_iou": 0.9018437729381227,
+      "confidence_slot": 1,
+      "confidence_iou": 0.9018437729381227,
+      "prior_slot": 1,
+      "prior_iou": 0.9018437729381227,
+      "oracle_iou": 0.9018437729381227
+    },
+    {
+      "image_id": 446565,
+      "sent_id": 95780,
+      "rank_whole": 2,
+      "pool": [
+        9,
+        10,
+        2
+      ],
+      "text_slot": 9,
+      "text_iou": 0.4318025042992004,
+      "confidence_slot": 2,
+      "confidence_iou": 0.8887455304036727,
+      "prior_slot": 2,
+      "prior_iou": 0.8887455304036727,
+      "oracle_iou": 0.8887455304036727
+    },
+    {
+      "image_id": 447297,
+      "sent_id": 2573,
+      "rank_whole": 23,
+      "pool": [
+        3,
+        15,
+        5
+      ],
+      "text_slot": 3,
+      "text_iou": 0.7913088761672301,
+      "confidence_slot": 3,
+      "confidence_iou": 0.7913088761672301,
+      "prior_slot": 3,
+      "prior_iou": 0.7913088761672301,
+      "oracle_iou": 0.7913088761672301
+    },
+    {
+      "image_id": 448131,
+      "sent_id": 50123,
+      "rank_whole": 2,
+      "pool": [
+        0,
+        1,
+        4
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9628841791465845,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9628841791465845,
+      "prior_slot": 0,
+      "prior_iou": 0.9628841791465845,
+      "oracle_iou": 0.9628841791465845
+    },
+    {
+      "image_id": 464744,
+      "sent_id": 81798,
+      "rank_whole": 2,
+      "pool": [
+        2,
+        15,
+        14
+      ],
+      "text_slot": 2,
+      "text_iou": 0.3354293519221186,
+      "confidence_slot": 2,
+      "confidence_iou": 0.3354293519221186,
+      "prior_slot": 2,
+      "prior_iou": 0.3354293519221186,
+      "oracle_iou": 0.8463336568640851
+    },
+    {
+      "image_id": 476269,
+      "sent_id": 28980,
+      "rank_whole": 1,
+      "pool": [
+        9,
+        5,
+        4
+      ],
+      "text_slot": 9,
+      "text_iou": 0.11554434696914513,
+      "confidence_slot": 4,
+      "confidence_iou": 0.5693308579117369,
+      "prior_slot": 4,
+      "prior_iou": 0.5693308579117369,
+      "oracle_iou": 0.5693308579117369
+    },
+    {
+      "image_id": 479168,
+      "sent_id": 41743,
+      "rank_whole": 2,
+      "pool": [
+        12,
+        2,
+        3
+      ],
+      "text_slot": 12,
+      "text_iou": 0.42875917988745027,
+      "confidence_slot": 2,
+      "confidence_iou": 0.0,
+      "prior_slot": 3,
+      "prior_iou": 0.7738538248150293,
+      "oracle_iou": 0.7738538248150293
+    },
+    {
+      "image_id": 482706,
+      "sent_id": 26483,
+      "rank_whole": 4,
+      "pool": [
+        3,
+        0,
+        5
+      ],
+      "text_slot": 3,
+      "text_iou": 0.031596908387252015,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9631881105359706,
+      "prior_slot": 0,
+      "prior_iou": 0.9631881105359706,
+      "oracle_iou": 0.9631881105359706
+    },
+    {
+      "image_id": 491733,
+      "sent_id": 12510,
+      "rank_whole": 2,
+      "pool": [
+        15,
+        12,
+        1
+      ],
+      "text_slot": 15,
+      "text_iou": 0.054018442894139714,
+      "confidence_slot": 1,
+      "confidence_iou": 0.0,
+      "prior_slot": 1,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.054018442894139714
+    },
+    {
+      "image_id": 496374,
+      "sent_id": 12629,
+      "rank_whole": 1,
+      "pool": [
+        2,
+        0,
+        1
+      ],
+      "text_slot": 2,
+      "text_iou": 0.29794001695833533,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 0,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.9597712972274053
+    },
+    {
+      "image_id": 496457,
+      "sent_id": 84996,
+      "rank_whole": 2,
+      "pool": [
+        11,
+        15,
+        10
+      ],
+      "text_slot": 11,
+      "text_iou": 0.8155833674873688,
+      "confidence_slot": 10,
+      "confidence_iou": 0.0,
+      "prior_slot": 11,
+      "prior_iou": 0.8155833674873688,
+      "oracle_iou": 0.8155833674873688
+    },
+    {
+      "image_id": 499682,
+      "sent_id": 51343,
+      "rank_whole": 2,
+      "pool": [
+        0,
+        1,
+        5
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9643259603328507,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9643259603328507,
+      "prior_slot": 0,
+      "prior_iou": 0.9643259603328507,
+      "oracle_iou": 0.9643259603328507
+    },
+    {
+      "image_id": 506231,
+      "sent_id": 59606,
+      "rank_whole": 24,
+      "pool": [
+        12,
+        1,
+        14
+      ],
+      "text_slot": 12,
+      "text_iou": 0.0,
+      "confidence_slot": 1,
+      "confidence_iou": 0.03226148391493166,
+      "prior_slot": 1,
+      "prior_iou": 0.03226148391493166,
+      "oracle_iou": 0.03226148391493166
+    },
+    {
+      "image_id": 514391,
+      "sent_id": 29499,
+      "rank_whole": 2,
+      "pool": [
+        2,
+        0,
+        3
+      ],
+      "text_slot": 2,
+      "text_iou": 0.7254837568311508,
+      "confidence_slot": 0,
+      "confidence_iou": 0.7388738263107455,
+      "prior_slot": 0,
+      "prior_iou": 0.7388738263107455,
+      "oracle_iou": 0.7388738263107455
+    },
+    {
+      "image_id": 519228,
+      "sent_id": 23701,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        1,
+        9
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9698656193366908,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9698656193366908,
+      "prior_slot": 0,
+      "prior_iou": 0.9698656193366908,
+      "oracle_iou": 0.9698656193366908
+    },
+    {
+      "image_id": 522687,
+      "sent_id": 97141,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        2,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.8517773445748711,
+      "confidence_slot": 0,
+      "confidence_iou": 0.8517773445748711,
+      "prior_slot": 0,
+      "prior_iou": 0.8517773445748711,
+      "oracle_iou": 0.8517773445748711
+    },
+    {
+      "image_id": 525171,
+      "sent_id": 89443,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        1,
+        2
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9359266785064406,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9359266785064406,
+      "prior_slot": 0,
+      "prior_iou": 0.9359266785064406,
+      "oracle_iou": 0.9359266785064406
+    },
+    {
+      "image_id": 528970,
+      "sent_id": 37490,
+      "rank_whole": 1,
+      "pool": [
+        2,
+        10,
+        0
+      ],
+      "text_slot": 2,
+      "text_iou": 0.0,
+      "confidence_slot": 0,
+      "confidence_iou": 0.16872767173795383,
+      "prior_slot": 2,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.5543701533859737
+    },
+    {
+      "image_id": 562330,
+      "sent_id": 33711,
+      "rank_whole": 1,
+      "pool": [
+        0,
+        15,
+        1
+      ],
+      "text_slot": 0,
+      "text_iou": 0.890300040898432,
+      "confidence_slot": 0,
+      "confidence_iou": 0.890300040898432,
+      "prior_slot": 0,
+      "prior_iou": 0.890300040898432,
+      "oracle_iou": 0.890300040898432
+    },
+    {
+      "image_id": 568851,
+      "sent_id": 44594,
+      "rank_whole": 1,
+      "pool": [
+        1,
+        4,
+        5
+      ],
+      "text_slot": 1,
+      "text_iou": 0.0,
+      "confidence_slot": 1,
+      "confidence_iou": 0.0,
+      "prior_slot": 1,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.8726254067824114
+    },
+    {
+      "image_id": 570285,
+      "sent_id": 92835,
+      "rank_whole": 2,
+      "pool": [
+        0,
+        1,
+        8
+      ],
+      "text_slot": 0,
+      "text_iou": 0.9152458828076038,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9152458828076038,
+      "prior_slot": 1,
+      "prior_iou": 0.08246225378324382,
+      "oracle_iou": 0.9152458828076038
+    },
+    {
+      "image_id": 572732,
+      "sent_id": 55859,
+      "rank_whole": 2,
+      "pool": [
+        2,
+        4,
+        1
+      ],
+      "text_slot": 2,
+      "text_iou": 0.5340654023041493,
+      "confidence_slot": 1,
+      "confidence_iou": 0.005418459142927297,
+      "prior_slot": 2,
+      "prior_iou": 0.5340654023041493,
+      "oracle_iou": 0.9148932432896221
+    },
+    {
+      "image_id": 576376,
+      "sent_id": 103343,
+      "rank_whole": 1,
+      "pool": [
+        7,
+        0,
+        2
+      ],
+      "text_slot": 7,
+      "text_iou": 0.0,
+      "confidence_slot": 0,
+      "confidence_iou": 0.9091617954115547,
+      "prior_slot": 0,
+      "prior_iou": 0.9091617954115547,
+      "oracle_iou": 0.9091617954115547
+    },
+    {
+      "image_id": 576543,
+      "sent_id": 48034,
+      "rank_whole": 4,
+      "pool": [
+        1,
+        0,
+        2
+      ],
+      "text_slot": 1,
+      "text_iou": 0.7664090885204969,
+      "confidence_slot": 0,
+      "confidence_iou": 0.0,
+      "prior_slot": 0,
+      "prior_iou": 0.0,
+      "oracle_iou": 0.7664090885204969
+    },
+    {
+      "image_id": 577126,
+      "sent_id": 31754,
+      "rank_whole": 2,
+      "pool": [
+        2,
+        0,
+        4
+      ],
+      "text_slot": 2,
+      "text_iou": 0.518195133907247,
+      "confidence_slot": 0,
+      "confidence_iou": 0.47723047757332904,
+      "prior_slot": 0,
+      "prior_iou": 0.47723047757332904,
+      "oracle_iou": 0.8777642929672264
+    }
+  ],
+  "panel_sha256": "e3c673bea1bcbaa25d61096fd3a5321fc82363d2d0d0a2cbd05e145cabebc593",
+  "scores_sha256": "b885bae9ae9a384166fd88179027e49e7b741e0cb89d9cb4fa23df02892b475e",
+  "model_sha256": "51a4b3df4367aad559fbea10e6ff0d68b31c64f1d34080d16f3fedae044d9508",
+  "policy_sha256": "b528bc36264a3e668f6336479a52ad19ce70782132c64ece2a9f98eada76e590"
+}

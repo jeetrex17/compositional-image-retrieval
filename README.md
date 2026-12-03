@@ -8,6 +8,8 @@ dog · person A · bicycle                     Yes. Both clues use person A.
 person A · bicycle · dog · person B          No. Each clue needs a different person.
 ```
 
+[Read the illustrated report (PDF)](reports/paper/instance-binding.pdf) · [LaTeX source](reports/paper/main.tex) · [Reproducibility bundle](reports/paper/instance-binding-source.zip)
+
 ## How the search works
 
 | Demo tab | Try it with | What the engine checks |
@@ -31,7 +33,9 @@ flowchart LR
 
 On 24 queries over 5,000 COCO validation photos, requiring the same object for both clues raised the chance of ranking a valid photo above a disconnected match from **51.0% to 68.8%**. When we carried the queries over to PASCAL VOC, the gain was smaller and top-ten ranking quality fell.
 
-Finding the right photo also leaves room to highlight the wrong objects. Across the two collections, **103 of 203** relevant top-ten results showed three boxes matching an annotated answer. A separate box selector trained on COCO raised that to **130 of 203**, keeping every photo and rank fixed. [Research paper](reports/paper/instance-binding.pdf) · [LaTeX, code and evaluation data](reports/paper/instance-binding-source.zip)
+Finding the right photo also leaves room to highlight the wrong objects. Across the two collections, **103 of 203** relevant top-ten results showed three boxes matching an annotated answer. A separate box selector trained on COCO raised that to **130 of 203**, keeping every photo and rank fixed.
+
+Across two galleries of 128 photos each, SigLIP2 retrieved the source photo in the top five 105 times on RefCOCOg and 107 times on Open Images. It highlighted the intended object in 71 and 18 of those results, respectively. [Grounding experiments](reports/grounding-evaluation.md)
 
 ## Run the demo
 

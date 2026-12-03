@@ -1,0 +1,6 @@
+{
+ "time": "Specified before obtaining the disjoint pair panel or examining any of its scores.",
+ "intervention": "For each candidate, keep the full image and draw a pure-red ellipse inscribed in its rectangle. Stroke width is max(2,round(0.0125*min(image width,height))). Downsample preserving aspect with Pillow LANCZOS to at most 384 pixels on the longer edge, then apply the same encoder preprocessing. All expressions, images, boxes and scoring rules are identical to the tight crop arm. This is an adaptation of prior visual prompting and is not claimed as a new method.",
+ "prior": "Shtedritski, Rupprecht & Vedaldi, ICCV 2023. https://openaccess.thecvf.com/content/ICCV2023/html/Shtedritski_What_does_CLIP_know_about_a_red_circle_Visual_prompt_ICCV_2023_paper.html",
+ "analysis": "Compare marked full context and tight crop independently for each encoder. Primary paired difference is strict both-grounded fraction over photos; report all directions. Oracle-crop forced assignment and strict per-query outcomes are diagnostic. Multiple secondary contrasts are descriptive."
+}

@@ -1,0 +1,24 @@
+{
+  "photo_count": 128,
+  "human_expressions": 256,
+  "categories": 39,
+  "distinct_flickr_sources": 128,
+  "flickr_source_overlap_with_primary": 0,
+  "independent_slot_assignment_and_gold_decision_checks": 1536,
+  "selection": "The official UMD test single- and twin-panel selections are image/source-disjoint. The panels use COCO photos and prior model training exposure is unknown.",
+  "analysis": "Independently computed ground-overlap and proposal-overlap matrices, exhaustive objective arrays, argmax choices, two-target support, per-decoder outcomes and JPEG hashes for all 128 photos, four fixed systems and three decoders. No original pixels or expression text in public results.",
+  "hashes": {
+    "swap-comparison.json": "c3344222ea7faaf582a166ab1a3e6ea9f215f6d3e0d1776b48a3b0ee4ab5feab",
+    "swap-context-policy.json": "bb0b16befe765a65b1fd6544f4b70523aeea07b35b1437c32211d64eeb8a1554",
+    "swap-decoder-policy.json": "519c89ab211347eea127fd222065d5660c3a4090ae3f196fec6c0ebd1935ee19",
+    "swap-decoders.json": "5f350719a20afb4ba9c4bdc5ac68e53ecdc84f3648c3dbad3d4bc818951b24fa",
+    "swap-error-policy.json": "42a53ad09caaa4f9f5f7706892974ab648186c6889f3c537c39c46470e7179dc",
+    "swap-panel.json": "150e9ceb58b789475c0c5f0c6bdc2896f654678a9595a93ce350deefe1283002",
+    "swap-pixels.json": "d4e393fec50f4d9dc1f6ad4136cafd356dee633b9f9a4e91e51f49bddb51d2a6",
+    "swap-protocol.json": "6950e043f5bbf47faa984ccc82b567e9274e1371afbe598b01641dbf959b3457",
+    "swap-siglip2-context.json": "faaf354f94f2d3f345c417fd6284a0559c0414a663a03729ae3e79b36ab30e0e",
+    "swap-siglip2.json": "cd6942d75c1d6bc9de7fc2fc29c64cef90752b5888c2581383de6c952e1a7a52",
+    "swap-tinyclip-context.json": "665a2efe5e80c6dd1cf7566e3476a5c1c7d684406d272a35f78013f8dc93c138",
+    "swap-tinyclip.json": "87d5413001192d901aacd831e0e7c0dc912fce7e2ccdf54cb27b618d3420bfb9"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "mdetr_archive": "https://zenodo.org/records/4729015/files/mdetr_annotations.tar.gz",
+  "mdetr_archive_md5": "b5a931ab67cbc8471fff7adb92398e34",
+  "member": "OpenSource/finetune_refcocog_test.json",
+  "member_sha256": "97dfd05e23c68238364e3b67a523eeed599854935cb0d2a4296391fd2e7a18ba",
+  "parquet_sha256": "215148d42089524ac6225f6ce3aa1d18dca16c3e2abb845ca6e070675bc90c5e",
+  "mdetr_expressions": 9602,
+  "parquet_expressions": 9602,
+  "method": "Multiset intersection requiring original image ID, target annotation ID, category ID, four exact source xywh floats and expression. Lexical comparison casefolds Unicode and extracts word tokens; published inference uses the original raw text.",
+  "exact_matches_by_parquet_text_column": {
+    "raw": 2274,
+    "sent": 9602
+  },
+  "lexical_matches_by_parquet_text_column": {
+    "raw": 9602,
+    "sent": 9602
+  }
+}
