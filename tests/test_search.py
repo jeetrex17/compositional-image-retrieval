@@ -99,3 +99,15 @@ def test_corrupt_index_reports_which_file_is_invalid(tmp_path):
 
     with pytest.raises(ValueError, match=r"Invalid search index at .*index\.npz"):
         SearchIndex.load(tmp_path)
+
+
+def test_scores_only_requested_photo_ids_in_order():
+    index = SearchIndex.build([71, 9, 40], [[1, 0], [1, 1], [-1, 0]])
+    np.testing.assert_allclose(
+        index.score_images([[2, 0]], iter([40, 9, 40])), [-1, 2**-0.5, -1]
+    )
+    assert index.score_images([[2, 0]], []).size == 0
+    with pytest.raises(ValueError, match="image ID"):
+        index.score_images([[2, 0]], [70])
+    with pytest.raises(ValueError, match="one query"):
+        index.score_images([[2, 0], [0, 1]], [9])

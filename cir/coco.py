@@ -6,11 +6,23 @@ from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
 from typing import NamedTuple
+from zipfile import ZipFile
 
 
 class Caption(NamedTuple):
     image_id: int
     text: str
+
+
+def iter_archive_captions(path, splits=("train", "val")):
+    """Read original annotations in archive order, one split at a time."""
+    with ZipFile(path) as archive:
+        for split in splits:
+            with archive.open(f"annotations/captions_{split}2017.json") as stream:
+                annotations = json.load(stream)["annotations"]
+            for row in annotations:
+                yield Caption(row["image_id"], row["caption"])
+            del annotations
 
 
 @dataclass(frozen=True)

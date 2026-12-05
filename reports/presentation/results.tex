@@ -1,0 +1,129 @@
+\begin{frame}{What counts as a correct result?}
+\small
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\linewidth}
+\topic{Find relevant photos}\par\smallskip
+\textbf{Recall@\(k\)} is the share of judged matches found in the first \(k\) results.\par\smallskip
+\textbf{nDCG@10} gives earlier matches more credit and divides by the best possible top-ten score.
+\end{column}
+\begin{column}{.47\linewidth}
+\topic{Reject near-misses}\par\smallskip
+A \textbf{foil} needs a different middle object for each clue.\par\smallskip
+\textbf{Foil AUC} is the chance a match scores higher than a foil, with half credit for ties.
+\end{column}
+\end{columns}
+\par\vspace{4mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\linewidth}
+\topic{Answer both questions}\par\smallskip
+A trial passes when each question gives its matching photo a higher score. A tie fails.
+\end{column}
+\begin{column}{.47\linewidth}
+\topic{Highlight the right object}\par\smallskip
+\textbf{Intersection over union (IoU)} is the overlap area divided by the combined area. A correct highlight reaches 0.50 against the reference box.
+\end{column}
+\end{columns}
+\note{\textbf{0:55.} With one designated photo per query, recall at $k$ counts the fraction of queries that find it in the first $k$ results. With multiple judged matches, divide the matches found by the number judged relevant for that query, then average across queries. nDCG stands for normalized discounted cumulative gain. It weights a relevant result at rank $r$ by $1/\log_2(1+r)$ and divides by the ideal top-ten total.
+\par\medskip
+For foil AUC we compare the two scores within a query and average across queries. For opposing questions the correct photo switches sides, and both choices must be strict wins. Intersection over union compares a predicted rectangle with the human-marked rectangle. Joint success requires the source photo in the top $k$ and the chosen box to meet the .50 threshold.}
+\end{frame}
+
+\begin{frame}{One shared object helps reject near-misses on COCO}
+\begin{center}
+\small COCO validation \enspace $\cdot$ \enspace 24 queries and 5,000 photos\par
+791 match judgments and 304 foil judgments\par\medskip
+\textbf{Chance that a match outranks a foil (AUC)}\par\smallskip
+\begin{tikzpicture}[x=7.1cm,y=.68cm]
+  \foreach \row/\method/\score/\percentlabel/\tone in {
+    2/{Whole photo (SigLIP2)}/0.475/{47.5\%}/muted,
+    1/{Check each clue separately}/0.510/{51.0\%}/muted,
+    0/{Require one shared object}/0.688/{68.8\%}/accent%
+  }{
+    \node[anchor=east] at (-.02,\row) {\method};
+    \fill[pale] (0,\row-.17) rectangle (1,\row+.17);
+    \fill[\tone] (0,\row-.17) rectangle (\score,\row+.17);
+    \node[anchor=west,font=\bfseries] at (\score+.015,\row) {\percentlabel};
+  }
+  \node[anchor=north,font=\scriptsize,text=muted] at (0,-.24) {0\%};
+  \node[anchor=north,font=\scriptsize,text=muted] at (1,-.24) {100\%};
+\end{tikzpicture}\par\smallskip
+Same Faster R-CNN boxes for both spatial methods.\par
+\textbf{Gain of 17.7 percentage points}\enspace (95\% CI 12.9 to 24.3)\par
+The top-ten ranking gain was uncertain.
+\end{center}
+\src{Whole-scene search report. \href{https://arxiv.org/abs/1405.0312}{COCO} \enspace \href{https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2007/}{PASCAL VOC 2007}}
+\note{\textbf{1:00.} Human annotation boxes plus a spacing rule define matches and foils, while Faster R-CNN supplies the boxes the two spatial methods search. Each of the 24 queries has equal weight. The gain uses unrounded results. Shared binding removes support for 110 of 216 previously supported foils and 56 of 569 previously supported matches. The interval resamples 13 noun groups on this fixed gallery. Every query mentions a chair or dining table.
+\par\medskip
+The top-ten gain is less certain: nDCG@10 increases from .457 to .492, a gain of .035 with a 95\% interval from $-.032$ to .159. Seventeen original queries have both matches and foils in the 4,948-photo PASCAL VOC 2007 gallery. Their AUC rises from .572 to .651 and nDCG@10 falls from .336 to .265. Both paired intervals include zero.}
+\end{frame}
+
+\begin{frame}{The shared rule works when the boxes are exact}
+\begin{center}
+\small Controlled edits \enspace $\cdot$ \enspace 120 trials, two opposite questions per trial\par\medskip
+{\small\renewcommand{\arraystretch}{1.44}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Method & \shortstack[r]{Both questions\\correct} & \shortstack[r]{Enough boxes\\in both photos}\\
+\midrule
+Exact boxes, separate clues & 60/120 & 240/240\\
+Exact boxes, one shared object & \topic{120/120} & 240/240\\
+Faster R-CNN, one shared object & 1/120 & 18/240\\
+OWLv2, one shared object & 14/120 & 68/240\\
+SigLIP2, whole photo & 29/120 & No boxes used\\
+\bottomrule
+\end{tabular*}}\par\medskip
+\small Each of the 240 choices compares two edited photos. Ties fail.\par
+Exact boxes come from the known positions of the cutouts.
+\end{center}
+\src{Formal report, Controlled pairs}
+\note{\textbf{0:55.} Return to the cup photos. The renderer knows where it pasted each object, so exact boxes isolate the logic. The 240 held-out photo-pair choices form 120 trials. A trial passes when both questions select their own correct photo. The boxes column counts individual choices where both photos contain enough detected instances of the requested categories.
+\par\medskip
+With detector boxes, every tie in the shared rows scores both photos zero. OWLv2 wins 64 individual choices, ties 175 and loses one. Half credit for ties gives it 63.1 percent on individual choices. SigLIP2 wins 123 individual choices and leads on the stricter two-question test among the methods that see only pixels.}
+\end{frame}
+
+\begin{frame}{The winner changes with the search task}
+\begin{center}
+\small What'sUp benchmark, subsets A and B \enspace $\cdot$ \enspace 205 left/right pairs, 410 photos\par\smallskip
+\textbf{Spatial moment} weights local image features by their horizontal position.\par\medskip
+{\small\renewcommand{\arraystretch}{1.53}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Method & Both choices right & Source ranked first & Source in top 10\\
+\midrule
+SigLIP2 whole photo & 4/205 & 129/410 & 333/410\\
+SigLIP2 + spatial moment & \topic{204/205} & 242/410 & 337/410\\
+Our OWLv2 object-pair index & 200/205 & \topic{369/410} & \topic{402/410}\\
+\bottomrule
+\end{tabular*}}\par\medskip
+\small Each caption searches two photos in the pair test and all 410 in the gallery test.
+\par The original subset A test reproduced \textbf{189/206} individual choices.
+\end{center}
+\src{\href{https://arxiv.org/abs/2310.19785}{What'sUp benchmark} \enspace \href{https://arxiv.org/abs/2611.05565}{Spatial moment preprint} \enspace \href{https://github.com/mahdims/vl-spatial-moment/blob/309d1c7903d3fc3f60f21911f88989ffff677b20/code/cluster/results/sketch_siglip2-b.json}{Authors' results}}
+\note{\textbf{1:00.} Each What'sUp photo pair shows the same objects in opposite left/right arrangements. The paired test checks each caption against both arrangements. In gallery search the designated source competes against 409 other photos. Each caption gets credit for retrieving its own designated source.
+\par\medskip
+The moment gives patch features opposite signs on opposite sides of the image. With the original scaling and subset A's individual-choice protocol, we reproduce Mostajabdaveh and Zhou's 189/206 correct decisions. The table combines the native and moment scores with scales estimated without target labels across the score matrix. The object-pair index asks OWLv2 for the same 65 nouns in every photo and keeps eight selected pairs per photo. We count all 205 pairs, including missing detections.}
+\end{frame}
+
+\begin{frame}{Similar photo recall, very different highlights}
+\begin{center}
+\small Fixed SigLIP2 ranks \enspace $\cdot$ \enspace 128 queries per gallery, one source photo per query\par\medskip
+{\small\renewcommand{\arraystretch}{1.53}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Outcome & RefCOCOg & Ref-Adv-s (Open Images)\\
+\midrule
+Source in the top five & 105/128 & 107/128\\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{Among the sources in the top five}}\\
+Correct highlight & \topic{71/105} & \topic{18/107}\\
+Usable box available, different box chosen & 30/105 & 43/107\\
+No usable box was available & 4/105 & 46/107\\
+\bottomrule
+\end{tabular*}}\par\medskip
+\small A usable box reaches at least 0.50 IoU with the reference box.
+\end{center}
+\src{Grounding evaluation report. \href{https://openaccess.thecvf.com/content_cvpr_2016/html/Mao_Generation_and_Comprehension_CVPR_2016_paper.html}{RefCOCOg} \enspace \href{https://proceedings.iclr.cc/paper_files/paper/2026/hash/ac37a79cc303ca982703f14caa033d8b-Abstract-Conference.html}{Ref-Adv}}
+\note{\textbf{1:00.} Each gallery contains 128 photos and one query per photo. With the ranking frozen, we check the highlighted crop whenever a query's source is in the top five. If the crop misses, we use the human annotation to see whether any stored crop had at least .50 IoU. That last check estimates how much a better selector could recover with the same boxes.
+\par\medskip
+RefCOCOg finds 105 sources and highlights 71 correctly. Open Images finds 107 sources and highlights 18 correctly. The 89 highlight errors there split into 43 cases with another usable stored crop and 46 cases needing a better proposal. The photos, query wording and competing images change together, so these counts describe the two galleries.}
+\end{frame}

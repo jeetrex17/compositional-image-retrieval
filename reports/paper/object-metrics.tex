@@ -1,0 +1,13 @@
+\pagehead{Box evidence}{What counts as the right object?}
+\lead{Inspect the individual detections in the cover photograph. The chair is the only role whose original box misses the reference.}
+\art{chair-evidence.pdf}{Enlarged crops from COCO 013659. Solid lines show detections; dashed lines show annotations. The reference chair lies outside the first crop. The alternative was found by inspecting annotations. Cover photo attribution applies.}
+
+For a proposed box $b$ and annotated box $g$, $\mathrm{IoU}(b,g)=|b\cap g|/|b\cup g|$. A prediction passes at $0.50$. For the spatial example, all three roles must pass and satisfy the requested order. For the human-description galleries, each query designates one target.
+
+\vspace{.08in}\hrule\vspace{.09in}
+\textbf{From one crop to an entire gallery.} Let $r_q$ be the rank of the designated photo for query $q$, and $h_q$ the IoU of the region the system highlights there. With $N$ queries:
+\[
+R_k=\frac{1}{N}\sum_q\mathbf{1}[r_q\le k],\qquad
+J_k=\frac{1}{N}\sum_q\mathbf{1}[r_q\le k]\,\mathbf{1}[h_q\ge .50].
+\]
+Replace $h_q$ with the best IoU among all retained proposals to get an oracle score $O_k$. Then $R_k-O_k$ counts the fraction lost because the right box was unavailable; $O_k-J_k$ counts the fraction lost because the system chose another box. These are exactly the two grounding errors on the gallery chart.

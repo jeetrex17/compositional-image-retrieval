@@ -108,6 +108,31 @@ def make_parser():
         type=Path,
         help="Indexed training photos as a COCO ZIP or flat JPEG directory",
     )
+    serve.add_argument(
+        "--layout-model",
+        type=Path,
+        help="OWLv2 checkpoint for spatial layouts; uses --holding-model if supplied",
+    )
+    serve.add_argument(
+        "--layout-crop-model",
+        type=Path,
+        help="Local SigLIP2 checkpoint for checking layout detector proposals against their object phrases",
+    )
+    serve.add_argument(
+        "--holding-model",
+        type=Path,
+        help="Local open-vocabulary detector checkpoint for holding searches",
+    )
+    serve.add_argument(
+        "--holding-pose",
+        type=Path,
+        help="Local TorchVision Keypoint R-CNN weights; defaults to the checkpoint beside --holding-model",
+    )
+    serve.add_argument(
+        "--holding-captions",
+        type=Path,
+        help="COCO archive for gallery captions when holding search is enabled",
+    )
     serve.set_defaults(run=serve_demo)
     return parser
 
@@ -166,7 +191,13 @@ def open_gallery(args):
             f"Index was built with {index.model_id!r}. Use that model or rebuild the index."
         )
     collection = load_coco(args.data_dir, limit=len(index.image_ids))
-    if set(index.image_ids) != set(collection.images):
+    dense_ids = set(index.image_ids)
+    validation_ids = set(collection.images)
+    # create_app resolves and validates the extra IDs against the scene previews.
+    expanded = getattr(args, "scene_images", None) and getattr(
+        args, "scene_index", None
+    )
+    if dense_ids != validation_ids and not (expanded and validation_ids < dense_ids):
         raise ValueError(
             "The COCO image IDs differ from the index. Rebuild the index for this gallery."
         )
@@ -245,6 +276,57 @@ def serve_demo(args):
         if relations is not None
         else None
     )
+    holding_detector_factory = None
+    if args.holding_model is not None:
+        from .holding_detector import HoldingDetector, DEFAULT_POSE_PATH
+
+        pose_path = (
+            args.holding_pose or args.holding_model.parent / DEFAULT_POSE_PATH.name
+        )
+        if not args.holding_model.is_dir():
+            raise ValueError("Holding detector checkpoint directory is missing.")
+        if not pose_path.is_file():
+            raise ValueError(
+                f"Holding search requires wrist pose weights at {pose_path}. "
+                "Use --holding-pose to select the local Keypoint R-CNN checkpoint."
+            )
+        if args.holding_captions is not None and not args.holding_captions.is_file():
+            raise ValueError("COCO caption archive is missing.")
+
+        def holding_detector_factory():
+            return HoldingDetector(
+                model_dir=args.holding_model, device=encoder.device, pose_path=pose_path
+            )
+    elif args.holding_captions is not None or args.holding_pose is not None:
+        raise ValueError("Holding captions and pose options require --holding-model.")
+
+    layout_detector_factory = None
+    if args.layout_model is not None and args.layout_model != args.holding_model:
+        from .holding_detector import HoldingDetector
+
+        if not args.layout_model.is_dir():
+            raise ValueError("Layout detector checkpoint directory is missing.")
+
+        def layout_detector_factory():
+            return HoldingDetector(model_dir=args.layout_model, device=encoder.device)
+
+    layout_crop_factory = None
+    if args.layout_crop_model is not None:
+        from .layout_crops import load_crop_verifier
+
+        if args.layout_model is None and args.holding_model is None:
+            raise ValueError(
+                "Layout crop verification requires a layout or holding detector."
+            )
+        if not args.layout_crop_model.is_dir():
+            raise ValueError("Layout crop model checkpoint directory is missing.")
+
+        def layout_crop_factory():
+            return load_crop_verifier(args.layout_crop_model, encoder.device)
+
+    caption_archive = args.holding_captions or (
+        args.data_dir / "downloads" / "annotations_trainval2017.zip"
+    )
     uvicorn.run(
         create_app(
             collection,
@@ -254,6 +336,11 @@ def serve_demo(args):
             args.relation_method,
             scenes=scenes,
             scene_images=args.scene_images,
+            holding_detector_factory=holding_detector_factory,
+            holding_caption_archive=args.holding_captions,
+            layout_detector_factory=layout_detector_factory,
+            layout_crop_factory=layout_crop_factory,
+            gallery_caption_archive=caption_archive if caption_archive.is_file() else None,
         ),
         host="127.0.0.1",
         port=args.port,

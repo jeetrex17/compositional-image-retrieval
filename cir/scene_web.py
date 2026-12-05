@@ -4,66 +4,120 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
+from .scene_vocabulary import canonical_noun, shared_noun
+from .scene_vocabulary import needs_semantic_ranking as needs_semantic_ranking
+from .scene_vocabulary import option_labels as option_labels
+from .scene_vocabulary import wording_note as wording_note
 
-_DIRECTION = r"(?:(?:to the )?(?:left|right) of|above|below)"
-_PHRASE = r"(?:a |an |the )?(.+?)"
-_CHAIN = re.compile(
-    rf"{_PHRASE} (?:is )?({_DIRECTION}) {_PHRASE},? (?:with|and) {_PHRASE} "
-    rf"(?:is )?({_DIRECTION}|on the other side of) (?:that same|the same) (.+)"
+
+_REQUEST_PREFIX = re.compile(
+    r"^(?:is there |(?:please )?(?:show me|find) "
+    r"(?:(?:an? )?(?:photos?|pictures?|images?) of )?)"
 )
-_BETWEEN = re.compile(rf"{_PHRASE} (?:is )?(?:horizontally )?between (.+)")
+_DIRECTION = (
+    r"(?:(?:(?:to|on) the )?(?:left|right)(?: side)? of|above|below|underneath|under)"
+)
+_PHRASE = r"(?:a |an |the )?(.+?)"
+_PAIR = re.compile(rf"{_PHRASE} (?:(?:is|are) )?({_DIRECTION}) {_PHRASE}")
+_CHAIN = re.compile(
+    rf"{_PHRASE} (?:(?:is|are) )?({_DIRECTION}) {_PHRASE},? (?:with|and) {_PHRASE} "
+    rf"(?:(?:is|are) )?({_DIRECTION}|on the other side of) (?:that same|the same|that) (.+)"
+)
+_OPPOSITE = re.compile(
+    rf"{_PHRASE} and {_PHRASE} (?:are )?on opposite sides of (?:the same |the |a |an )?(.+)"
+)
+_BETWEEN = re.compile(rf"{_PHRASE} (?:(?:is|are) )?(?:horizontally )?between (.+)")
 _COCO_JPEG = re.compile(r"(?:(?:val|train)2017/)?([0-9]{12})\.jpg")
 _MAX_JPEG_BYTES = 32 * 1024 * 1024
 
 
-def _plural(noun):
-    irregular = {
-        "person": "people",
-        "knife": "knives",
-        "mouse": "mice",
-        "sheep": "sheep",
-        "skis": "skis",
-        "scissors": "scissors",
-    }
-    if noun in irregular:
-        return irregular[noun]
-    if noun.endswith(("s", "sh", "ch", "x", "z")):
-        return noun + "es"
-    if noun.endswith("y") and len(noun) > 1 and noun[-2] not in "aeiou":
-        return noun[:-1] + "ies"
-    return noun + "s"
+def _spatial_text(query):
+    text = " ".join(query.lower().split()).rstrip(".!?").rstrip()
+    return _REQUEST_PREFIX.sub("", text, count=1)
 
 
-def _between_roles(text, labels):
-    if text.startswith("two "):
-        noun = next((n for n in labels if _plural(n) == text[4:]), None)
-        return noun, noun
+def _direction(phrase):
+    if phrase in {"under", "underneath"}:
+        return "below"
+    for token in phrase.split():
+        if token in {"left", "right", "above", "below"}:
+            return token
+    raise ValueError("Invalid spatial direction.")
+
+
+def natural_query_kind(query):
+    """Select one grammar so an unresolved layout cannot become a bare object."""
+    text = _spatial_text(query)
+    if any(pattern.fullmatch(text) for pattern in (_BETWEEN, _CHAIN, _OPPOSITE)):
+        return "scene"
+    if _PAIR.fullmatch(text):
+        return "relationship"
+    return "object"
+
+
+def parse_object_query(query, labels, resolve=canonical_noun):
+    """Match a complete object name with optional article and retrieval wrapper."""
+    match = re.fullmatch(_PHRASE, _spatial_text(query))
+    return resolve(match[1], labels) if match else None
+
+
+def parse_relation_query(query, labels, resolve=canonical_noun):
+    """Recognize a complete spatial statement with exactly two indexed noun phrases."""
+    text = _spatial_text(query)
+    match = _PAIR.fullmatch(text)
+    if not match:
+        return None
+    subject, direction, target = match.groups()
+    subject, target = resolve(subject, labels), resolve(target, labels)
+    if subject is None or target is None:
+        return None
+    return subject, _direction(direction), target
+
+
+def _between_roles(text):
+    if match := re.fullmatch(r"(?:two|2) (.+)", text):
+        return match[1], match[1]
     parts = re.fullmatch(rf"{_PHRASE} and {_PHRASE}", text)
     return parts.groups() if parts else (None, None)
 
 
-def parse_scene_query(query, labels):
+def parse_scene_query(query, labels, resolve=canonical_noun):
     """Only route complete supported expressions with indexed nouns to grounded search."""
-    text = " ".join(query.strip().lower().removesuffix(".").split())
+    text = _spatial_text(query)
     if match := _BETWEEN.fullmatch(text):
         first, remaining = match.groups()
-        anchor, last = _between_roles(remaining, labels)
+        anchor, last = _between_roles(remaining)
+        clauses = [["first", "between", "anchor", "last"]]
+    elif match := _OPPOSITE.fullmatch(text):
+        anchor, last, first = match.groups()
         clauses = [["first", "between", "anchor", "last"]]
     elif match := _CHAIN.fullmatch(text):
         first, d1, anchor, last, d2, repeated = match.groups()
-        if anchor != repeated:
+        # Preserve a shared instance while resolving its two noun phrases.
+        # Distinct model-inferred subclasses may map to the same coarse label.
+        if (
+            anchor != repeated
+            and canonical_noun(anchor, labels) is None
+            and canonical_noun(repeated, labels) is None
+        ):
             return None
-        d1 = d1.removeprefix("to the ").removesuffix(" of")
+        anchor = shared_noun(resolve(anchor, labels), resolve(repeated, labels), labels)
+        if anchor is None:
+            return None
+        d1 = _direction(d1)
         if d2 == "on the other side of":
             d2 = {"left": "right", "right": "left", "above": "below", "below": "above"}[
                 d1
             ]
         else:
-            d2 = d2.removeprefix("to the ").removesuffix(" of")
+            d2 = _direction(d2)
         clauses = [["first", d1, "anchor"], ["last", d2, "anchor"]]
     else:
         return None
-    if any(noun not in labels for noun in (first, anchor, last)):
+    first, anchor, last = (
+        resolve(noun, labels) if noun else None for noun in (first, anchor, last)
+    )
+    if None in (first, anchor, last):
         return None
     return {
         "objects": {"first": first, "anchor": anchor, "last": last},

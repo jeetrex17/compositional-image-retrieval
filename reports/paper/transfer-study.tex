@@ -1,0 +1,11 @@
+\pagehead{Ranking experiment}{Does spatial binding help on a new gallery?}
+\lead{If one person must satisfy both relations, some false matches disappear. Some true matches also lose support when their boxes are missing. The effect depends on the query set.}
+\art{ranking-transfer.pdf}{Dots are paired differences between ranking methods on identical detections. Lines show 95\% intervals from 2,000 bootstrap resamples of noun groups. Zero means that the two methods tie on that metric.}
+\pair{Test construction}{A positive contains the requested chain. A \emph{foil} contains both relations but needs different middle objects for the two clues. Human annotations supply the boxes; a five-percent center-separation rule judges the geometry.}
+{Transport to VOC}{We screened out four shared Flickr sources, leaving 4,948 test photos. The VOC-specific panel has 24 supported queries; only 17 of the original 24 COCO queries have both a positive and a foil in VOC.}
+\vspace{.16in}\hrule\vspace{.10in}
+\textbf{What does the graph measure?} For a query, draw a positive $p$ and foil $f$ uniformly from its judged sets. With $S$ the ranking score,
+\[
+\mathrm{AUC}=\Pr[S(p)>S(f)]+\tfrac12\Pr[S(p)=S(f)].
+\]
+Average over queries. nDCG@10 instead discounts a relevant hit by $1/\log_2(1+\text{rank})$ and normalizes by the best possible top ten. On the original queries carried to VOC, AUC rose by .078 while nDCG fell by .070. Both intervals include zero.

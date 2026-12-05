@@ -76,7 +76,43 @@ V-COCO provided a separate test of whether localizing a person and an object hel
 | BLIP on predicted person–object crop, with whole-photo fallback | 22/64 |
 | Mean of crop and whole-photo BLIP | 23/64 |
 
-The proposed crop fusion fixed five pairs and broke four relative to whole-photo BLIP. The gain was 1.56 percentage points (paired 95% bootstrap interval −7.81 to +10.94). The detector supplied both classes on 107/128 photos. We retained all 21 missing localizations using the full-photo score. We matched the highest-confidence person and object independently, which can select people or objects unrelated to the actual interaction. Of the 128 photos, 94 occurred in BLIP’s published COCO pretraining manifest. The test provides little evidence for improved action recognition. The interactive index exposes geometric predicates. [Frozen panel](results/relations/action-panel.json) · [All action scores](results/relations/action-scores.json)
+The proposed crop fusion fixed five pairs and broke four relative to whole-photo BLIP. The gain was 1.56 percentage points (paired 95% bootstrap interval −7.81 to +10.94). The detector supplied both classes on 107/128 photos. We retained all 21 missing localizations using the full-photo score. We matched the highest-confidence person and object independently, which can select people or objects unrelated to the actual interaction. Of the 128 photos, 94 occurred in BLIP’s published COCO pretraining manifest. The test provides little evidence for improved action recognition. The spatial index uses geometric predicates. [Frozen panel](results/relations/action-panel.json) · [All action scores](results/relations/action-scores.json)
+
+## Open-vocabulary holding search
+
+For “a person holding a pen,” the demo first proposes up to 24 photos by cosine similarity between the full query and each image embedding. OWLv2 reads their pixels and proposes boxes for a hand and the requested object. A person-specific wrist estimate links the hand to its possible holder. The result displays the evidence for that one assignment. Ambiguous ownership or missing evidence can leave a photo out. When an independent indexed detection closely covers the proposed object and strongly favors an incompatible category, the demo withholds that box and reports the disagreement.
+
+The candidate limit applies to pixel inspection. A matching photo elsewhere in the gallery can be missed. Tiny objects, cropping and occlusion also affect the result, especially on the 384-pixel training previews. The holding score ranks estimated contacts in a still image.
+
+In COCO photo 168022, two people sit over one book. A box-overlap rule attached the pen to the observer on the left. The pose-based check links the pen to the right wrist of the writer on the right. It also found the writing hand in photo 22371 and rejected the desk-only pens in photos 480212 and 76731. It missed the writing hands in photos 255483 and 498114. These are six qualitative checks.
+
+To enable this mode, prepare the pinned OWLv2 checkpoint and TorchVision pose weights locally. The COCO captions archive is already present after the validation dataset download.
+
+```sh
+uv run --locked --extra relations python - <<'PYMODEL'
+from huggingface_hub import snapshot_download
+from cir.relation_external import CHECKPOINTS
+repo, revision, _ = CHECKPOINTS["owlv2"]
+snapshot_download(repo, revision=revision, local_dir="data/local/relations/models/owlv2",
+    allow_patterns=["*.json", "*.txt", "model.safetensors"])
+PYMODEL
+curl -fL --no-clobber https://download.pytorch.org/models/keypointrcnn_resnet50_fpn_coco-fc266e95.pth \
+  -o data/local/relations/models/keypointrcnn_resnet50_fpn_coco-fc266e95.pth
+uv run --locked --extra relations --extra vocabulary python -m cir serve \
+  --model data/local/tinyclip --scene-index data/local/demo-scenes/validation.npz \
+  --holding-model data/local/relations/models/owlv2 \
+  --holding-captions data/local/coco/downloads/annotations_trainval2017.zip
+```
+
+For the expanded gallery, add the holding flags to the full-gallery launch command. The pose checkpoint is loaded from the sibling file shown above or from an explicit `--holding-pose` path. [Expanded gallery setup](whole-scene-search.md#scaling-the-searchable-gallery)
+
+## Open-vocabulary layout search
+
+Enable this path with `--layout-model data/local/relations/models/owlv2` and a text encoder. A server already using `--holding-model` can share its OWLv2 detector. Layout checks alone require no pose weights. Add `--layout-crop-model data/local/relations/models/siglip2` to have SigLIP2 compare each proposed crop with the requested noun phrase before evaluating its position. This is enabled in the local demo.
+
+For “a human next to a potty box,” the search keeps the phrase “potty box” and uses “person” as the detector prompt for “human.” Cosine similarity between the full query and each image embedding selects up to 24 candidate photos. OWLv2 then proposes boxes in each photo. The optional crop check compares support for the phrase with a generic object prompt and checks competing boxes against the full image. If an overlapping indexed detection suggests a different label, that label can rule out the proposal when the surrounding crop and full image both strongly favor it. For example, a dispenser beside a child can have a high detector score for “potty box” even when the toilet elsewhere in the same photo is a better match. For “next to,” two distinct boxes must have facing edges, a small gap relative to image and object size, and limited overlap. A person enclosing an object or two objects across the room can fail this check. “Near” allows a larger gap. These checks describe the two-dimensional photograph.
+
+Left, right, above and below compare box centers in the photograph. These checks also support horizontal “between” and three-object queries that refer to a shared object. Indexed text layouts check the spatial index on a cosine shortlist of up to 256 photos. On both paths, the relation score orders the matches and full-query cosine breaks ties. A returned layout carries the particular boxes used for every role. The candidate limit and detector errors can cause missed matches. The interface reports how many photos it inspected and offers a separate image-similarity search.
 
 ## Reproduce the COCO experiments
 

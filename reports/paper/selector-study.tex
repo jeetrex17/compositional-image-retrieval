@@ -1,0 +1,11 @@
+\pagehead{Region selection}{How many highlights can be repaired?}
+\lead{Keep the ranked photos. Change only which three objects the spatial search engine highlights.}
+{\centering\includegraphics[width=.86\linewidth]{witness.pdf}\par}{\small\sffamily Annotation-positive results in the top ten for 24 queries per gallery. One photo may appear under several queries. Each segment counts query--photo appearances.}
+\pair{Train on a different set of photos}{A logistic model ranks triples using 28 features, including box geometry, confidence and gaps. Each training photo has equal total weight. Training used a screened sample of 5,000 COCO photos.}
+{Test with photo ranks frozen}{Confirmed triples increased from 44 to 59 on COCO and 59 to 71 on VOC. Together that is 130 of 203 relevant results, up from 103. The retained boxes could support at most 169 correct triples.}
+\vspace{.18in}\hrule\vspace{.10in}
+\textbf{Can agreement certify a single box?} On the 128 RefCOCOg sources, choose the prediction most similar to the other two models' boxes:
+\[
+ b^*=\arg\max_{b_i}\sum_{j\ne i}\mathrm{IoU}(b_i,b_j).
+\]
+{\centering\includegraphics[width=.77\linewidth]{agreement.pdf}\par}{\small\sffamily Agreement selected 78 correct targets. Five prespecified display thresholds were tested with 64 calibration labels. No simultaneous 95\% upper bound met the 20\% error budget for unrevealed photos.}

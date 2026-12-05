@@ -1,0 +1,177 @@
+% From this directory, run latexmk -pdf main.tex or pdflatex main.tex twice.
+% Define \rehearsal before inputting main.tex to render timed presenter notes.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,array,amsmath,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{accent}{gray}{.12}
+\definecolor{ink}{gray}{.09}
+\definecolor{muted}{gray}{.30}
+\definecolor{pale}{gray}{.93}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{frametitle}{\vspace{2mm}\insertframetitle\par\vspace{.7mm}}
+\newcommand{\partnamefortalk}{Problem and prior work}
+\setbeamertemplate{footline}{\hspace*{8mm}{\color{muted}\scriptsize
+\partnamefortalk}\hfill
+{\color{muted}\scriptsize\insertframenumber/22}\hspace*{8mm}\vspace*{2mm}}
+\newcommand{\src}[1]{\par\smallskip{\color{muted}\scriptsize #1\par}}
+\newcommand{\topic}[1]{{\color{accent}\bfseries #1}}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\newcommand{\bignumber}[1]{{\color{accent}\fontsize{19}{22}\selectfont\bfseries #1}}
+\graphicspath{{figures/}}
+\title{Compositional Image Retrieval}
+\subtitle{Searching photographs by objects and their relationships}
+\author{Jeetrajsinh Gohil and Prashit Vora}
+\institute{DA-IICT, Gandhinagar}
+\date{December 2026}
+\ifdefined\rehearsal
+\newcommand{\finishby}{\ifcase\insertframenumber \or 0:15 \or 1:00 \or 1:55 \or 2:50 \or 3:40 \or 4:20 \or 5:15 \or 6:20 \or 7:35 \or 8:35 \or 9:30 \or 10:30 \or 11:25 \or 12:25 \or 13:25 \or 14:00 \or 14:35 \or 15:00\fi}
+\setbeameroption{show only notes}
+\setbeamertemplate{note page}{\vspace*{3mm}{\color{accent}\small Rehearsal \quad Finish this slide by \finishby\hfill Slide \insertframenumber\ of 18}\par\smallskip
+{\Large\bfseries\ifnum\insertframenumber=1 Compositional Image Retrieval\else\insertshortframetitle\fi}\par\medskip\normalsize\insertnote}
+\fi
+\begin{document}
+\begin{frame}[plain]
+\vfill
+{\color{accent}\large DA-IICT, Gandhinagar}\par\medskip
+{\fontsize{26}{30}\selectfont\bfseries Compositional Image Retrieval\par}
+\vspace{2mm}
+{\Large Searching photographs by objects and their relationships\par}
+\vspace{9mm}
+Jeetrajsinh Gohil  and  Prashit Vora\par
+{\small Information Retrieval Project \quad December 2026}
+\vfill
+\note{\textbf{0:15.} We study text-to-image retrieval. Someone types a description and the system returns a ranked list of photographs. Our focus is how the system handles relationships between particular objects. Let me show the smallest example.}
+\end{frame}
+
+
+\begin{frame}{The search problem}
+\large A user describes a scene. We want to rank the photos that satisfy the \textbf{whole description} first.\par\bigskip
+\normalsize\textbf{Example query}\quad A cup between two bottles.\par\medskip
+\begin{center}
+\begin{tikzpicture}[
+ cup/.pic={\draw[thick,fill=white] (-.29,.63) -- (-.24,.12) .. controls (-.23,.03) and (.21,.03) .. (.23,.12) -- (.29,.63) -- cycle;
+           \draw[thick] (.28,.52) .. controls (.57,.58) and (.55,.20) .. (.25,.22);},
+ bottle/.pic={\draw[thick,fill=pale] (-.22,.04) -- (.22,.04) -- (.22,.69) .. controls (.21,.80) and (.09,.84) .. (.09,.91)
+              -- (.09,1.18) -- (-.09,1.18) -- (-.09,.91) .. controls (-.09,.84) and (-.21,.80) .. (-.22,.69) -- cycle;
+              \draw[semithick] (-.10,1.11) -- (.10,1.11);}
+ ]
+ \pic at (0,0) {bottle}; \pic at (1,0) {cup}; \pic at (2,0) {bottle};
+ \pic at (6.2,0) {cup}; \pic at (7.2,0) {bottle}; \pic at (8.2,0) {bottle};
+ \node[anchor=north,font=\small] at (1,-.18) {\textbf{Match}\quad A bottle on each side};
+ \node[anchor=north,font=\small] at (7.2,-.18) {\textbf{Near-miss}\quad Both bottles on the right};
+\end{tikzpicture}
+\end{center}
+\medskip This is a \textbf{compositional} query. Which photo belongs first depends on how the objects relate to one another.
+\note{\textbf{0:45.} Imagine typing the query into a photo collection. The result is an ordered list. Rank one means the first photo you see. Point to the photos' schematic layouts. Both name exactly the objects in the request, yet only the first puts the cup in the middle. This is what compositional means here. The user cares about how the objects fit together. We also want the search engine to point to the actual objects that justify each result. The demo's top photo for this query actually put the bottle, cup and bottle centers at 22, 58 and 91 percent of the frame width, respectively. How can we represent that kind of relationship?}
+\end{frame}
+
+\begin{frame}{A scene graph describes objects and their relationships}
+Each \textbf{node} represents an object. Each labeled \textbf{arrow} states a relationship.\par\bigskip
+\begin{center}
+\begin{tikzpicture}[object/.style={draw=ink,minimum width=2.45cm,minimum height=.83cm},relation/.style={-{Stealth[length=2.5mm]},thick}]
+\node[object] (dog) at (0,0) {Dog};
+\node[object] (person) at (4.3,0) {Person};
+\node[object] (bike) at (8.6,0) {Bicycle};
+\draw[relation] (dog) -- node[above,font=\small]{left of} (person);
+\draw[relation] (person) -- node[above,font=\small]{left of} (bike);
+\end{tikzpicture}
+\end{center}
+\medskip\textbf{Read it aloud}\quad A dog is left of a person, and that person is left of a bicycle.\par\medskip
+\textbf{Near-miss, from left to right}\quad Ana, bicycle, dog, Ben.\par\smallskip
+The dog is left of Ben. Ana is left of the bicycle. Neither person satisfies both clues.
+\note{\textbf{0:55.} Read each arrow from its starting node. The dog is left of the person. The person is left of the bicycle, which means the bicycle is on that person's right. The single middle node is the whole point. Picture the order Ana, bicycle, dog, Ben. The dog is left of Ben, and Ana is left of the bicycle. Both clues are true separately, yet neither person satisfies both. We call a near-miss like that a foil. A scene graph can also record attributes, such as a red bicycle. Now we can ask what happened when researchers used these graphs for search.}
+\end{frame}
+
+\begin{frame}{How Johnson et al. tested scene graphs}
+\textbf{\href{https://openaccess.thecvf.com/content_cvpr_2015/html/Johnson_Image_Retrieval_Using_2015_CVPR_paper.html}{Image Retrieval Using Scene Graphs}}\quad Johnson et al., CVPR 2015\par\medskip
+For each query, the model ranked 1,000 photos. The \textbf{source rank} was the position of the known photo (1 = first). The \textbf{median} was the middle of those positions across 150 queries.\par\smallskip
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule What the model scored & Median source rank\\\midrule
+Objects alone & 28th place\\
+Objects, attributes and relationships & \textbf{14th place}\\\bottomrule
+\end{tabular}
+\end{center}
+\smallskip Adding attributes and relationships brought the typical source photo closer to the top of the list.
+\note{\textbf{0:55.} Johnson's team took the human-drawn graph of a known photo and used it as the search query. For each query they wrote down where the original photo appeared. Sort those 150 positions and average the two middle ones. That gives median source rank. Objects alone gave a median of 28. Adding attributes gave 17.5. With attributes and relationships it was 14. These are positions in a ranked list, and they summarize different model settings across the queries. Johnson's model already bound two clues to the same person. Our experiment isolates what that binding contributes with the detector held fixed. Table 2(a) reports their figures.}
+\end{frame}
+
+\renewcommand{\partnamefortalk}{Study design}
+\begin{frame}{Does requiring the same object improve the ranking?}
+For each photo, an object detector predicts boxes around the objects it recognizes. Both scoring methods receive the same boxes.\par\bigskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\textbf{Two ways to score a photo}\par\medskip
+\emph{Independent clues}\quad Each clue can choose its own person.\par\medskip
+\emph{Shared object}\quad Both clues must choose the same person.
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{COCO (Common Objects in Context)}\par\medskip
+5,000 validation photos, 24 spatial queries. Human box annotations identify matches and near-misses.\par\medskip
+\small Adding 118,287 training photos gives 123,287 photos for the scale test.
+\end{column}\end{columns}
+\note{\textbf{0:50.} Johnson asked whether a graph could retrieve its source. We ask how often one scoring rule prefers a true match over a disconnected near-miss, and whether the highlighted boxes support the result. We give both scoring rules the same detector output. Independent clues can select different people. Shared binding must use one person. Human COCO annotations supply the judgments. The fixed test contained 791 positive and 304 foil query--photo judgments. COCO also provides 25,014 human captions for the description-search test. We added the training photos for scale, with detector training exposure, and tested transfer separately on 4,948 screened VOC photos.}
+\end{frame}
+
+\begin{frame}{A controlled dataset tests whether the answer changes}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.54\textwidth}\centering
+\includegraphics[width=\linewidth,height=5.75cm,keepaspectratio]{balanced-twin.png}
+\end{column}
+\begin{column}{.43\textwidth}
+\textbf{Within each row, only the cup moves.}\par\medskip
+\textit{Top row}\quad Which photo puts the cup between the bears?\par\smallskip
+\textit{Bottom row}\quad Which photo puts the cup between the trucks?\par\medskip
+\small The correct column flips. Each of 120 held-out trials contains both questions (240 image pairs).
+\end{column}\end{columns}
+\src{COCO cutouts, composited and annotated. \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}. \href{https://www.flickr.com/photos/mdgovpics/6220306659/}{MDGovpics}, \href{https://www.flickr.com/photos/calliope/2113224886/}{Muffet}, \href{https://www.flickr.com/photos/mikecogh/2926009969/}{mikecogh}, \href{https://www.flickr.com/photos/stupid_systemus/8698627837/}{stupid\_systemus}, \href{https://www.flickr.com/photos/ell-r-brown/9211776644/}{ell brown}, \href{https://www.flickr.com/photos/29548659@N05/9683286086/}{konstantinmaximov}, \href{https://www.flickr.com/photos/nirak/2569402304/}{karindalziel}.}
+\note{\textbf{0:40.} Real photos can differ in many ways. Here we move the cup while leaving the rest of the row alone. Point to the left image for the bears and the right image for the trucks. A trial succeeds only when both questions are answered correctly. The composites used 583 source photos in 30 disjoint blocks. Six blocks supplied development examples and 24 supplied held-out trials. The paired design lets us ask whether the search responds to the arrangement or simply prefers one picture. Next, how does the system score a candidate photo?}
+\end{frame}
+
+\renewcommand{\partnamefortalk}{Retrieval methods}
+\input{methods}
+\renewcommand{\partnamefortalk}{Evaluation and results}
+\input{results}
+
+\begin{frame}{The search found the room. Which chair did it mean?}
+\noindent\large A chair left of a person, with a dining table to their right.
+\begin{center}\includegraphics[width=.94\linewidth,height=5.5cm,keepaspectratio]{witness-example.png}\end{center}
+\src{COCO photo 013659 appeared eighth in the results. \href{https://www.flickr.com/photos/angusgr/5987177856/}{Weekend Hacking, Angus Gratton}. \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}.}
+\note{\textbf{0:35.} Both panels show the same photograph at the same rank. The returned chair on the left has zero overlap with every eligible reference chair. On the right, an audit uses the human annotation to find another chair the detector already saved. Its overlap is .687, and the person and dining table already match. This is a selection error. Once a useful box is present, can we learn to choose it?}
+\end{frame}
+
+\begin{frame}{Can a different box choice fix the highlight?}
+We kept the photo rankings fixed and changed only the three boxes shown with each result. A set counts as correct when all three boxes match an annotated scene.\par\medskip
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule Relevant top-ten results & Original choice & Learned selector\\\midrule
+COCO (113 results) & 44 correct & 59 correct\\
+VOC (90 results) & 59 correct & 71 correct\\\midrule
+Both collections (203 results) & 103 correct & \textbf{130 correct}\\\bottomrule
+\end{tabular}
+\end{center}
+\note{\textbf{0:35.} We fitted a logistic model on 28 features of box geometry and detector confidence. Training used 813,864 proposed triples from 3,624 COCO train photos. We held the top-ten image rankings fixed and changed only the boxes displayed. A triple passed when all three boxes overlapped one eligible annotated chain at IoU at least .50. A given photo can appear under more than one query. The audits motivated this exploratory selector, so an independent evaluation would be valuable.}
+\end{frame}
+
+\renewcommand{\partnamefortalk}{Conclusions}
+\begin{frame}{Conclusion}
+\textbf{One object for both clues.}\par
+On 24 COCO queries, a true match beat a near-miss 51\% of the time with independent clues and 69\% with a shared object, counting ties as half.\par\bigskip
+\textbf{A correct photo can still have the wrong highlight.}\par
+On 107 Open Images queries whose source appeared in the top five, the system highlighted the intended object in 18.\par\bigskip
+\textbf{Next test}\quad Ask people to judge both the ranked photos and the highlighted objects.
+\note{\textbf{0:25.} Shared binding helped reject near-misses on our COCO panel. Getting the source photo into view still left two ways to fail. The detector could miss the intended object, or the scorer could choose the wrong one. Our next measurement would pool top results from several systems, ask independent raters which photos fit, and have them judge the highlighted objects separately.}
+\end{frame}
+
+\ifdefined\rehearsal\else
+\renewcommand{\partnamefortalk}{Research references}
+\input{references}
+\fi
+\end{document}

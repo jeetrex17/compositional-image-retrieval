@@ -1,0 +1,20 @@
+\pagehead{Score analysis}{Why a contrast score can pick two distractors}
+\lead{A crop can look more relevant to one phrase than another while being a poor match to both. The problem appears when the system can choose among more than two regions.}
+
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lrrrr}\toprule
+Illustrative similarity & Target A & Target B & Other C & Other D\\\midrule
+Phrase A & .90 & .80 & .20 & $-.30$\\
+Phrase B & .80 & .90 & $-.30$ & .20\\\bottomrule
+\end{tabular}
+\end{center}
+\pair{Sum of matches}{Assigning A and B to their targets gives $.90+.90=1.80$. Assigning them to C and D gives only $.20+.20=.40$.}
+{Subtract the rival score}{The target pair earns $.10+.10=.20$. The distractors earn $.50+.50=1.00$ because each gets a negative score from the other phrase.}
+
+\vspace{.20in}\hrule\vspace{.12in}
+\textbf{When do the two rules agree?}
+Write $a_i=s(q_A,i)$ and $b_i=s(q_B,i)$. For assignment $i\to A,\ j\to B$, the raw sum is $S_{ij}=a_i+b_j$. The contrast rule is
+\[
+ C_{ij}=(a_i-b_i)+(b_j-a_j)=2S_{ij}-(a_i+b_i+a_j+b_j).
+\]
+For a fixed pair $\{i,j\}$ the parenthesized term is constant, so both rules prefer the same assignment. Searching over different pairs changes the penalty. In the OWLv2 experiment, contrast selected a patch with median within-query rank 780 out of 3,600. None of its 128 pairs matched both targets.

@@ -27,7 +27,7 @@
         <a id="scene-mode" href="/?mode=scenes">Whole scenes</a>
       </nav>
       <p id="search-hint" class="intro">Describe the scene you want to find in the COCO collection.</p>
-      <form id="search-form" role="search">
+      <form id="search-form" role="search" aria-label="Search with text">
         <label class="visually-hidden" for="query">Describe an image</label>
         <div class="input-row">
           <span class="search-icon" aria-hidden="true"></span>
@@ -36,18 +36,28 @@
           <button class="submit" type="submit">Search <span aria-hidden="true">→</span></button>
         </div>
       </form>
-      <div class="examples" id="caption-examples" aria-label="Example queries">
+      <div class="examples" id="caption-examples" aria-label="Description example queries">
         <span>Try</span>
+        <button type="button" data-query="a snowy mountain landscape">A snowy mountain landscape</button>
         <button type="button" data-query="a dog to the left of a person">A dog to the left of a person</button>
         <button type="button" data-query="two people on a bench">Two people on a bench</button>
-        <button type="button" data-query="a vase with yellow flowers">A vase with yellow flowers</button>
+        <button type="button" data-query="a dog left of a person and a bicycle right of the same person">A dog left of a person and a bicycle right of the same person</button>
       </div>
-      <div class="examples" id="scene-examples" aria-label="Whole-scene queries" hidden>
+      <div class="examples" id="relation-examples" aria-label="Relationship example queries" hidden>
+        <span>Try</span>
+        <button type="button" data-query="a dog to the left of a person">A dog to the left of a person</button>
+        <button type="button" data-query="a person to the left of a dog">A person to the left of a dog</button>
+      </div>
+      <div class="examples" id="scene-examples" aria-label="Whole-scene example queries" hidden>
         <span>Try</span>
         <button type="button" data-query="a cup between two bottles">A cup between two bottles</button>
-        <button type="button" data-query="a dog left of a person with a bicycle to the right of that same person">A dog and bicycle on opposite sides of the same person</button>
+        <button type="button" data-query="a dog left of a person and a bicycle right of the same person">A dog left of a person and a bicycle right of the same person</button>
+        <button type="button" data-query="a person between two elephants">A person between two elephants</button>
+        <button type="button" data-query="a person between two surfboards">A person between two surfboards</button>
+        <button type="button" data-query="a bottle left of a wine glass and a person right of the same wine glass">A bottle left of a wine glass and a person right of the same wine glass</button>
+        <button type="button" data-query="a chair left of a dining table and a person right of the same dining table">A chair left of a dining table and a person right of the same dining table</button>
       </div>
-      <form id="relationship-form" role="search" hidden>
+      <form id="relationship-form" role="search" aria-label="Choose an object pair" hidden>
         <div class="relationship-inputs">
           <label>First object<select id="subject" name="subject" required></select></label>
           <label>Position<select id="relation" name="relation">
@@ -70,11 +80,13 @@
         <h2 id="results-title">Gallery preview</h2>
         <div class="results-meta">
           <p id="results-status" role="status">Loading photos…</p>
+          <a id="similarity-link" hidden>Try image similarity</a>
           <button type="button" id="reverse-query" hidden>Swap objects</button>
           <button type="button" id="reset" hidden>Clear search</button>
         </div>
       </div>
-      <ol id="results" class="results" aria-label="Photos"></ol>
+      <p id="interpretation" aria-live="polite" hidden></p>
+      <ul id="results" class="results" aria-label="Photos"></ul>
     </section>
   </main>
   <dialog id="photo-detail" aria-labelledby="detail-title">

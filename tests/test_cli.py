@@ -120,3 +120,71 @@ def test_serve_loads_packed_relationship_index_for_selected_gallery(
     ).json()["results"]
     assert [result["image_id"] for result in results] == [21]
     assert results[0]["evidence"]["subject"]["label"] == "cup"
+
+
+def test_expanded_dense_gallery_requires_a_preview_source(monkeypatch):
+    from types import SimpleNamespace
+    from pathlib import Path
+
+    import pytest
+    from cir import cli, coco, models, search
+
+    index = SimpleNamespace(model_id="tinyclip", image_ids=(1, 2, 3))
+    validation = SimpleNamespace(images={1: Path("000000000001.jpg")})
+    monkeypatch.setattr(search.SearchIndex, "load", lambda _: index)
+    monkeypatch.setattr(coco, "load_coco", lambda *_, **__: validation)
+    monkeypatch.setattr(models, "CLIPEncoder", FixtureEncoder)
+    args = cli.make_parser().parse_args(["serve", "--model", "tinyclip"])
+    with pytest.raises(ValueError, match="image IDs"):
+        cli.open_gallery(args)
+    args.scene_images = Path("previews.zip")
+    args.scene_index = Path("scenes.npz")
+    assert cli.open_gallery(args)[:2] == (validation, index)
+    validation.images = {4: Path("000000000004.jpg")}
+    with pytest.raises(ValueError, match="image IDs"):
+        cli.open_gallery(args)
+
+
+def test_holding_detector_is_configured_lazily(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    import uvicorn
+    from cir import cli, web
+
+    model = tmp_path / "detector"
+    model.mkdir()
+    pose = tmp_path / "pose.pth"
+    captions = tmp_path / "annotations.zip"
+    captions.touch()
+    captured = {}
+    monkeypatch.setattr(
+        cli, "open_gallery", lambda _: (None, None, SimpleNamespace(device="cpu"))
+    )
+    monkeypatch.setattr(web, "create_app", lambda *_, **kwargs: captured.update(kwargs))
+    monkeypatch.setattr(uvicorn, "run", lambda *args, **kwargs: None)
+    assert (
+        cli.main(
+            ["serve", "--index-dir", str(tmp_path), "--holding-captions", str(captions)]
+        )
+        == 1
+    )
+    base = ["serve", "--index-dir", str(tmp_path), "--holding-model", str(model)]
+    assert cli.main(base) == 1
+    pose.touch()
+    assert (
+        cli.main(
+            [
+                "serve",
+                "--index-dir",
+                str(tmp_path),
+                "--holding-pose",
+                str(pose),
+                "--holding-model",
+                str(model),
+                "--holding-captions",
+                str(captions),
+            ]
+        )
+        == 0
+    )
+    assert captured["holding_caption_archive"] == captions
+    assert callable(captured["holding_detector_factory"])

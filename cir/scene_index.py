@@ -1,6 +1,7 @@
 """Ground a small scene graph in one consistent, injective assignment of detector boxes."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -105,6 +106,20 @@ def _evaluate(clauses, score_edge):
     )
 
 
+@lru_cache(maxsize=128)
+def _class_lookup(codes):
+    table = np.zeros(256, dtype=bool)
+    table[list(codes)] = True
+    table.flags.writeable = False
+    return table
+
+
+def _class_matches(labels, code):
+    if isinstance(code, tuple):
+        return _class_lookup(code)[labels]
+    return labels == code
+
+
 def _matching_assignments(regions, codes, clauses):
     """Bind variables in order, dropping an assignment as soon as a clause fails."""
     docs = np.arange(len(regions))
@@ -116,7 +131,7 @@ def _matching_assignments(regions, codes, clauses):
         for clause in clauses
     ]
     for i, code in enumerate(codes):
-        parent, slot = np.nonzero(regions[docs, :, 0] == code)
+        parent, slot = np.nonzero(_class_matches(regions[docs, :, 0], code))
         options = assignments[parent]
         valid = ~(options == slot[:, None]).any(axis=1)
         docs = docs[parent[valid]]
@@ -149,7 +164,7 @@ def _chunks(regions, candidates, codes):
     for start in range(0, len(candidates), 512):
         rows = candidates[start : start + 512]
         labels = regions[rows, :, 0]
-        counts = np.stack([(labels == c).sum(axis=1) for c in codes])
+        counts = np.stack([_class_matches(labels, c).sum(axis=1) for c in codes])
         work = np.cumsum(np.prod(counts, axis=0, dtype=np.int64))
         lower = 0
         while lower < len(rows):
@@ -180,7 +195,9 @@ def _ranked_bound(regions, candidates, codes, clauses, scores, witnesses, limit)
     labels = regions[candidates, :, 0]
     conf = regions[candidates, :, 1]
     maxima = {
-        code: np.where(labels == code, conf, 0).max(axis=1).astype(np.float32)
+        code: np.where(_class_matches(labels, code), conf, 0)
+        .max(axis=1)
+        .astype(np.float32)
         for code in set(codes)
     }
 
@@ -306,6 +323,18 @@ class SceneIndex:
         regions[:, :, 0] = recode[regions[:, :, 0]]
         return cls._from_regions(ids, labels, regions)
 
+    def detections_for_row(self, row):
+        """Read concrete labels, confidences and normalized boxes for one indexed photo."""
+        return [
+            {
+                "label": self.labels[int(record[0]) - 1],
+                "score": float(record[1]) / 255,
+                "box": (record[2:] / 255).tolist(),
+            }
+            for record in self._regions[row]
+            if record[0]
+        ]
+
     @property
     def region_nbytes(self):
         return self._regions.nbytes
@@ -314,7 +343,12 @@ class SceneIndex:
     def posting_nbytes(self):
         return sum(p.nbytes for p in self._postings)
 
-    def _match(self, query, method, evidence, limit=None):
+    def _group_posting(self, code):
+        if isinstance(code, tuple):
+            return np.unique(np.concatenate([self._postings[c - 1] for c in code]))
+        return self._postings[code - 1]
+
+    def _match(self, query, method, evidence, limit=None, options=None, candidate_rows=None):
         if not isinstance(query, SceneQuery) or method not in ("bound", "independent"):
             raise ValueError(
                 "Use a validated SceneQuery and method 'bound' or 'independent'."
@@ -325,14 +359,22 @@ class SceneIndex:
             if evidence
             else None
         )
-        labels = [label for _, label in query.objects]
-        if any(label not in self.labels for label in labels):
-            return scores, witnesses
-        codes = [self.labels.index(label) + 1 for label in labels]
-        posting_lists = sorted([self._postings[c - 1] for c in set(codes)], key=len)
+        codes = []
+        label_codes = {label: i for i, label in enumerate(self.labels, 1)}
+        for role, label in query.objects:
+            names = options[role] if options is not None else (label,)
+            group = tuple(
+                sorted({label_codes[name] for name in names if name in label_codes})
+            )
+            if not group:
+                return scores, witnesses
+            codes.append(group[0] if len(group) == 1 else group)
+        posting_lists = sorted((self._group_posting(c) for c in set(codes)), key=len)
         candidates = posting_lists[0]
         for group in posting_lists[1:]:
             candidates = np.intersect1d(candidates, group, assume_unique=True)
+        if candidate_rows is not None:
+            candidates = np.intersect1d(candidates, candidate_rows)
         clauses = query.compiled()
         if (
             method == "bound"
@@ -352,15 +394,64 @@ class SceneIndex:
     def scores(self, query, method="bound"):
         return self._match(query, method, False)[0]
 
+    def search_objects(self, labels, limit=10, *, preferred_rows=None):
+        """Return one best detection per photo across the supplied object classes."""
+        if limit is not None and (type(limit) is not int or limit < 0):
+            raise ValueError("Use a nonnegative result limit.")
+        requested = {labels} if isinstance(labels, str) else set(labels)
+        codes = [i for i, label in enumerate(self.labels, 1) if label in requested]
+        if not codes or limit == 0:
+            return []
+        postings = [self._postings[code - 1] for code in codes]
+        rows = postings[0] if len(codes) == 1 else np.unique(np.concatenate(postings))
+        regions = self._regions[rows]
+        accepted = np.zeros(len(self.labels) + 1, dtype=bool)
+        accepted[codes] = True
+        confidence = np.where(accepted[regions[:, :, 0]], regions[:, :, 1], 0)
+        slots = confidence.argmax(axis=1)
+        best = confidence[np.arange(len(rows)), slots]
+        valid = np.flatnonzero(best > 0)
+        descending_confidence = -best[valid].astype(np.int16)
+        if preferred_rows is None:
+            ranked = np.argsort(descending_confidence, kind="stable")
+        else:
+            preferred = np.asarray(preferred_rows)
+            if preferred.ndim != 1 or (
+                preferred.size
+                and (
+                    preferred.dtype.kind not in "iu"
+                    or preferred.min() < 0
+                    or preferred.max() >= len(self.image_ids)
+                    or len(np.unique(preferred)) != len(preferred)
+                )
+            ):
+                raise ValueError("Expected distinct valid scene row indices.")
+            # Unranked rows share the last rank, so confidence orders those matches.
+            rank = np.full(len(self.image_ids), preferred.size, dtype=np.intp)
+            rank[preferred.astype(np.intp, copy=False)] = np.arange(preferred.size)
+            ranked = np.lexsort((descending_confidence, rank[rows[valid]]))
+        order = valid[ranked[:limit]]
+        matches = []
+        for i in order:
+            region = regions[i, slots[i]]
+            box = tuple((region[2:] / 255).tolist())
+            hit = SceneHit(
+                self.image_ids[rows[i]], float(best[i]) / 255, {"subject": box}
+            )
+            matches.append((hit, self.labels[int(region[0]) - 1]))
+        return matches
+
     def search(self, query, limit=10, method="bound", *, exhaustive=False):
         if limit is not None and (type(limit) is not int or limit < 0):
             raise ValueError("Use a nonnegative result limit.")
         scores, slots = self._match(
             query, method, method == "bound", limit=None if exhaustive else limit
         )
+        return [hit for _, hit in self._rank_hits(query, scores, slots, limit)]
+
+    def _rank_hits(self, query, scores, slots, limit):
         valid = np.flatnonzero(scores > 0)
         order = valid[np.argsort(-scores[valid], kind="stable")[:limit]]
-        hits = []
         for row in order:
             boxes = (
                 {}
@@ -370,7 +461,27 @@ class SceneIndex:
                     for (name, _), slot in zip(query.objects, slots[row], strict=True)
                 }
             )
-            hits.append(SceneHit(self.image_ids[row], float(scores[row]), boxes))
+            yield row, SceneHit(self.image_ids[row], float(scores[row]), boxes)
+
+    def search_groups(self, query, options, limit=10, *, candidate_rows=None):
+        """Bind each role to one box from its allowed classes; retain the winning labels."""
+        if limit is not None and (type(limit) is not int or limit < 0):
+            raise ValueError("Use a nonnegative result limit.")
+        if (
+            not isinstance(query, SceneQuery)
+            or set(options) != dict(query.objects).keys()
+        ):
+            raise ValueError("Supply object classes for every role in the scene query.")
+        if limit == 0:
+            return []
+        scores, slots = self._match(query, "bound", True, limit, options, candidate_rows)
+        hits = []
+        for row, hit in self._rank_hits(query, scores, slots, limit):
+            labels = {
+                name: self.labels[int(self._regions[row, slot, 0]) - 1]
+                for (name, _), slot in zip(query.objects, slots[row], strict=True)
+            }
+            hits.append((hit, labels))
         return hits
 
     def save(self, path):

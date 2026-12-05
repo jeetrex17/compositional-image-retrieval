@@ -1,0 +1,267 @@
+% Compile from this folder: pdflatex main.tex (twice). Charts: python3 figures/make_charts.py
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,amsmath,amssymb,graphicx,tikz,array,colortbl}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\graphicspath{{figures/}}
+
+\definecolor{teal}{HTML}{1F5A96}% figure blue
+\definecolor{orng}{HTML}{E08A3C}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{muted}{HTML}{5F6B70}
+\definecolor{pale}{HTML}{EAF0F7}
+\definecolor{warn}{HTML}{C0504D}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\textbullet}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frametitle}{\vspace{3mm}\insertframetitle\par\vspace{.8mm}{\color{muted}\rule{\linewidth}{.3pt}}\par\vspace{-1mm}}
+\setbeamertemplate{footline}{\hspace*{8mm}{\color{muted}\tiny IT550 -- Information Retrieval \enspace$\cdot$\enspace Compositional Image Retrieval}\hfill{\color{muted}\tiny\insertframenumber\,/\,\inserttotalframenumber}\hspace*{8mm}\vspace*{2mm}}
+\renewcommand{\arraystretch}{1.2}
+\tikzset{o/.style={draw=#1,fill=#1!12,thick,minimum width=1.05cm,minimum height=.62cm,rounded corners=1pt},
+  rl/.style={-{Stealth[length=1.6mm]},thick,#1}}
+
+\newcommand{\photoBox}[6]{\draw[draw=#1,line width=.8pt] (#2,#3) rectangle (#4,#5);
+  \node[anchor=north west,inner sep=1pt,fill=#1,text=white,font=\tiny\bfseries] at (#2,#5) {#6};}
+
+
+
+\begin{document}
+
+\begin{frame}[plain]
+\vfill
+{\small DA-IICT, Gandhinagar\qquad IT550 Information Retrieval}\par\bigskip
+{\fontsize{26}{30}\selectfont\bfseries Compositional Image Retrieval\par}
+\vspace{3mm}
+{\large Ranking images when several clues refer to the same object}\par
+\vspace{10mm}
+Jeetrajsinh Gohil \quad(202303017)\qquad Prashit Vora \quad(202303049)
+\vfill\end{frame}
+
+\begin{frame}{Two scenes contain every object. Only one answers the query.}
+\centering
+{\large\emph{Find a person with a dog to their left and a bicycle to their right.}}\par\bigskip
+\includegraphics[width=\linewidth,height=5.4cm,keepaspectratio]{shared-person.png}
+\end{frame}
+
+\begin{frame}{One query variable identifies one object instance}
+\centering
+\begin{tikzpicture}[n/.style={draw,rounded corners=2pt,minimum width=2.25cm,minimum height=.8cm},a/.style={-{Stealth},thick}]
+\node[n] (d) at (0,0) {dog}; \node[n,fill=pale] (p) at (4,0) {person $p$}; \node[n] (b) at (8,0) {bicycle};
+\draw[a](d)--node[above]{left of}(p);\draw[a](p)--node[above]{left of}(b);
+\node[below=6mm of p] (lab) {one detected person};\draw[a,teal] (lab)--(p);
+\end{tikzpicture}\par\bigskip
+\begin{minipage}{.88\linewidth}\centering
+Does binding both clues to the same detection help a true match outrank a near-miss?\par\medskip
+{\footnotesize Scene-graph retrieval follows Johnson et al.\ (CVPR 2015).}
+\end{minipage}
+\end{frame}
+
+\begin{frame}{Models and retrieval pipeline}
+\centering
+\begin{tikzpicture}[n/.style={draw=ink!50,rounded corners=2pt,align=center,minimum height=.93cm,text width=3.28cm,font=\small},a/.style={-{Stealth},thick,teal}]
+\node[n,fill=pale] (clip) at (0,0) {\textbf{TinyCLIP}\\Image/text vectors};
+\node[n] (cos) at (4.35,0) {Cosine shortlist\\from 123,287 photos};
+\node[n] (rank) at (8.7,0) {Relation score ranks\\Cosine breaks ties};
+\draw[a] (clip)--(cos);\draw[a] (cos)--(rank);
+\node[n] (det) at (0,-1.8) {\textbf{Faster R-CNN}\\Indexed object boxes};
+\node[n] (owl) at (4.35,-1.8) {\textbf{OWLv2}\\Prompted boxes};
+\node[n,fill=pale] (geom) at (8.7,-1.8) {Spatial predicates\\on candidate boxes};
+\draw[a](owl)--(geom);\draw[a](geom)--(rank);
+\draw[a] (det.south) -- ++(0,-.28) -| ([xshift=-.8cm]geom.south);
+\end{tikzpicture}
+\[
+s_{\cos}=\frac{t^\top v}{\|t\|\|v\|},\quad d_{\cos}=1-s_{\cos}
+\qquad 16\ \text{boxes}\times6\ \text{bytes}=96\ \text{bytes/photo}.
+\]
+\footnotesize Description: cosine only. Indexed layouts: up to 256 candidates. Open vocabulary: up to 24.
+\end{frame}
+
+\begin{frame}{A directional score combines confidence and separation}
+\centering
+\begin{tikzpicture}[a/.style={<->,>=Stealth},font=\small]
+\draw[teal,thick,fill=pale] (0,0) rectangle (2.8,1.25);\draw[thick] (3.9,-.15) rectangle (6,1.55);
+\node at (1.4,.65){dog};\node at (4.95,.75){person};
+\draw[a](0,1.53)--node[above]{$w_d$}(2.8,1.53);\draw[a](3.9,1.83)--node[above]{$w_p$}(6,1.83);
+\draw[dashed](1.4,0)--(1.4,-.65);\draw[dashed](4.95,-.15)--(4.95,-.65);
+\draw[a](1.4,-.46)--node[below]{$x_p-x_d$}(4.95,-.46);
+\end{tikzpicture}
+\[
+e_{\rm left}(d,p)=
+\underbrace{\sqrt{c_d c_p}}_{\text{detector confidence}}\;
+\underbrace{\operatorname{clip}_{[0,1]}\!\left(\frac{x_p-x_d}{(w_d+w_p)/2}\right)}_{\text{separation in mean box widths}}.
+\]
+\small Example: $\sqrt{0.81\times1}\times 0.75=\mathbf{0.675}$.
+\end{frame}
+
+\begin{frame}{Can the two clues use different people?}
+\small
+\textbf{Query}\quad Find a person with a dog on their left and a bicycle on their right.
+\par\bigskip
+\begin{tabular}{@{}ll@{}}$p$ & the person being tested\\
+$D_p$ & dog clue score: is the dog left of person $p$?\\
+$B_p$ & bicycle clue score: is the bicycle right of person $p$?\\
+\end{tabular}\par\bigskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\textbf{Independent: one choice per clue}
+\[\min\bigl(\max_p D_p,\;\max_p B_p\bigr)\]
+Choose the best person for each clue. Keep the lower of the two scores.
+\end{column}
+\begin{column}{.47\textwidth}
+\textbf{Shared: one person for both clues}
+\[\max_p\min(D_p,B_p)\]
+For each person, take their weaker clue score. Keep the highest of these scores.
+\end{column}\end{columns}\medskip
+\centering\footnotesize $\min$ takes the lower score. $\max_p$ takes the highest score across people.
+\end{frame}
+
+\begin{frame}{Who satisfies both clues?}
+\small Query: a person with a dog on their left and a bicycle on their right.
+\par\smallskip
+% Coordinates below are COCO annotation boxes, normalized to the photo size.
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.48\textwidth}\centering
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0] (pic) at (0,0) {\includegraphics[height=3.12cm]{coco-424162.jpg}};
+\begin{scope}[x={(pic.south east)},y={(pic.north west)}]
+\photoBox{teal}{.119}{.065}{.368}{.426}{Dog}
+\photoBox{teal}{.753}{.062}{.932}{.530}{Bike}
+\photoBox{black}{.463}{.082}{.686}{.739}{A}
+\end{scope}\end{tikzpicture}\\[-1pt]
+{\footnotesize Left photo: A fits both clues.}
+\end{column}
+\begin{column}{.50\textwidth}\centering
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0] (pic) at (0,0) {\includegraphics[height=3.12cm]{coco-502894.jpg}};
+\begin{scope}[x={(pic.south east)},y={(pic.north west)}]
+\photoBox{black}{0.3202}{0.0584}{0.5006}{0.9618}{A}
+\filldraw[fill=black,draw=white,line width=.4pt] (0.4104,0.5101) circle[radius=1.4pt];
+\draw[orange,line width=1pt] (.9125,.4994) rectangle (.999,.8945);\node[anchor=south east,fill=orange,text=black,inner sep=1pt,font=\tiny\bfseries] at (.999,.8945){B};
+\filldraw[fill=black,draw=white,line width=.4pt] (0.9563,0.6970) circle[radius=1.4pt];
+\photoBox{teal}{0.1677}{0.0946}{0.7984}{0.6602}{Bike}
+\filldraw[fill=teal,draw=white,line width=.4pt] (0.4831,0.3774) circle[radius=1.4pt];
+\photoBox{teal}{0.6386}{0.0310}{0.9693}{0.2392}{Dog}
+\filldraw[fill=teal,draw=white,line width=.4pt] (0.8039,0.1351) circle[radius=1.4pt];
+\end{scope}
+% Enlarged view of the doorway, cropped from the same unaltered photograph.
+\begin{scope}[shift={(pic.south east)},xshift=2mm,yshift=3mm]
+\begin{scope}
+\clip (0,0) rectangle (1.12,2.65);
+\node[anchor=south east,inner sep=0] at (1.12,-3.02) {\includegraphics[width=8.4cm]{coco-502894.jpg}};
+\end{scope}
+\draw[orange,line width=1pt] (0,0) rectangle (1.12,2.65);
+\node[anchor=north,font=\tiny\bfseries] at (.56,0){Person B};
+\end{scope}\end{tikzpicture}\\[-1pt]
+{\footnotesize A is in pink. B is in the doorway.}
+\end{column}
+\end{columns}
+\medskip\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+& \textbf{Independent} & \textbf{Shared}\\\midrule
+Left photo & Both clues pass: \textbf{1} & Person A passes both: \textbf{1}\\
+Right photo & Dog: B. Bike: A. \textbf{1} & No single person fits both: \textbf{0}\\\bottomrule
+\end{tabular}\par\medskip
+{\footnotesize A and B label people. Here 1 means yes and 0 means no. Left and right use box centers.}
+\end{frame}
+
+\begin{frame}{Evaluation metrics}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}\toprule
+\textbf{Metric} & \textbf{Calculation} & \textbf{Test}\\\midrule
+Reversal AUC & $P(s_+>s_-)+\tfrac12 P(s_+=s_-)$ & Match vs. reversed layout\\
+Foil AUC & Same AUC, with a split-instance foil & Match vs. near-miss\\
+nDCG@10 & $\dfrac{\sum_{r=1}^{10}y_r/\log_2(r+1)}{\mathrm{ideal\ DCG@10}}$ & Rank of relevant hits\\[3pt]
+Recall@10 & $|P_q\cap\mathrm{top}_{10}|/|P_q|$ & Relevant photos recovered\\
+Solved twins & $\sum_t\mathbf{1}[\Delta_{t,1}>0\ \land\ \Delta_{t,2}>0]$ & Both query decisions correct\\
+Correct triples & Three matched boxes, each IoU $\geq0.5$ & Valid joint assignment\\\bottomrule
+\end{tabular}\par\medskip
+\begin{minipage}{.96\linewidth}\footnotesize
+$s_+,s_-$: match and negative scores. $P_q$: relevant photos; $y_r$: relevance at rank $r$.\\
+$\Delta$: correct minus rival score. AUC, nDCG and recall are averaged across queries.
+\end{minipage}
+\end{frame}
+
+
+\begin{frame}{Shared binding separates matches from near-misses}
+\centering
+\small COCO validation: 5,000 photos, 24 queries, 791 positive and 304 near-miss judgments.
+\par\bigskip
+\begin{tabular}{@{}lrrr@{}}\toprule
+& Near-miss AUC & nDCG@10 & Recall@10\\\midrule
+SigLIP2, whole image & 0.475 & 0.069 & 0.027\\
+Independent, predicted boxes & 0.510 & 0.457 & 0.167\\
+Shared, same boxes & \textbf{0.688} & \textbf{0.492} & \textbf{0.199}\\\bottomrule
+\end{tabular}\par\bigskip
+\textbf{Paired AUC gain: $+0.177$} \quad (95\% interval: $+0.129$ to $+0.243$).\par\smallskip
+The nDCG@10 interval included zero. Every query involved a chair or dining table.
+\end{frame}
+
+\begin{frame}{Gallery scale and transfer change the top-ten result}
+\centering
+\includegraphics[width=.94\linewidth,height=4.55cm,keepaspectratio]{binding-results.pdf}\par\medskip
+\begin{minipage}{.96\linewidth}\small
+On the expanded COCO gallery (123,287 photos), binding raised nDCG@10 from 0.540 to 0.640. On VOC with the COCO queries, it fell from 0.336 to 0.265 even as near-miss AUC improved.
+\end{minipage}
+\end{frame}
+
+\begin{frame}{One moving cup changes the answer}
+\centering
+\includegraphics[width=.89\linewidth,height=5.05cm,keepaspectratio]{balanced-twin.png}\par\smallskip
+\small Ask for the cup between the bears, then between the trucks.\\
+A trial is solved only when both queries select the correct scene.\par\medskip
+{\tiny COCO cutouts (CC BY 2.0): MDGovpics, Muffet, mikecogh, stupid\_systemus, ell brown, konstantinmaximov, karindalziel.}
+\end{frame}
+
+\begin{frame}{Accurate boxes make the same rule more reliable}
+\centering
+\small On 120 held-out trials, each method answers the same two questions.\par\bigskip
+\begin{tabular}{@{}lr@{}}\toprule
+Input and rule & Solved / 120\\\midrule
+Known boxes, independent & 60\\
+Known boxes, shared & \textbf{120}\\
+SigLIP2, whole image & 29\\
+OWLv2 boxes, shared & 14\\
+Faster R-CNN boxes, shared & 1\\\bottomrule
+\end{tabular}\par\bigskip
+\begin{minipage}{.88\linewidth}\centering
+With known boxes, binding solves all 120 trials. With OWLv2 detections, the same rule solves 14. Object detection limits performance on these edited scenes.
+\end{minipage}
+\end{frame}
+
+\begin{frame}{Photo relevance and box accuracy can diverge}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.54\textwidth}\centering
+\includegraphics[width=\linewidth]{witness-example.pdf}\par
+\footnotesize Same photo at rank 8. The chosen chair changes.
+\end{column}
+\begin{column}{.42\textwidth}
+\small \textbf{203 relevant top-ten hits}\\[2mm]
+\begin{tabular}{@{}lr@{}}\toprule
+Box assignment & Correct triples\\\midrule
+Original & 103\\
+Learned selector & \textbf{130}\\
+Best available in index & 169\\\bottomrule
+\end{tabular}\par\medskip
+The photo ranks stay fixed. Only the highlighted boxes change.
+\end{column}\end{columns}
+\end{frame}
+
+
+
+\begin{frame}{References}
+\small
+\begin{enumerate}\setlength\itemsep{5pt}
+\item J.~Johnson et al. \href{https://openaccess.thecvf.com/content_cvpr_2015/html/Johnson_Image_Retrieval_Using_2015_CVPR_paper.html}{\emph{Image Retrieval Using Scene Graphs}}. CVPR, 2015.
+\item T.-Y.~Lin et al. \href{https://arxiv.org/abs/1405.0312}{\emph{Microsoft COCO: Common Objects in Context}}. ECCV, 2014.
+\item K.~Wu et al. \href{https://openaccess.thecvf.com/content/ICCV2023/html/Wu_TinyCLIP_CLIP_Distillation_via_Affinity_Mimicking_and_Weight_Inheritance_ICCV_2023_paper.html}{\emph{TinyCLIP: CLIP Distillation via Affinity Mimicking and Weight Inheritance}}. ICCV, 2023.
+\item S.~Ren et al. \href{https://arxiv.org/abs/1506.01497}{\emph{Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks}}. NeurIPS, 2015.
+\item M.~Minderer et al. \href{https://arxiv.org/abs/2306.09683}{\emph{Scaling Open-Vocabulary Object Detection}}. NeurIPS, 2023.
+\item M.~Tschannen et al. \href{https://arxiv.org/abs/2502.14786}{\emph{SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features}}. 2025.
+\end{enumerate}
+\end{frame}
+\end{document}

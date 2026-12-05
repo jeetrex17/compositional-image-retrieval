@@ -4,7 +4,7 @@ Ask for “a dog left of a person with a bicycle to the right of that same perso
 
 ## What the user can search
 
-Whole-scene search takes two to four named objects and up to three spatial constraints. Each name binds to a different detection slot in the photo. Repeating a name reuses that slot. Left, right, above, below and horizontal between use the projected positions of object boxes. “Between” accepts either order of its two anchors. The browser supports a small grammar for common phrases and a structured editor. Results display the specific boxes that supported the match. Object names come from the detector’s COCO categories.
+Whole-scene search takes two to four named objects and up to three spatial constraints. Each name binds to a different detection slot in the photo. Repeating a name reuses that slot. Left, right, above, below and horizontal between use the projected positions of object boxes. “Between” accepts either order of its two anchors. The browser recognizes common spatial phrases. The structured search API also accepts explicit object names and constraints. Results display the specific boxes that supported the match. Object names come from the detector’s COCO categories.
 
 For each photo, a frozen Faster R-CNN MobileNet detector reads the original pixels. The index keeps up to 16 six-byte records containing category, confidence and normalized box coordinates. Category postings identify candidate photos. The search engine scores a joint assignment by its weakest relationship, keeps the strongest assignment in each photo, and uses an upper bound to skip candidates that cannot enter the top results. The evidence, ranking and score all use the same assignment. Two detections can occasionally refer to the same physical object. Captions and COCO annotations play no role in this ranking.
 
@@ -26,7 +26,7 @@ The SigLIP2 reference ranks every photo by its similarity to the same query expr
 
 ## Scaling the searchable gallery
 
-The expanded gallery combines the 5,000 COCO 2017 validation photos with all 118,287 COCO 2017 training photos. The 19,336,861,798-byte training archive matched its reference SHA-256, and its filenames matched the complete set of training annotation IDs. The HPC processed original pixels in eight disjoint shards. The browser serves local previews with a maximum edge of 384 pixels for training photos and full-resolution local copies for validation photos. Full-resolution training originals remain on the HPC. The original caption index still covers its 5,000 validation photos. [Archive verification](results/scenes/train-archive.json)
+The expanded gallery combines the 5,000 COCO 2017 validation photos with all 118,287 COCO 2017 training photos. The 19,336,861,798-byte training archive matched its reference SHA-256, and its filenames matched the complete set of training annotation IDs. The HPC processed original pixels in eight disjoint shards. The browser serves local previews with a maximum edge of 384 pixels for training photos and full-resolution local copies for validation photos. Full-resolution training originals remain on the HPC. The original retrieval experiments used a 5,000-photo validation embedding index. The expanded demo adds TinyCLIP embeddings computed from the 118,287 training previews. [Archive verification](results/scenes/train-archive.json)
 
 We kept the 24 validation queries fixed and applied the same annotation rules to every added photo. The added photos include 16,079 positive and 6,061 difficult negative query–photo combinations. Treating these photos as unjudged distractors would penalize correct results. The detector was trained on COCO training images, so the pooled experiment measures behavior at gallery scale and carries training exposure. We also track whether the original validation positives stay in the top ten as the gallery grows.
 
@@ -119,10 +119,11 @@ do
 done
 ```
 
-To serve the prepared local gallery, run the following from the repository root.
+After preparing the scene index and preview ZIP, extend the validation embedding index once. This gives description, relationship and whole-scene search access to the same 123,287 photos.
 
 ```sh
-uv run python -m cir serve --model data/local/tinyclip \
+uv run python -m scripts.expand_description_index
+uv run python -m cir serve --model data/local/tinyclip --index-dir data/local/index-expanded \
   --relation-index data/local/relations/coco-spatial.npz \
   --scene-index data/local/whole-scenes/expanded.npz \
   --scene-images data/local/whole-scenes/train2017-previews.zip --port 8002

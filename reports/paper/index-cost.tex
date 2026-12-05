@@ -1,0 +1,14 @@
+\newpage
+\pagehead{Serving the index}{Which photos can the engine skip?}
+\lead{Before examining every arrangement in a photo, the engine computes the highest score the photo could possibly earn.}
+\art{index-cost.pdf}{One byte per field. Dots mark the median and 95th percentile across 96 warm CPU searches per method and gallery (eight queries, 12 repetitions).}
+\vspace{.08in}
+\textbf{A bound from detector confidence.}
+Let $C_u$ be the maximum normalized confidence of any stored box of the category named by role $u$. For a query requiring all directed edges in $E$, the score of an edge in assignment $f$ is its geometric-mean confidence times a directional factor $g\in[0,1]$. Therefore
+\[
+ S(I,Q)=\max_{f\;\mathrm{injective}}\;\min_{(u,r,v)\in E}
+ \sqrt{c_{f(u)}c_{f(v)}}\,g_r(f(u),f(v))
+ \;\le\;\min_{(u,r,v)\in E}\sqrt{C_u C_v}.
+\]
+\pair{Search order}{Visit candidates in descending bound order. Once the best unseen bound cannot enter the top ten, including the image-ID tie-break, stop. A zero score denotes no matching arrangement.}
+{What the timing covers}{On 123,287 photos, pruning reduced p95 from 285.60 to 32.96 ms. Scores, ranks and boxes matched exhaustive search. Measurements include result construction on one arm64 Mac; HTTP and image delivery run outside the timer.}

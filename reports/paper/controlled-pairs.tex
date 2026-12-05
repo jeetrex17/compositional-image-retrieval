@@ -1,0 +1,32 @@
+\pagehead{Controlled images}{Move one object. Reverse the answer.}
+\lead{In each row below, the two images contain the same objects on the same background. Only the cup moves. Which image answers the question printed above it?}
+
+{\centering
+\IfFileExists{figures/balanced-twin.png}{\includegraphics[height=3.95in]{figures/balanced-twin.png}}{\includegraphics[height=3.95in]{../results/scenes/balanced-twin.png}}\par}
+{\small\sffamily One held-out twin. Across rows, the foreground positions repeat, but the question changes and the correct column reverses. Outlines and match labels were added for this illustration.\par}
+\pair{Why ask both questions?}{A rule that always prefers one of the two foreground layouts can get one row right. To solve the twin, a system must prefer opposite columns. A pixel audit verified that all changes within a row lie inside the cup's old or new mask for this example.}
+{What stayed separate?}{The renderer used 583 source photos organized into 30 disjoint blocks. Six blocks supplied development examples. The other 24 supplied the 240 test pairs: 120 require the same middle object in two clauses, and 120 ask for an object between two others.}
+\vfill
+{\footnotesize Photos adapted from work by
+\href{https://www.flickr.com/photos/mdgovpics/6220306659/}{MDGovpics},
+\href{https://www.flickr.com/photos/calliope/2113224886/}{Muffet},
+\href{https://www.flickr.com/photos/mikecogh/2926009969/}{mikecogh},
+\href{https://www.flickr.com/photos/stupid_systemus/8698627837/}{stupid\_systemus},
+\href{https://www.flickr.com/photos/ell-r-brown/9211776644/}{ell brown},
+\href{https://www.flickr.com/photos/29548659@N05/9683286086/}{konstantinmaximov}
+and \href{https://www.flickr.com/photos/nirak/2569402304/}{karindalziel},
+under \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}. Cropped, resized, composited and annotated.\par}
+
+\newpage
+\pagehead{Paired scores}{When the detector has no answer}
+\lead{Geometry can distinguish every matching image when the renderer supplies the boxes. Running the same rule on detected objects produces a different result.}
+\art{results.pdf}{Each row partitions the same 240 held-out pairs. The renderer supplies exact boxes and categories for the last two rows. Every tie in the shared-detector rows gives both images a score of zero.}
+\vspace{.10in}
+\textbf{How to score a pair.} Let $m_j=s(q_j,I_j^+)-s(q_j,I_j^-)$ be the matching image's lead over its edited alternative. A win has $m_j>0$, a tie has $m_j=0$, and a loss has $m_j<0$. If $W$ and $T$ are the numbers of wins and ties, two common summaries are
+\[
+ A_{\mathrm{strict}}=\frac{W}{240},
+ \qquad
+ A_{\mathrm{half\ credit}}=\frac{W+T/2}{240}.
+\]
+\pair{Why ties change the ranking}{SigLIP2 made 123 strict wins and 117 losses. Shared OWLv2 made 64 strict wins, 175 ties and one loss. Award half credit for ties and OWLv2 reaches 63.1\%, ahead of SigLIP2's 51.3\%. The outcome counts reveal how often each system actually chose.}
+{The harder test}{An opposing-question twin succeeds only if \emph{both} margins are positive. SigLIP2 solved 29 of 120 twins; shared OWLv2 solved 14. We resampled whole source blocks 2,000 times for paired uncertainty estimates, keeping related images and questions together.}

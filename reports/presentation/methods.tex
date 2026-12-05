@@ -1,0 +1,146 @@
+\begin{frame}{Whole-photo search compares two embeddings}
+\small An embedding is a list of numbers that captures visual or textual features.
+\begin{center}
+\begin{tikzpicture}[
+  method step/.style={align=center,fill=pale,rounded corners=2pt,minimum width=2.85cm,
+    minimum height=.86cm,inner sep=3pt,font=\small},
+  method flow/.style={-{Stealth[length=2mm]},accent,semithick}
+]
+\node[anchor=west,text=accent,font=\small\bfseries,align=left] at (-.22,0) {Offline\\Build index};
+\node[anchor=west,text=accent,font=\small\bfseries,align=left] at (-.22,-1.13) {Online\\Search};
+\node[method step] (photo) at (3.43,0) {Whole photo};
+\node[method step] (image-encoder) at (7.0,0) {TinyCLIP image encoder};
+\node[method step] (photo-vector) at (10.57,0) {Store photo vector};
+\node[method step] (query) at (3.43,-1.13) {Typed words};
+\node[method step] (text-encoder) at (7.0,-1.13) {TinyCLIP text encoder};
+\node[method step] (query-vector) at (10.57,-1.13) {Make query vector};
+\draw[method flow] (photo) -- (image-encoder);
+\draw[method flow] (image-encoder) -- (photo-vector);
+\draw[method flow] (query) -- (text-encoder);
+\draw[method flow] (text-encoder) -- (query-vector);
+\end{tikzpicture}
+\par\medskip
+\topic{Cosine similarity}
+\enspace $\displaystyle \cos(t,v)=\frac{t^\top v}{\lVert t\rVert\,\lVert v\rVert}$
+\enspace Query vector $t$, photo vector $v$
+\par\smallskip
+Closer directions give a higher photo score.
+\end{center}
+\smallskip
+\small
+\topic{Experimental comparisons}\enspace SigLIP2 also ranks whole photos. BLIP and Qwen score words and pixels together to rerank candidates.
+\src{\href{https://arxiv.org/abs/2309.12314}{TinyCLIP} \enspace \href{https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances}{FAISS} \enspace \href{https://arxiv.org/abs/1504.00325}{COCO Captions} \enspace \href{https://arxiv.org/abs/2502.14786}{SigLIP2} \enspace \href{https://arxiv.org/abs/2201.12086}{BLIP} \enspace \href{https://arxiv.org/abs/2601.04720}{Qwen}}
+\note{\textbf{0:55. Point to the two inputs.} TinyCLIP stores one vector per photo. When you type, it encodes your words in the same space. Cosine is the angle comparison. With both vectors normalized to length one, FAISS computes it as a dot product and scans every stored vector. People wrote the COCO captions. In the retrieval study they stood in for typed queries with known source photos. The photo vector came from pixels. To select a highlight, the grounding study uses the same comparison with a candidate crop in place of the whole photo. TinyCLIP preferred COCO photo 536073 for both orders of cup and bottle. The score moved from .407 to .397 and the ranking stayed the same.}
+\end{frame}
+
+\begin{frame}{The spatial index stores individual objects}
+\begin{center}
+\topic{Offline} \enspace Original photo
+\enspace $\longrightarrow$ \enspace Faster R-CNN
+\enspace $\longrightarrow$ \enspace Box records
+\end{center}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\topic{Detector}\par\smallskip
+COCO label, confidence and box\par\smallskip
+{\small MobileNetV3 for efficient features.\\
+A feature pyramid finds objects at multiple scales.}
+\end{column}
+\begin{column}{.47\textwidth}
+\topic{Stored box record}\par\smallskip
+{\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Class & Confidence & $x_1$ & $y_1$ & $x_2$ & $y_2$ \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\small One byte per field, six per box\par
+16 slots per photo\par
+\textbf{96 bytes of box records per photo}
+\end{column}
+\end{columns}
+\vspace{3mm}
+\small
+\topic{At index load}\enspace Build a photo list for each category. Search computes relationships from the saved boxes.\par\smallskip
+\topic{Other routes}\enspace OWLv2 proposes boxes from text. Optional demo routes can check crops with SigLIP2.
+\src{\href{https://arxiv.org/abs/1506.01497}{Faster R-CNN} \enspace \href{https://arxiv.org/abs/1905.02244}{MobileNetV3} \enspace \href{https://arxiv.org/abs/1612.03144}{FPN} \enspace \href{https://arxiv.org/abs/2306.09683}{OWLv2}}
+\note{\textbf{1:05. Trace one detection into the stored record.} The default spatial gallery uses Torchvision's frozen Faster R-CNN with a MobileNetV3-Large feature pyramid and 80 COCO classes. That's the documented checkpoint. It fits the gallery vocabulary. A lightweight backbone and multi-scale features make it a practical choice. The index keeps up to 16 detections by confidence and packs the class, confidence and four normalized corner coordinates into six bytes. It also stores photo IDs and the category vocabulary. Human annotations supply independent study judgments. OWLv2 is a detector comparison and powers optional open-vocabulary routes. For the core binding comparison we keep the same detected boxes. BLIP rescored the TinyCLIP shortlist in an experiment. Qwen3-VL-Reranker scored photos or supplied crops in separate comparisons.}
+\end{frame}
+
+\begin{frame}{One cup must satisfy both clues}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.39\textwidth}
+\topic{Score each relationship}\par\smallskip
+\small Compare box centers in the requested direction. Bigger gaps relative to box size score higher, up to a cap. Detector confidence weights the score.
+\begin{center}
+\begin{tikzpicture}
+\draw[draw=accent,fill=pale,rounded corners=2pt,semithick] (0,.32) rectangle (1.3,1.07);
+\draw[draw=accent,fill=pale,rounded corners=2pt,semithick] (2.47,.17) rectangle (3.77,1.22);
+\node[font=\small] at (.65,.70) {cup};
+\node[font=\small] at (3.12,.70) {bottle};
+\draw[muted,densely dotted] (.65,.32) -- (.65,-.03);
+\draw[muted,densely dotted] (3.12,.17) -- (3.12,-.03);
+\draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]},accent] (.65,-.02) -- (3.12,-.02)
+  node[midway,below,font=\scriptsize] {center gap};
+\end{tikzpicture}
+\par\smallskip
+$s_{\mathrm{left}}(i,j)=\sqrt{c_i c_j}\,
+ \operatorname{clip}_{[0,1]}\!\left(\frac{x_j-x_i}{(w_i+w_j)/2}\right)$
+\end{center}
+\end{column}
+\begin{column}{.57\textwidth}
+\topic{Try each cup with two distinct bottles}\par\smallskip
+\small Find the weaker clue for each choice. Keep the choice whose weaker clue scores highest.
+\medskip
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cup & \shortstack{Bottle left\\of cup} & \shortstack{Bottle right\\of cup} & \shortstack{Weaker\\clue} \\
+\midrule
+A & .840 & .675 & \textbf{.675} \\
+B & .200 & .900 & .200 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+$B=\displaystyle\max_a\min_e s_e(a)$
+\end{center}
+\small \textbf{Cup A wins.} The result highlights cup A and the two bottles used to score it.
+\end{column}
+\end{columns}
+\vspace{1mm}
+\src{Illustrative scores from the spatial scoring rule. Project formal report, spatial binding.}
+\note{\textbf{1:15. Show the center gap, then read across each row.} On the left, $i$ and $j$ are the two boxes and $x$, $w$ and $c$ are horizontal center, width and detector confidence. Divide the gap by mean width, clip it to zero through one and weight it by confidence. A reversed gap scores zero. Above and below use heights and vertical positions. On the right, $s_e(a)$ scores clue $e$ for one assignment $a$ of boxes to roles. The maximum of the minimum clue scores gives the photo score $B$. For between, test both bottle orders while keeping the same cup. Taking the minimum stops a strong clue from making up for a weak one. Independent scoring can take .840 from cup A and .900 from cup B and claim .840. The two-person example fails in the same way.}
+\end{frame}
+
+\begin{frame}{Pruning speeds up search and preserves the results}
+\topic{Online search}\enspace \emph{cup between two bottles}\par\smallskip
+\begin{enumerate}
+\item Find photos listed under both \textbf{cup} and \textbf{bottle}.
+\item Check first the photos with the highest possible scores.
+\item Stop when the remaining photos cannot enter the top ten.
+\end{enumerate}
+\medskip
+\topic{95th-percentile elapsed time to return ten results}\par
+{\small About 95\% of runs finished within the listed time. Lower is faster.}
+\medskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\textwidth}
+\small Exhaustive scoring\par
+\mbox{\bignumber{285.60}\hspace{.28em}\textbf{ms}}
+\end{column}
+\begin{column}{.51\textwidth}
+\small Scoring with pruning\par
+\mbox{\bignumber{32.96}\hspace{.28em}\textbf{ms}}
+\end{column}
+\end{columns}
+\vspace{2mm}
+\small For each query, both methods returned the same ordered photos, scores and boxes.
+\src{123,287 photos. Eight queries, 12 warm CPU runs per method on each query. Includes result construction.}
+\note{\textbf{1:00. Explain the stopping rule before reading the times.} The whole-scene route intersects the photo lists for the named categories. It then checks whether the available boxes satisfy the query. A missing cup detection excludes a photo from this route. To get a safe ceiling on its score, give each clue the best confidence for each role and ideal geometry. Combining those ceilings with the same weakest-clue rule can only overstate the true score. Stop when even the best unchecked score cannot beat tenth place, including its photo-ID tie break. Exhaustive scoring checks the same candidate pool. The wall-clock timer covered warm CPU search through construction of the results and their boxes. HTTP and image loading happen outside it. For simple two-object queries a dedicated route can look up a pair list built at load time.}
+\end{frame}

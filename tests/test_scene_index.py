@@ -269,3 +269,97 @@ def test_between_and_additional_clause_share_the_middle_object():
         "right",
         "wrong",
     ]
+
+
+def test_single_object_ranks_each_image_by_its_best_matching_detection():
+    index = SceneIndex.build(
+        [
+            row("a", det("bicycle", 0.2, conf=0.9), det("car", 0.6, conf=0.7)),
+            row("b", det("bus", 0.1, conf=0.9), det("person", 0.6, conf=1.0)),
+            row("c", det("person", 0.2)),
+            row("d", det("car", 0.4, conf=1.0)),
+            row("e"),
+        ]
+    )
+    labels = ("car", "bus", "bicycle")
+    hits = index.search_objects(labels, limit=None)
+    assert [(hit.image_id, label) for hit, label in hits] == [
+        ("d", "car"),
+        ("a", "bicycle"),
+        ("b", "bus"),
+    ]
+    assert hits[1][0].score == pytest.approx(0.9, abs=0.002)
+    assert hits[1][0].boxes["subject"] == pytest.approx(
+        [0.2, 0.4, 0.245, 0.445], abs=0.002
+    )
+    assert index.search_objects(reversed(labels), 2) == hits[:2]
+    assert index.search_objects([], 2) == []
+    assert index.search_objects(["unknown"]) == []
+    assert index.search_objects(labels, 0) == []
+    with pytest.raises(ValueError):
+        index.search_objects(labels, -1)
+
+
+def test_group_search_agrees_with_concrete_queries_and_returns_witness_labels():
+    from itertools import product
+
+    index = SceneIndex.build(
+        [
+            row("a", det("bus", 0.05), det("truck", 0.5), det("car", 0.85)),
+            row("b", det("truck", 0.05), det("truck", 0.5), det("car", 0.85)),
+            row("c", det("bus", 0.05), det("car", 0.85)),
+            row("d", det("bus", 0.05), det("person", 0.5), det("car", 0.85)),
+        ]
+    )
+    spec = query(
+        {"mid": "vehicle", "one": "vehicle", "two": "vehicle"},
+        ["mid", "between", "one", "two"],
+    )
+    groups = {
+        "mid": ["car", "truck"],
+        "one": ["car", "bus", "truck"],
+        "two": ["car", "bus"],
+    }
+    expected = {}
+    for choices in product(*groups.values()):
+        concrete = query(dict(zip(groups, choices, strict=True)), *spec.relations)
+        for hit in index.search(concrete):
+            expected[hit.image_id] = max(expected.get(hit.image_id, 0), hit.score)
+    matches = index.search_groups(spec, groups, limit=None)
+    assert [(hit.image_id, hit.score) for hit, _ in matches] == sorted(
+        expected.items(), key=lambda item: (-item[1], item[0])
+    )
+    assert [hit.image_id for hit, _ in matches] == ["a", "b"]
+    for hit, labels in matches:
+        assert labels["mid"] == "truck"
+        assert labels["one"] in groups["one"] and labels["two"] in groups["two"]
+        assert len(set(hit.boxes.values())) == 3
+    assert index.search_groups(spec, groups, limit=1) == matches[:1]
+    assert index.search_groups(spec, {**groups, "mid": []}) == []
+
+
+def test_preferred_object_rows_filter_nonmatches_then_append_remaining_detections():
+    index = SceneIndex.build(
+        [
+            row("a", det("person", 0.5, conf=0.8)),
+            row("b", det("car", 0.1)),
+            row("c", det("person", 0.5, conf=0.3)),
+            row("d", det("person", 0.5, conf=0.7)),
+        ]
+    )
+
+    def ids(limit, preferred):
+        return [
+            h.image_id
+            for h, _ in index.search_objects(
+                ["person"], limit, preferred_rows=preferred
+            )
+        ]
+
+    assert ids(3, [1, 2]) == ["c", "a", "d"]
+    assert ids(2, [3, 1, 2, 0]) == ["d", "c"]
+    assert ids(1, []) == ["a"]
+    assert ids(0, [2]) == []
+    for invalid in ([4], [-1], [[1]], [2, 2], [1.5]):
+        with pytest.raises(ValueError, match="row"):
+            ids(1, invalid)

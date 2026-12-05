@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,graphicx,booktabs,newpxtext,newpxmath,fancyhdr}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Compositional Image Retrieval},pdfauthor={Jeetrajsinh Gohil and Prashit Vora}}
+\graphicspath{{figures/}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Compositional Image Retrieval}
+\fancyhead[R]{\small Gohil and Vora}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newcommand{\lead}[1]{#1\par}
+\newcommand{\plate}[3]{\par{\centering\includegraphics[width=\linewidth]{#2}\par}\captionof{figure}[#1]{#3}}
+\newcommand{\pair}[4]{\par\medskip
+\begin{minipage}[t]{.475\linewidth}\raggedright\textbf{#1}\par #2\end{minipage}\hfill
+\begin{minipage}[t]{.475\linewidth}\raggedright\textbf{#3}\par #4\end{minipage}\par}
+\begin{document}
+\pagenumbering{roman}\thispagestyle{plain}
+\begin{center}
+{\large DA-IICT, Gandhinagar}\par\vspace{22mm}
+{\fontsize{28}{33}\selectfont\bfseries Compositional Image Retrieval}\par
+\vspace{3mm}{\large Information Retrieval Project Report}\par\vspace{7mm}
+Jeetrajsinh Gohil \qquad Prashit Vora\par
+Student IDs: 20230303017 and 202303049\par
+December 2026
+\end{center}
+\vspace{12mm}
+\begin{abstract}
+Text-to-image retrieval is commonly evaluated by the rank of a designated source photograph. This report also measures whether the region selected in that photograph corresponds to the requested object. In two galleries of 128 photographs each, SigLIP2 retrieved the source within its first five results for 105 RefCOCOg queries and 107 Ref-Adv-s queries from Open Images. The selected region matched the designated object in 71 and 18 of these cases, respectively. For 46 of the retrieved Open Images sources the detector supplied no qualifying region; for 43 others the system selected a different region despite having a qualifying candidate. A separate spatial search experiment evaluates whether two relations in a query share the same object instance. Together, the experiments distinguish errors in image ranking, region availability and instance selection. The gallery evaluation credits a single source per query.
+\end{abstract}
+\clearpage\thispagestyle{plain}\tableofcontents
+\clearpage\thispagestyle{plain}\listoffigures\listoftables
+\clearpage\pagenumbering{arabic}
+\section{Introduction}
+\subsection{Motivating example}
+\lead{The query was a chair to the left of a person, with a dining table to the right. The engine found this room. Which chair should it highlight?}
+\plate{Returned and annotation-compatible assignments}{witness-example.pdf}{COCO photo 013659, ranked eighth. The dashed outline marks the reference chair.}
+\pair{What the user sees}{On the left, the engine highlights a chair with zero overlap with any eligible reference chair. The photo itself satisfies the request.}
+{What the index already knew}{On the right, a different stored chair overlaps the reference by 0.687 IoU. The person, table and photo rank all stay fixed.}
+\vfill
+{\small Image: \href{https://www.flickr.com/photos/angusgr/5987177856/}{\emph{Weekend Hacking}}, Angus Gratton, \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}. Boxes and labels added.\par}
+
+\newpage
+\section{Retrieval and grounding}
+\subsection{What enters the search score?}
+\lead{The query supplies words. The gallery supplies pixels. Once a photo is retrieved, selecting the highlighted region is a second decision.}
+\plate{Image ranking and region selection}{retrieval-pipeline.pdf}{One query produces two measurable outcomes: the source photo's rank and the overlap of the chosen region with the writer's target. Illustration, not a scored example.}
+\vspace{.13in}
+\pair{Rank the photographs}{An image encoder maps each photo to a vector $v$. A text encoder maps the user's words to $t$. Rank by cosine similarity, $s(t,v)=t^\top v/(\lVert t\rVert\lVert v\rVert)$. COCO captions can supply test queries. The gallery vectors come from the images.}
+{Choose a region}{A detector saves up to 16 candidate boxes for the grounding experiment. Encode each crop and choose the one most similar to the text. A correct highlight must overlap the designated object by at least half of their union area (intersection over union).}
+\vspace{.25in}\hrule\vspace{.13in}
+\subsubsection*{Why hold the ranking fixed?}
+SigLIP2 retrieved 105 of 128 source photos in the top five on RefCOCOg. For those same 105 photos, how many correct highlights does each box-selection rule produce?
+\par\includegraphics[width=\linewidth]{fixed-rank-boxes.pdf}\par
+\captionof{figure}[Box selection at fixed image ranks]{The oracle uses the annotation to choose the best stored box. Its 101 hits show how many correct highlights the detector made possible.}
+
+\newpage
+\subsection{What counts as the right object?}
+\lead{Inspect the individual detections in the cover photograph. The chair is the only role whose original box misses the reference.}
+\plate{Object-level evidence in the cover example}{chair-evidence.pdf}{Enlarged crops from COCO 013659. Solid lines show detections; dashed lines show annotations. The reference chair lies outside the first crop. The alternative was found by inspecting annotations. Cover photo attribution applies.}
+
+For a proposed box $b$ and annotated box $g$, $\mathrm{IoU}(b,g)=|b\cap g|/|b\cup g|$. A prediction passes at $0.50$. For the spatial example, all three roles must pass and satisfy the requested order. For the human-description galleries, each query designates one target.
+
+\vspace{.08in}\hrule\vspace{.09in}
+\textbf{From one crop to an entire gallery.} Let $r_q$ be the rank of the designated photo for query $q$, and $h_q$ the IoU of the region the system highlights there. With $N$ queries:
+\begin{equation}
+R_k=\frac{1}{N}\sum_q\mathbf{1}[r_q\le k],\qquad
+J_k=\frac{1}{N}\sum_q\mathbf{1}[r_q\le k]\,\mathbf{1}[h_q\ge .50].
+\end{equation}
+Replace $h_q$ with the best IoU among all retained proposals to get an oracle score $O_k$. Then $R_k-O_k$ counts the fraction lost because the right box was unavailable; $O_k-J_k$ counts the fraction lost because the system chose another box. These are exactly the two grounding errors on the gallery chart.
+\newpage
+\section{Gallery evaluation}
+\subsection{Similar photo recall, different highlights}
+\lead{SigLIP2 found 105 source photos in one gallery and 107 in the other. The number with a correct highlight fell from 71 to 18.}
+\plate{Retrieval outcomes in two galleries}{gallery-tiles.pdf}{One square per query, grouped by outcome. Each gallery contains 128 photos, one designated source per query.}
+\pair{Where did the Open Images errors occur?}{Among 107 retrieved sources, 46 lacked a usable box. Another 43 contained a usable box, but the scorer picked a different one. Only the latter errors could be fixed by reordering the stored regions.}
+{How far does this comparison travel?}{RefCOCOg uses human-written descriptions. In the Open Images panel, 45 of 128 expressions are marked human-authored. The imagery, wording and distractors change together. Other photos may also satisfy a query.}
+
+\newpage
+\subsection{Four searches, four source photographs}
+\lead{Teal marks SigLIP2's choice; dashed white marks the target. Joint credit requires a top-five source and at least .50 overlap.}
+{\centering\includegraphics[width=.91\linewidth]{gallery-examples.pdf}\par}
+\captionof{figure}[Four scored source photographs]{Best stored IoU measures the largest overlap available among the retained boxes.}
+\pair{Two errors with a possible repair}{For the giraffe and pizza, the crop scorer had access to a box with .96 IoU. Changing the box choice alone could repair either answer.}
+{A different error in the fourth photo}{The person was localized accurately on the source photo. A better box selector could not move that photo up from rank 16.}
+\vspace{.10in}
+{\footnotesize\sffamily Illustrative examples selected after scoring for distinct subjects and error types. Photographs (reading order): \href{https://www.flickr.com/photos/jackversloot/4036894026/}{\emph{Living Room}, JackVersloot}; \href{https://www.flickr.com/photos/sadiehart/7612964312/}{\emph{giraffes}, sadiehart}; \href{https://www.flickr.com/photos/cayobo/7349315504/}{\emph{Publix Pizza}, Life's a breeze in the Florida Keys}; \href{https://www.flickr.com/photos/milesgehm/3892025316/}{\emph{20090905 18 LCRSP Skull Bowl}, milesgehm}. All \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}; boxes and labels added.\par}
+\newpage
+\section{Paired descriptions and target occlusion}
+\subsection{Two descriptions, one photograph}
+\lead{Two descriptions refer to different objects of the same kind. The pixels stay fixed. Can the model pick the right object twice?}
+{\centering\includegraphics[width=.88\linewidth]{paired-choices.pdf}\par}
+\captionof{figure}[Independent and paired assignment]{Counts out of the same 128 photos. Both descriptions must be assigned correctly. Only the lower panel supplies the two annotated regions.}
+\pair{When the model must find the boxes}{SigLIP2 solved 44 pairs independently. Requiring two distinct boxes and maximizing their summed scores solved 53. Subtracting the rival description's score solved only 17: even a poor crop can win if the rival likes it still less.}
+{When the two true crops are supplied}{The assignment compares just two sums: $s_{1A}+s_{2B}$ versus $s_{1B}+s_{2A}$. SigLIP2 chose correctly in 113 photos and Qwen in 115. The paired difference was 1.6 percentage points (95\% interval $-5.5$ to $7.0$).}
+
+\newpage
+\subsection{Why a contrast score can pick two distractors}
+\lead{A crop can look more relevant to one phrase than another while being a poor match to both. The problem appears when the system can choose among more than two regions.}
+
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\captionof{table}{Worked similarity scores for two targets and two distractors}
+\begin{tabular}{lrrrr}\toprule
+Illustrative similarity & Target A & Target B & Other C & Other D\\\midrule
+Phrase A & .90 & .80 & .20 & $-.30$\\
+Phrase B & .80 & .90 & $-.30$ & .20\\\bottomrule
+\end{tabular}
+\end{center}
+\pair{Sum of matches}{Assigning A and B to their targets gives $.90+.90=1.80$. Assigning them to C and D gives only $.20+.20=.40$.}
+{Subtract the rival score}{The target pair earns $.10+.10=.20$. The distractors earn $.50+.50=1.00$ because each gets a negative score from the other phrase.}
+
+\vspace{.20in}\hrule\vspace{.12in}
+\textbf{When do the two rules agree?}
+Write $a_i=s(q_A,i)$ and $b_i=s(q_B,i)$. For assignment $i\to A,\ j\to B$, the raw sum is $S_{ij}=a_i+b_j$. The contrast rule is
+\begin{equation}
+ C_{ij}=(a_i-b_i)+(b_j-a_j)=2S_{ij}-(a_i+b_i+a_j+b_j).
+\end{equation}
+For a fixed pair $\{i,j\}$ the parenthesized term is constant, so both rules prefer the same assignment. Searching over different pairs changes the penalty. In the OWLv2 experiment, contrast selected a patch with median within-query rank 780 out of 3,600. None of its 128 pairs matched both targets.
+\newpage
+\subsection{When one description carries the pair}
+\lead{In each row, two human descriptions refer to different instances of the same category. SigLIP2 scores each description against both gray-mask edits.}
+\plate{Masked inputs for two paired descriptions}{mask-examples.pdf}{Only the mask changes between the two model inputs. Letters and outlines on the originals identify the two annotated targets for the reader.}
+\vspace{.06in}
+Let $s_{ij}$ be the cosine similarity for description $i$ when target $j$ is hidden. A positive $\Delta_i$ means the description scores higher when its own target stays visible.
+\begin{equation}
+\Delta_A=s_{AB}-s_{AA},\qquad
+\Delta_B=s_{BA}-s_{BB},\qquad D=\Delta_A+\Delta_B.
+\end{equation}
+\begin{center}\small
+\captionof{table}{Individual and combined score changes under masking}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Photo & $\Delta_A$ & $\Delta_B$ & $D$ & Which responses agree?\\\midrule
+People (top) & $+.0297$ & $+.0748$ & $+.1044$ & Both descriptions\\
+Pizzas (bottom) & $-.0089$ & $+.0424$ & $+.0335$ & Only description B\\\bottomrule
+\end{tabular}\end{center}
+The pizza photo passes the combined test because B's gain outweighs A's reversal. These two examples illustrate the two outcomes; their frequency is measured across all 128 pairs. Sums use unrounded scores.
+\par{\footnotesize Top: \href{https://www.flickr.com/photos/firechickenta99/3444272879/}{\emph{DSC\_4710}}, Derek Jensen (FireChickenTA99). Bottom: \href{https://www.flickr.com/photos/elsiehui/9722325152/}{\emph{150-365 Famoso Margherita Pizza with Roasted Mushroom}}, elsie.hui. Both \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}; boxes, labels and masks added.\par}
+\newpage
+\subsection{What happens when we hide the target?}
+\lead{Use the same 128 paired photos. Hide object A, then object B. Score each edited photo against both descriptions.}
+\plate{Score changes under target occlusion}{human-grounding.pdf}{Each dot is one photo. The upper-right quadrant means that both descriptions preferred the edit that left their named object visible. Above the dotted diagonal, the combined preference is positive.}
+\pair{Reading a point}{The horizontal coordinate is the score change for description A. The vertical coordinate is the corresponding change for B. A point above the diagonal but outside the upper-right quadrant can be explained by a strong response to just one object.}
+{What changed?}{With gray masks, SigLIP2 showed the expected combined response in 104 photos. Both individual responses agreed in only 70. With blur, the counts were 104 and 68. A rectangle can hide background too, so the test measures sensitivity to the edit.}
+
+\newpage
+\section{Spatial retrieval}
+\subsection{Both clues must use the same person}
+\lead{A dog left of a person and a bicycle right of that same person. How could a photo pass both checks and still be wrong?}
+\plate{Independent and shared spatial assignments}{spatial-binding.pdf}{Schematic horizontal layouts. All boxes are disjoint and have unit confidence. The worked scores use the spatial index's directional rule.}
+\pair{How the engine checks a scene}{Store category, confidence and four box coordinates for each detection. At search time, try assignments of objects to slots. For each assignment take the weaker relation score, then return the strongest assignment.}
+{What happened in real galleries?}{On 24 COCO queries, using the same object raised the chance of ranking a true match above a disconnected foil from 51.0\% to 68.8\%. On the estimable original queries carried to VOC, this measure improved, while top-ten ranking quality fell.}
+
+For two boxes with centers $x_i,x_j$, widths $w_i,w_j$ and confidences $c_i,c_j$, the horizontal edge score for $i$ left of $j$ is
+\begin{equation}
+e(i,j)=\sqrt{c_i c_j}\;\operatorname{clip}_{[0,1]}\!\left(\frac{2(x_j-x_i)}{w_i+w_j}\right).
+\end{equation}
+Reverse the sign for right of; use vertical coordinates and heights for above and below.
+
+\newpage\subsection{Does spatial binding help on a new gallery?}
+\lead{If one person must satisfy both relations, some false matches disappear. Some true matches also lose support when their boxes are missing. The effect depends on the query set.}
+\plate{Transfer of spatial ranking to a second collection}{ranking-transfer.pdf}{Dots are paired differences between ranking methods on identical detections. Lines show 95\% intervals from 2,000 bootstrap resamples of noun groups. Zero means that the two methods tie on that metric.}
+\pair{Test construction}{A positive contains the requested chain. A \emph{foil} contains both relations but needs different middle objects for the two clues. Human annotations supply the boxes; a five-percent center-separation rule judges the geometry.}
+{Transport to VOC}{We screened out four shared Flickr sources, leaving 4,948 test photos. The VOC-specific panel has 24 supported queries; only 17 of the original 24 COCO queries have both a positive and a foil in VOC.}
+\vspace{.16in}\hrule\vspace{.10in}
+\textbf{What does the graph measure?} For a query, draw a positive $p$ and foil $f$ uniformly from its judged sets. With $S$ the ranking score,
+\begin{equation}
+\mathrm{AUC}=\Pr[S(p)>S(f)]+\tfrac12\Pr[S(p)=S(f)].
+\end{equation}
+Average over queries. nDCG@10 instead discounts a relevant hit by $1/\log_2(1+\text{rank})$ and normalizes by the best possible top ten. On the original queries carried to VOC, AUC rose by .078 while nDCG fell by .070. Both intervals include zero.
+\newpage\subsection{Move one object. Reverse the answer.}
+\lead{In each row below, the two images contain the same objects on the same background. Only the cup moves. Which image answers the question printed above it?}
+
+{\centering
+\IfFileExists{figures/balanced-twin.png}{\includegraphics[height=3.95in]{figures/balanced-twin.png}}{\includegraphics[height=3.95in]{../results/scenes/balanced-twin.png}}\par}
+\captionof{figure}[Controlled image pairs with one moving object]{One held-out twin. Across rows, the foreground positions repeat, but the question changes and the correct column reverses. Outlines and match labels were added for this illustration.}
+\pair{Why ask both questions?}{A rule that always prefers one of the two foreground layouts can get one row right. To solve the twin, a system must prefer opposite columns. A pixel audit verified that all changes within a row lie inside the cup's old or new mask for this example.}
+{What stayed separate?}{The renderer used 583 source photos organized into 30 disjoint blocks. Six blocks supplied development examples. The other 24 supplied the 240 test pairs: 120 require the same middle object in two clauses, and 120 ask for an object between two others.}
+\vfill
+{\footnotesize Photos adapted from work by
+\href{https://www.flickr.com/photos/mdgovpics/6220306659/}{MDGovpics},
+\href{https://www.flickr.com/photos/calliope/2113224886/}{Muffet},
+\href{https://www.flickr.com/photos/mikecogh/2926009969/}{mikecogh},
+\href{https://www.flickr.com/photos/stupid_systemus/8698627837/}{stupid\_systemus},
+\href{https://www.flickr.com/photos/ell-r-brown/9211776644/}{ell brown},
+\href{https://www.flickr.com/photos/29548659@N05/9683286086/}{konstantinmaximov}
+and \href{https://www.flickr.com/photos/nirak/2569402304/}{karindalziel},
+under \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}. Cropped, resized, composited and annotated.\par}
+
+\newpage
+\subsection{When the detector has no answer}
+\lead{Geometry can distinguish every matching image when the renderer supplies the boxes. Running the same rule on detected objects produces a different result.}
+\plate{Wins, ties and losses on controlled pairs}{results.pdf}{Each row partitions the same 240 held-out pairs. The renderer supplies exact boxes and categories for the last two rows. Every tie in the shared-detector rows gives both images a score of zero.}
+\vspace{.10in}
+\textbf{How to score a pair.} Let $m_j=s(q_j,I_j^+)-s(q_j,I_j^-)$ be the matching image's lead over its edited alternative. A win has $m_j>0$, a tie has $m_j=0$, and a loss has $m_j<0$. If $W$ and $T$ are the numbers of wins and ties, two common summaries are
+\begin{equation}
+ A_{\mathrm{strict}}=\frac{W}{240},
+ \qquad
+ A_{\mathrm{half\ credit}}=\frac{W+T/2}{240}.
+\end{equation}
+\pair{Why ties change the ranking}{SigLIP2 made 123 strict wins and 117 losses. Shared OWLv2 made 64 strict wins, 175 ties and one loss. Award half credit for ties and OWLv2 reaches 63.1\%, ahead of SigLIP2's 51.3\%. The outcome counts reveal how often each system actually chose.}
+{The harder test}{An opposing-question twin succeeds only if \emph{both} margins are positive. SigLIP2 solved 29 of 120 twins; shared OWLv2 solved 14. We resampled whole source blocks 2,000 times for paired uncertainty estimates, keeping related images and questions together.}
+\newpage\section{Region selection and index performance}
+\subsection{How many highlights can be repaired?}
+\lead{Keep the ranked photos. Change only which three objects the spatial search engine highlights.}
+{\centering\includegraphics[width=.86\linewidth]{witness.pdf}\par}\captionof{figure}[Available and selected spatial evidence]{Annotation-positive results in the top ten for 24 queries per gallery. One photo may appear under several queries. Each segment counts query--photo appearances.}
+\pair{Train on a different set of photos}{A logistic model ranks triples using 28 features, including box geometry, confidence and gaps. Each training photo has equal total weight. Training used a screened sample of 5,000 COCO photos.}
+{Test with photo ranks frozen}{Confirmed triples increased from 44 to 59 on COCO and 59 to 71 on VOC. Together that is 130 of 203 relevant results, up from 103. The retained boxes could support at most 169 correct triples.}
+\vspace{.18in}\hrule\vspace{.10in}
+\textbf{Can agreement certify a single box?} On the 128 RefCOCOg sources, choose the prediction most similar to the other two models' boxes:
+\begin{equation}
+ b^*=\arg\max_{b_i}\sum_{j\ne i}\mathrm{IoU}(b_i,b_j).
+\end{equation}
+{\centering\includegraphics[width=.77\linewidth]{agreement.pdf}\par}\captionof{figure}[Agreement-based selection and error bounds]{Agreement selected 78 correct targets. Five prespecified display thresholds were tested with 64 calibration labels. No simultaneous 95\% upper bound met the 20\% error budget for unrevealed photos.}
+\newpage
+\subsection{Which photos can the engine skip?}
+\lead{Before examining every arrangement in a photo, the engine computes the highest score the photo could possibly earn.}
+\plate{Index representation and search latency}{index-cost.pdf}{One byte per field. Dots mark the median and 95th percentile across 96 warm CPU searches per method and gallery (eight queries, 12 repetitions).}
+\vspace{.08in}
+\textbf{A bound from detector confidence.}
+Let $C_u$ be the maximum normalized confidence of any stored box of the category named by role $u$. For a query requiring all directed edges in $E$, the score of an edge in assignment $f$ is its geometric-mean confidence times a directional factor $g\in[0,1]$. Therefore
+\begin{equation}
+ S(I,Q)=\max_{f\;\mathrm{injective}}\;\min_{(u,r,v)\in E}
+ \sqrt{c_{f(u)}c_{f(v)}}\,g_r(f(u),f(v))
+ \;\le\;\min_{(u,r,v)\in E}\sqrt{C_u C_v}.
+\end{equation}
+\pair{Search order}{Visit candidates in descending bound order. Once the best unseen bound cannot enter the top ten, including the image-ID tie-break, stop. A zero score denotes no matching arrangement.}
+{What the timing covers}{On 123,287 photos, pruning reduced p95 from 285.60 to 32.96 ms. Scores, ranks and boxes matched exhaustive search. Measurements include result construction on one arm64 Mac; HTTP and image delivery run outside the timer.}
+\newpage\section{Discussion and limitations}
+\subsection{What should a search system report?}
+\lead{A photo ID, a highlighted object and a response to an image edit are three different outputs. Each has a different test.}
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\captionof{table}{Evaluation measures and limitations by retrieval decision}
+\begin{tabular}{@{}p{.23\linewidth}p{.32\linewidth}p{.35\linewidth}@{}}\toprule
+Decision & Quantity to report & What can still go wrong\\\midrule
+Retrieve a photo & Source recall at rank $k$ & Other unjudged photos may fit the query.\\
+Show its evidence & Joint recall and proposal oracle & A correct box may be missing or overlooked.\\
+Bind two descriptions & Independent choices and paired assignment & One strong clue can resolve the other by elimination.\\
+Respond to target edits & Each score change and their sum & A mask also removes background.\\\bottomrule
+\end{tabular}\end{center}
+\pair{Scope of the result}{The three expression panels contain 384 distinct photos by exact pixel hash. The RefCOCOg panels exclude known Flickr overlap with the spatial selector's training sample. Vision-model pretraining exposure remains possible.}
+{The next measurement}{Have independent raters judge plausible photos returned by multiple systems, then separately judge the highlighted objects. That would measure usefulness beyond rediscovering a benchmark source.}
+\vspace{.16in}\hrule\vspace{.12in}
+\textbf{Prior work and reproducibility.}
+Scene-graph retrieval already represents shared object variables \citep{johnson2015scene}. RefCOCOg and its UMD split supply designated objects and descriptions \citep{mao2016unambiguous,nagaraja2016modeling}; Ref-Adv supplies the harder distractor setting \citep{dong2026refadv}. We build on region scoring with image--text encoders \citep{subramanian2022reclip,tschannen2025siglip2} and open-vocabulary detection \citep{minderer2023owlv2}. Frozen protocols, per-query scores and scripts accompany the source bundle.
+\newpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{unsrtnat}
+{\small\setlength{\bibsep}{6pt}\bibliography{references}}
+\end{document}

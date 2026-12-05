@@ -1,6 +1,7 @@
 """Exact cosine retrieval with FAISS and paired-caption recall metrics."""
 
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile
@@ -83,6 +84,24 @@ class SearchIndex:
         faiss.omp_set_num_threads(1)
         scores, rows = self._index.search(matrix, min(top_k, len(self._image_ids)))
         return self._image_ids[rows], np.clip(scores, -1.0, 1.0)
+
+    @cached_property
+    def _rows_by_id(self):
+        return {int(image_id): row for row, image_id in enumerate(self._image_ids)}
+
+    def score_images(self, vectors: ArrayLike, image_ids) -> NDArray[np.float32]:
+        """Compute query cosine for a shortlist in the supplied image-ID order."""
+        matrix = _unit_vectors(vectors)
+        if matrix.shape != (1, self._index.d):
+            raise ValueError("Supply one query with the index embedding dimension")
+        try:
+            rows = np.fromiter((self._rows_by_id[i] for i in image_ids), dtype=np.int64)
+        except KeyError as error:
+            raise ValueError(f"Unknown image ID: {error.args[0]}") from error
+        if not rows.size:
+            return np.empty(0, dtype=np.float32)
+        embeddings = self._index.reconstruct_batch(rows)
+        return np.clip(embeddings @ matrix[0], -1.0, 1.0)
 
     def save(self, index_dir: Path) -> None:
         """Persist the vectors, row mapping, and model identity together."""

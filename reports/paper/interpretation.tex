@@ -1,0 +1,15 @@
+\pagehead{Interpretation}{What should a search system report?}
+\lead{A photo ID, a highlighted object and a response to an image edit are three different outputs. Each has a different test.}
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}p{.23\linewidth}p{.32\linewidth}p{.35\linewidth}@{}}\toprule
+Decision & Quantity to report & What can still go wrong\\\midrule
+Retrieve a photo & Source recall at rank $k$ & Other unjudged photos may fit the query.\\
+Show its evidence & Joint recall and proposal oracle & A correct box may be missing or overlooked.\\
+Bind two descriptions & Independent choices and paired assignment & One strong clue can resolve the other by elimination.\\
+Respond to target edits & Each score change and their sum & A mask also removes background.\\\bottomrule
+\end{tabular}\end{center}
+\pair{Scope of the result}{The three expression panels contain 384 distinct photos by exact pixel hash. The RefCOCOg panels exclude known Flickr overlap with the spatial selector's training sample. Vision-model pretraining exposure remains possible.}
+{The next measurement}{Have independent raters judge plausible photos returned by multiple systems, then separately judge the highlighted objects. That would measure usefulness beyond rediscovering a benchmark source.}
+\vspace{.16in}\hrule\vspace{.12in}
+\textbf{Prior work and reproducibility.}
+Scene-graph retrieval already represents shared object variables \citep{johnson2015scene}. RefCOCOg and its UMD split supply designated objects and descriptions \citep{mao2016unambiguous,nagaraja2016modeling}; Ref-Adv supplies the harder distractor setting \citep{dong2026refadv}. We build on region scoring with image--text encoders \citep{subramanian2022reclip,tschannen2025siglip2} and open-vocabulary detection \citep{minderer2023owlv2}. Frozen protocols, per-query scores and scripts accompany the source bundle.

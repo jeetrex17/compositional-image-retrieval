@@ -8,17 +8,24 @@ dog · person A · bicycle                     Yes. Both clues use person A.
 person A · bicycle · dog · person B          No. Each clue needs a different person.
 ```
 
-[Read the illustrated report (PDF)](reports/paper/instance-binding.pdf) · [LaTeX source](reports/paper/main.tex) · [Reproducibility bundle](reports/paper/instance-binding-source.zip)
+[Read the illustrated technical report (PDF)](reports/paper/information_retrieval_project_20230303017_and_202303049.pdf) · [Extended methods and ablations](reports/paper/technical-appendix.pdf) · [LaTeX source](reports/paper/main.tex) · [Reproducibility bundle](reports/paper/instance-binding-source.zip)
+
+[Presentation (PowerPoint)](reports/slides/main.pptx) · [Presentation (PDF)](reports/slides/main.pdf)
 
 ## How the search works
 
 | Demo tab | Try it with | What the engine checks |
 | --- | --- | --- |
-| By description | A person holding a pen | A vision-language model ranks photos by similarity to the text. |
+| By description | A rainy street at night | A vision-language model ranks photos by similarity to the text. |
 | By relationship | A dog left of a person | The positions of two detected objects. |
 | Whole scenes | A cup between two bottles | Three distinct detections must satisfy one layout. Here the two bottles must be on opposite sides of the cup. |
 
-The spatial modes use boxes detected from image pixels. They support 80 COCO object categories and image-plane directions. Use description search for actions such as *holding*.
+You can type a query in any tab. Relationship searches shortlist photos by full-query cosine similarity, rank matching photos by relation score, and break ties by cosine. Description search ranks by cosine.
+
+- **Object names.** “Automobile” means car. For unfamiliar phrases, the app can look up noun categories in local WordNet or compare text embeddings with the 80 detector labels. It shows inferred labels and lets you retry with the original wording.
+- **Holding an object.** With holding search enabled, “a person holding a pen” runs an open-vocabulary detector on up to 24 candidate photos. The gallery highlights the person, hand and pen, and marks the estimated wrist. [Setup and limits](reports/relationship-search.md#open-vocabulary-holding-search)
+- **Arrangements.** “Two people on a bench” counts distinct person boxes whose positions fit the same bench. The boxes estimate support from the photo geometry. “Between two cars” requires two distinct car boxes. For queries such as “a human next to a potty box,” the optional open-vocabulary detector finds candidate objects in the photos and checks the gap between their boxes. [Supported layouts and limits](reports/relationship-search.md#open-vocabulary-layout-search)
+- **Other details.** For “a man between two women,” boxes check the positions of three people. The full phrase selects the candidate photos. The boxes provide no evidence of gender. Open-ended descriptions use image–text similarity directly.
 
 ```mermaid
 flowchart LR
@@ -55,5 +62,7 @@ uv run python -m cir index --model data/local/tinyclip
 unzip -jn reports/paper/instance-binding-source.zip predictions/coco/validation.npz -d data/local/demo-scenes
 uv run python -m cir serve --model data/local/tinyclip --scene-index data/local/demo-scenes/validation.npz
 ```
+
+To enable the optional WordNet lookup, run `uv run --locked --extra vocabulary python -m nltk.downloader wordnet` once and start the server with `uv run --locked --extra vocabulary python -m cir serve` using the same flags. Category embedding lookup uses the existing CLIP checkpoint.
 
 Open [Whole scenes](http://127.0.0.1:8000/?mode=scenes&q=a+cup+between+two+bottles). For the other experiments, see the [two-object index setup](reports/relationship-search.md), [123,287-photo gallery setup](reports/whole-scene-search.md), and [caption retrieval benchmarks](reports/retrieval-study.md).

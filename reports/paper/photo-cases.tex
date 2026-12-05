@@ -1,0 +1,17 @@
+\pagehead{Masking two real scenes}{When one description carries the pair}
+\lead{In each row, two human descriptions refer to different instances of the same category. SigLIP2 scores each description against both gray-mask edits.}
+\art{mask-examples.pdf}{Only the mask changes between the two model inputs. Letters and outlines on the originals identify the two annotated targets for the reader.}
+\vspace{.06in}
+Let $s_{ij}$ be the cosine similarity for description $i$ when target $j$ is hidden. A positive $\Delta_i$ means the description scores higher when its own target stays visible.
+\[
+\Delta_A=s_{AB}-s_{AA},\qquad
+\Delta_B=s_{BA}-s_{BB},\qquad D=\Delta_A+\Delta_B.
+\]
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Photo & $\Delta_A$ & $\Delta_B$ & $D$ & Which responses agree?\\\midrule
+People (top) & $+.0297$ & $+.0748$ & $+.1044$ & Both descriptions\\
+Pizzas (bottom) & $-.0089$ & $+.0424$ & $+.0335$ & Only description B\\\bottomrule
+\end{tabular}\end{center}
+The pizza photo passes the combined test because B's gain outweighs A's reversal. These two examples illustrate the two outcomes; their frequency is measured across all 128 pairs. Sums use unrounded scores.
+\par{\footnotesize Top: \href{https://www.flickr.com/photos/firechickenta99/3444272879/}{\emph{DSC\_4710}}, Derek Jensen (FireChickenTA99). Bottom: \href{https://www.flickr.com/photos/elsiehui/9722325152/}{\emph{150-365 Famoso Margherita Pizza with Roasted Mushroom}}, elsie.hui. Both \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}; boxes, labels and masks added.\par}

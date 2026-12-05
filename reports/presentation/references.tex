@@ -1,0 +1,136 @@
+% Keep paper titles short enough to read at presentation size.
+\newcommand{\paperref}[3]{\makebox[.62\linewidth][l]{\href{#1}{#2}} & {\footnotesize\color{muted}#3}\\}
+
+\begin{frame}[t]{References for scene graphs and grounding}
+\medskip
+\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}l@{\hspace{.02\linewidth}}l@{}}
+\paperref{https://openaccess.thecvf.com/content_cvpr_2015/html/Johnson_Image_Retrieval_Using_2015_CVPR_paper.html}
+  {\textbf{Image Retrieval Using Scene Graphs}}
+  {\textbf{Johnson et al., CVPR 2015}}
+\paperref{https://arxiv.org/abs/2005.06653}
+  {Structured Query-Based Retrieval Using Scene Graphs}
+  {Schroeder \& Tripathi, CVPRW 2020}
+\paperref{https://cs.stanford.edu/people/ranjaykrishna/referringrelationships/}
+  {Referring Relationships}
+  {Krishna et al., CVPR 2018}
+\paperref{https://openaccess.thecvf.com/content_ICCV_2019/papers/Datta_Align2Ground_Weakly_Supervised_Phrase_Grounding_Guided_by_Image-Caption_Alignment_ICCV_2019_paper.pdf}
+  {Align2Ground: Weakly Supervised Phrase Grounding}
+  {Datta et al., ICCV 2019}
+\paperref{https://arxiv.org/abs/1811.07212}
+  {Revisiting Image-Language Networks for Phrase Detection}
+  {Plummer et al., IEEE TPAMI 2022}
+\paperref{https://openaccess.thecvf.com/content/ICCV2021/html/Kamath_MDETR_-_Modulated_Detection_for_End-to-End_Multi-Modal_Understanding_ICCV_2021_paper.html}
+  {MDETR: Modulated Detection for Multimodal Tasks}
+  {A. Kamath et al., ICCV 2021}
+\paperref{https://aclanthology.org/2022.acl-long.357/}
+  {ReCLIP: A Zero-Shot Baseline for Referring Expressions}
+  {Subramanian et al., ACL 2022}
+\end{tabular}
+\end{frame}
+
+\begin{frame}[t]{References for image and annotation datasets}
+\medskip
+\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}l@{\hspace{.02\linewidth}}l@{}}
+\paperref{https://arxiv.org/abs/1405.0312}
+  {Microsoft COCO: Common Objects in Context}
+  {Lin et al., ECCV 2014}
+\paperref{https://arxiv.org/abs/1504.00325}
+  {Microsoft COCO Captions: Data Collection and Evaluation}
+  {Chen et al., arXiv 2015}
+\paperref{https://doi.org/10.1007/s11263-009-0275-4}
+  {The PASCAL Visual Object Classes (VOC) Challenge}
+  {Everingham et al., IJCV 2010}
+\paperref{https://openaccess.thecvf.com/content_cvpr_2016/html/Mao_Generation_and_Comprehension_CVPR_2016_paper.html}
+  {RefCOCOg: Unambiguous Object Descriptions}
+  {Mao et al., CVPR 2016}
+\paperref{https://arxiv.org/abs/1608.00525}
+  {RefCOCOg UMD split: Modeling Context Between Objects}
+  {Nagaraja et al., ECCV 2016}
+\paperref{https://arxiv.org/abs/2602.23898}
+  {Ref-Adv: Visual Reasoning in Referring Expression Tasks}
+  {Dong et al., ICLR 2026}
+\paperref{https://research.google/pubs/the-open-images-dataset-v4-unified-image-classification-object-detection-and-visual-relationship-detection-at-scale/}
+  {The Open Images Dataset V4}
+  {Kuznetsova et al., IJCV 2020}
+\paperref{https://arxiv.org/abs/1505.04474}
+  {V-COCO: Visual Semantic Role Labeling}
+  {Gupta \& Malik, arXiv 2015}
+\paperref{https://aclanthology.org/Q14-1006/}
+  {Flickr30k: From Image Descriptions to Visual Denotations}
+  {Young et al., TACL 2014}
+\paperref{https://arxiv.org/abs/1505.04870}
+  {Flickr30k Entities: Region-to-Phrase Correspondences}
+  {Plummer et al., ICCV 2015}
+\end{tabular}
+\end{frame}
+
+\begin{frame}[t]{References for compositional evaluation}
+\medskip
+\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}l@{\hspace{.02\linewidth}}l@{}}
+\paperref{https://arxiv.org/abs/2204.03162}
+  {Winoground: Probing Visio-Linguistic Compositionality}
+  {Thrush et al., CVPR 2022}
+\paperref{https://arxiv.org/abs/2210.01936}
+  {ARO: Vision-Language Models as Bags-of-Words}
+  {Yuksekgonul et al., ICLR 2023}
+\paperref{https://aclanthology.org/2023.emnlp-main.568/}
+  {What's up with vision-language models?}
+  {A. Kamath et al., EMNLP 2023}
+\paperref{https://proceedings.neurips.cc/paper_files/paper/2024/hash/b8b93c48f5bfa385d071342089d70422-Abstract-Datasets_and_Benchmarks_Track.html}
+  {BiVLC: Compositionality Evaluation with Image Retrieval}
+  {Miranda et al., NeurIPS 2024}
+\paperref{https://arxiv.org/abs/2404.01291}
+  {VQAScore: Evaluating Text-to-Visual Generation}
+  {Z. Lin et al., ECCV 2024}
+\paperref{https://arxiv.org/abs/2611.05565}
+  {Discarded or Unreachable? Spatial Relation Failure}
+  {Mostajabdaveh \& Zhou, arXiv 2026}
+\end{tabular}
+\src{The spatial-moment comparison uses the \href{https://github.com/mahdims/vl-spatial-moment/blob/309d1c7903d3fc3f60f21911f88989ffff677b20/code/cluster/results/sketch_siglip2-b.json}{authors' published scores}.}
+\end{frame}
+
+\begin{frame}[t]{References for models and search infrastructure}
+\medskip
+\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}l@{\hspace{.02\linewidth}}l@{}}
+\paperref{https://proceedings.mlr.press/v139/radford21a.html}
+  {CLIP: Learning from Natural Language Supervision}
+  {Radford et al., ICML 2021}
+\paperref{https://arxiv.org/abs/2309.12314}
+  {TinyCLIP: CLIP Distillation}
+  {Wu et al., ICCV 2023}
+\paperref{https://arxiv.org/abs/2502.14786}
+  {SigLIP 2: Multilingual Vision-Language Encoders}
+  {Tschannen et al., arXiv 2025}
+\paperref{https://proceedings.mlr.press/v162/li22n.html}
+  {BLIP: Bootstrapping Language-Image Pre-training}
+  {J. Li et al., ICML 2022}
+\paperref{https://arxiv.org/abs/2601.04720}
+  {Qwen3-VL-Embedding and Qwen3-VL-Reranker}
+  {M. Li et al., arXiv 2026}
+\paperref{https://proceedings.neurips.cc/paper/2015/hash/14bfa6bb14875e45bba028a21ed38046-Abstract.html}
+  {Faster R-CNN: Region Proposal Networks}
+  {Ren et al., NeurIPS 2015}
+\paperref{https://arxiv.org/abs/1905.02244}
+  {Searching for MobileNetV3}
+  {Howard et al., ICCV 2019}
+\paperref{https://arxiv.org/abs/1612.03144}
+  {Feature Pyramid Networks for Object Detection}
+  {Lin et al., CVPR 2017}
+\paperref{https://arxiv.org/abs/2306.09683}
+  {OWLv2: Scaling Open-Vocabulary Object Detection}
+  {Minderer et al., NeurIPS 2023}
+\end{tabular}
+\par\medskip
+{\footnotesize
+ \textbf{Local tools}\enspace \href{https://arxiv.org/abs/2401.08281}{FAISS} (Douze et al., arXiv 2024) and
+ \href{https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.fasterrcnn_mobilenet_v3_large_fpn.html}{Torchvision detector}\quad
+ \textbf{Search inspiration}\enspace \href{https://turbopuffer.com/docs/architecture}{turbopuffer}\par}
+\end{frame}
