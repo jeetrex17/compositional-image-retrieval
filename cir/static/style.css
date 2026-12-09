@@ -269,3 +269,39 @@ dialog::backdrop { background: #211e19bf; }
   font: 600 11px/1.2 var(--sans);
   white-space: nowrap;
 }
+/* Grounded explanations share the search page's controls and typography. */
+.rag-panel {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 22px;
+  margin: 1rem 0 1.5rem;
+}
+.rag-panel h3 { margin: 0 0 12px; }
+#rag-provider, .rag-note { color: var(--secondary); font-size: .9rem; line-height: 1.5; }
+.rag-panel form { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-top: 16px; }
+.rag-panel label { display: block; font-size: .875rem; margin-bottom: 7px; }
+.rag-question-field { flex: 1 1 24rem; min-width: 0; }
+.rag-panel input, .rag-panel select {
+  min-height: 44px;
+  padding: .6rem;
+  border: 1px solid #aaa194;
+  border-radius: 3px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+}
+.rag-panel input { width: 100%; }
+.rag-panel button:disabled { opacity: .55; cursor: wait; }
+#rag-status:not(:empty) { margin-top: 16px; line-height: 1.5; }
+.rag-panel ol { padding-left: 1.5rem; }
+.rag-panel li { margin: 1rem 0; }
+.rag-panel li button {
+  padding: 5px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+}
+.rag-panel li button:hover { border-color: var(--secondary); }
+.rag-panel li p { margin-top: 8px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rag-note { margin-top: 12px; }
