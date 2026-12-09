@@ -42,7 +42,7 @@ The fork adds **Ask about these photos**: retrieve images with the existing engi
 then use a pretrained local vision model to explain the top one or three results.
 Answers reference the retrieved photos and use their captions and detected boxes.
 No training or API key is required. Install Ollama and run
-`ollama pull qwen3-vl:2b`, then start the demo as below. Search for photos and select
+`ollama pull qwen3-vl:2b-instruct`, then start the demo as below. Search for photos and select
 **Explain results**. Small models can make mistakes; check the photos and boxes.
 
 For a small first demo after installing the dependencies, run

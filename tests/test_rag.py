@@ -280,7 +280,7 @@ def test_local_defaults_need_no_key(monkeypatch):
     ):
         monkeypatch.delenv(key, raising=False)
     generator = RagGenerator.from_env()
-    assert generator.model == "qwen3-vl:2b"
+    assert generator.model == "qwen3-vl:2b-instruct"
     assert generator.base_url == "http://localhost:11434/v1"
     assert not generator.api_key
 

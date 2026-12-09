@@ -5,11 +5,13 @@ uses the existing photo search as the retriever. It sends the top one or three
 photos, original captions, scores and any detected boxes to a pretrained vision
 model. The model explains each result and marks it `match`, `partial` or `uncertain`.
 No model training, caption index or additional vector database is required.
+The explicit `2b-instruct` tag avoids the extra reasoning produced by the
+short `2b` tag, which currently selects the thinking variant.
 
 ## Local setup (no API key)
 
 1. Install [Ollama](https://ollama.com/download). Use Ollama 0.12.7 or later
-   for [Qwen3-VL](https://ollama.com/library/qwen3-vl:2b).
+   for [Qwen3-VL](https://ollama.com/library/qwen3-vl:2b-instruct).
 2. Start Ollama with enough context for up to three photos (stop an existing
    Ollama service first if it is already using the port):
 
@@ -20,7 +22,7 @@ No model training, caption index or additional vector database is required.
    In another terminal, download the model:
 
    ```sh
-   ollama pull qwen3-vl:2b
+   ollama pull qwen3-vl:2b-instruct
    ```
 
    The model download is approximately 1.9 GB. It needs additional runtime memory;
@@ -112,14 +114,14 @@ Set environment variables **before** starting the server. `.env.example` documen
 them; copying it to `.env` alone does not load it. For example:
 
 ```sh
-CIR_RAG_MODEL=qwen3-vl:2b CIR_RAG_BASE_URL=http://localhost:11434/v1 \
+CIR_RAG_MODEL=qwen3-vl:2b-instruct CIR_RAG_BASE_URL=http://localhost:11434/v1 \
   uv run python -m cir serve --model data/local/tinyclip
 ```
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `CIR_RAG_ENABLED` | `1` | Set to `0` to disable generation. |
-| `CIR_RAG_MODEL` | `qwen3-vl:2b` | Installed vision model name. |
+| `CIR_RAG_MODEL` | `qwen3-vl:2b-instruct` | Installed vision model name. |
 | `CIR_RAG_BASE_URL` | `http://localhost:11434/v1` | OpenAI-compatible API base URL. |
 | `CIR_RAG_API_KEY` | unset | Optional credential for a hosted endpoint. |
 | `OPENAI_API_KEY` | unset | Credential fallback if `CIR_RAG_API_KEY` is unset. |

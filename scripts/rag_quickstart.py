@@ -1,7 +1,7 @@
 """Run the real retrieval + local RAG UI with just three COCO photos.
 
 From the repository root: uv run python -m scripts.rag_quickstart
-Start Ollama and pull qwen3-vl:2b first. This downloads photos and TinyCLIP,
+Start Ollama and pull qwen3-vl:2b-instruct first. This downloads photos and TinyCLIP,
 not the full COCO gallery, and does not provide a detected-object index.
 """
 

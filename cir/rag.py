@@ -72,7 +72,7 @@ class RagGenerator:
     def from_env(cls):
         if os.getenv("CIR_RAG_ENABLED", "1") == "0":
             return None
-        model = os.getenv("CIR_RAG_MODEL", "qwen3-vl:2b").strip()
+        model = os.getenv("CIR_RAG_MODEL", "qwen3-vl:2b-instruct").strip()
         return cls(
             model=model,
             base_url=os.getenv("CIR_RAG_BASE_URL", "http://localhost:11434/v1").rstrip(
