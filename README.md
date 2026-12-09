@@ -36,6 +36,21 @@ flowchart LR
     D --> E[Rank photos and highlight the chosen boxes]
 ```
 
+## Explain results with local RAG
+
+The fork adds **Ask about these photos**: retrieve images with the existing engine,
+then use a pretrained local vision model to explain the top one or three results.
+Answers reference the retrieved photos and use their captions and detected boxes.
+No training or API key is required. Install Ollama and run
+`ollama pull qwen3-vl:2b-instruct`, then start the demo as below. Search for photos and select
+**Explain results**. Small models can make mistakes; check the photos and boxes.
+
+For a small first demo after installing the dependencies, run
+`uv run python -m scripts.rag_quickstart`. It downloads only three sample photos
+and a small retrieval checkpoint instead of the full gallery.
+
+[Local RAG setup, architecture, API and limitations](reports/rag.md).
+
 ## What we found
 
 On 24 queries over 5,000 COCO validation photos, requiring the same object for both clues raised the chance of ranking a valid photo above a disconnected match from **51.0% to 68.8%**. When we carried the queries over to PASCAL VOC, the gain was smaller and top-ten ranking quality fell.

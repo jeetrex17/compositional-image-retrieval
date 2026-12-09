@@ -6,8 +6,9 @@ from itertools import product
 import logging
 from math import prod
 from pathlib import Path
-from threading import Lock
+from threading import Lock, BoundedSemaphore
 from typing import Annotated, Literal
+from urllib.parse import urlsplit
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Query
@@ -46,6 +47,22 @@ class SceneRequest(BaseModel):
     relations: list[list[str]] = Field(min_length=1, max_length=3)
 
 
+class RelationshipRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    subject: str = Field(min_length=1, max_length=80)
+    relation: Literal["left", "right", "above", "below"]
+    object: str = Field(min_length=1, max_length=80)
+
+
+class RagRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    query: str = Field(min_length=1, max_length=300)
+    question: str = Field(default="Explain why these photos match the search, and identify any unsupported details.", min_length=1, max_length=600)
+    method: Literal["auto", "similarity"] = "auto"
+    top_k: int = Field(default=1, ge=1, le=3)
+    relationship: RelationshipRequest | None = None
+
+
 def create_app(
     collection: CocoCollection,
     index: SearchIndex,
@@ -60,7 +77,17 @@ def create_app(
     layout_detector_factory=None,
     layout_crop_factory=None,
     gallery_caption_archive=None,
+    rag_generator=None,
 ) -> FastAPI:
+    from .rag import RagGenerator, RagError
+
+    rag_configuration_error = False
+    if rag_generator is None:
+        try:
+            rag_generator = RagGenerator.from_env()
+        except ValueError:
+            rag_configuration_error = True
+    rag_slot = BoundedSemaphore(1)
     image_ids = tuple(map(int, index.image_ids))
     dense_ids = frozenset(image_ids)
     images = {i: collection.images[i] for i in image_ids if i in collection.images}
@@ -205,6 +232,58 @@ def create_app(
             "image_count": len(image_ids),
             "results": [result(image_id) for image_id in image_ids[:8]],
         }
+
+    @app.get("/api/rag")
+    def rag_metadata():
+        local = rag_generator is not None and urlsplit(rag_generator.base_url).hostname in (
+            "localhost", "127.0.0.1", "::1"
+        )
+        return {
+            "available": rag_generator is not None,
+            "model": rag_generator.model if rag_generator is not None else None,
+            "local": local,
+            "message": (
+                "RAG configuration is invalid. Check the server environment settings."
+                if rag_configuration_error else
+                "Start Ollama and pull the vision model to generate explanations on this computer."
+                if local else
+                "Selected photos and detection evidence will be sent to the configured vision API."
+                if rag_generator is not None else "RAG is disabled on this server."
+            ),
+        }
+
+    @app.post("/api/rag/explain")
+    def explain_results(request: RagRequest):
+        if rag_generator is None:
+            raise HTTPException(503, rag_metadata()["message"])
+        if not rag_slot.acquire(blocking=False):
+            raise HTTPException(429, "An explanation is already running. Please wait and try again.")
+        try:
+            # Retrieve afresh on the server. Never accept client-supplied photos,
+            # captions, boxes, image IDs, URLs or prompts masquerading as evidence.
+            if request.relationship is not None:
+                pair = request.relationship
+                retrieval = search_relations(pair.subject, pair.relation, pair.object, request.top_k)
+            else:
+                retrieval = search(request.query, request.top_k, request.method)
+            rows = retrieval["results"]
+            if not rows:
+                return {"query": request.query, "question": request.question,
+                        "model": rag_generator.model, "explanations": [], "sources": [],
+                        "message": "No photos matched this search. Try a different description."}
+            explanations = rag_generator.explain(
+                request.query, request.question, retrieval, read_candidate
+            )
+            return {"query": request.query, "question": request.question,
+                    "model": rag_generator.model, "explanations": explanations,
+                    "retrieval": {k: v for k, v in retrieval.items() if k != "results"},
+                    "sources": rows}
+        except RagError as error:
+            raise HTTPException(error.status, str(error)) from None
+        except OSError:
+            raise HTTPException(503, "A retrieved photo could not be read. Run the search again.") from None
+        finally:
+            rag_slot.release()
 
     def with_similarity(rows, query, vector=None):
         """Attach full-query cosine for covered images while preserving result order."""

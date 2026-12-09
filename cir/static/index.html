@@ -86,6 +86,24 @@
         </div>
       </div>
       <p id="interpretation" aria-live="polite" hidden></p>
+      <section id="rag-panel" class="rag-panel" aria-labelledby="rag-title" hidden>
+        <h3 id="rag-title">Ask about these photos</h3>
+        <p id="rag-provider"></p>
+        <form id="rag-form">
+          <div class="rag-question-field">
+            <label for="rag-question">Question about the retrieved photos</label>
+            <input id="rag-question" maxlength="600" placeholder="Why does this photo match? Are any details uncertain?">
+          </div>
+          <div>
+            <label for="rag-count">Photos to explain</label>
+            <select id="rag-count"><option value="1">Top photo</option><option value="3">Top 3 photos (slower)</option></select>
+          </div>
+          <button id="rag-submit" class="submit" type="submit">Explain results</button>
+        </form>
+        <p id="rag-status" role="status"></p>
+        <ol id="rag-answer" aria-label="AI explanations"></ol>
+        <p class="rag-note">AI explanations can be wrong. Check the photos and highlighted boxes.</p>
+      </section>
       <ul id="results" class="results" aria-label="Photos"></ul>
     </section>
   </main>
