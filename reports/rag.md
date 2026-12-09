@@ -62,7 +62,8 @@ CUDA_VISIBLE_DEVICES=-1 OLLAMA_VULKAN=0 OLLAMA_CONTEXT_LENGTH=8192 ollama serve
 
 This changes only that process, not your system configuration. CPU generation is
 slower: allow several minutes per photo on older laptops, and use **Top photo**.
-The application allows up to ten minutes for a model response. GPU acceleration
+Three-photo requests can take over ten minutes on an older CPU. The application
+allows up to twenty minutes for a model response. GPU acceleration
 can be re-enabled by restarting Ollama without those variables.
 
 Ollama and the application must run on the same computer for the default endpoint.
@@ -102,7 +103,7 @@ make them verified facts.
 
 Only one explanation request runs at a time per application process to avoid
 exhausting local model memory. A concurrent request receives HTTP 429. Generation
-has a 600-second network timeout. Navigating to another search discards the old
+has a 1200-second network timeout. Navigating to another search discards the old
 answer; it may not stop inference that Ollama has already started.
 
 ## Configuration

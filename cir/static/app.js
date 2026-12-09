@@ -46,11 +46,14 @@ document.querySelector("#rag-form").addEventListener("submit", async event => {
   const request = new AbortController();
   ragPending = request;
   const context = ragContext;
+  const topK = Number(document.querySelector("#rag-count").value);
   ragSubmit.disabled = true;
   ragAnswer.replaceChildren();
-  ragStatus.textContent = "Generating an explanation… A local model can take several minutes on the first request.";
+  ragStatus.textContent = topK === 3
+    ? "Generating explanations for three photos… On an older CPU this can take over ten minutes."
+    : "Generating an explanation… A local model can take several minutes on the first request.";
   try {
-    const body = {...context, top_k: Number(document.querySelector("#rag-count").value)};
+    const body = {...context, top_k: topK};
     const question = document.querySelector("#rag-question").value.trim();
     if (question) body.question = question;
     const response = await fetch("/api/rag/explain", {

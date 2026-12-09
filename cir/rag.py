@@ -66,7 +66,7 @@ class RagGenerator:
     model: str
     base_url: str = "http://localhost:11434/v1"
     api_key: str = field(default="", repr=False)
-    timeout: float = 600
+    timeout: float = 1200
 
     @classmethod
     def from_env(cls):
